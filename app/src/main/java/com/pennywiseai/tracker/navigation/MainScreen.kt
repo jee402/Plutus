@@ -3,6 +3,8 @@ package com.pennywiseai.tracker.navigation
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedContentTransitionScope
 import androidx.compose.animation.ContentTransform
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
@@ -160,7 +162,7 @@ private fun NavBackStack<NavKey>.resetTo(root: NavKey) {
 }
 
 /**
- * A tab switch crossfades; a push or pop inside one tab slides like the root host
+ * A tab switch is immediate; a push or pop inside one tab slides like the root host
  * ([pwPush] / [pwPop], [pwPredictivePop] under a back swipe). A scene belongs to the tab whose stack it tops: after a switch
  * both the old and new screens still top their stacks, while an in-tab push or pop
  * leaves the old screen buried or removed.
@@ -178,9 +180,9 @@ private fun AnimatedContentTransitionScope<Scene<NavKey>>.tabTransition(
     val from = tabTopping(initialState)
     val to = tabTopping(targetState)
     return when {
-        from != null && to != null && from != to ->
-            fadeIn(motion.fastEffectsSpec()) togetherWith fadeOut(motion.fastEffectsSpec())
         predictive -> pwPredictivePop()
+        from != null && to != null && from != to ->
+            EnterTransition.None togetherWith ExitTransition.None
         pop -> pwPop(motion)
         else -> pwPush(motion)
     }
@@ -811,8 +813,8 @@ fun MainScreen(
                 )
             }
 
-            // NavDisplay — NO padding, fills the full screen. Tab switches are a
-            // fast fade-through; pushes and pops within a tab slide like the root
+            // NavDisplay — NO padding, fills the full screen. Tab switches are
+            // immediate; pushes and pops within a tab slide like the root
             // host's, and a back gesture previews the pop (cancelling restores it).
             // Only the top enabled back handler gets a gesture: this one while a tab
             // has somewhere to go back to, else the root's (never both at rest).
@@ -821,7 +823,7 @@ fun MainScreen(
                 onBack = { back(currentTab) },
                 modifier = Modifier
                     .fillMaxSize()
-                    .hazeSource(hazeState),
+                    .then(if (themeState.blurEffectsEnabled) Modifier.hazeSource(hazeState) else Modifier),
                 transitionSpec = { tabTransition(tabTops, motion, pop = false) },
                 popTransitionSpec = { tabTransition(tabTops, motion, pop = true) },
                 predictivePopTransitionSpec = { tabTransition(tabTops, motion, pop = true, predictive = true) }

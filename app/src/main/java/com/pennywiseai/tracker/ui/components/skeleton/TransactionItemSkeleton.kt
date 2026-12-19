@@ -22,7 +22,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.pennywiseai.tracker.ui.components.shimmer
 import com.pennywiseai.tracker.ui.theme.Dimensions
 import com.pennywiseai.tracker.ui.theme.Spacing
 
@@ -39,6 +38,7 @@ import com.pennywiseai.tracker.ui.theme.Spacing
 fun TransactionItemSkeleton(
     modifier: Modifier = Modifier
 ) {
+    // Static placeholders avoid independent continuous animations during data loading.
     val placeholderColor = MaterialTheme.colorScheme.surfaceContainerHigh
 
     Row(
@@ -53,7 +53,6 @@ fun TransactionItemSkeleton(
                 .size(Dimensions.Icon.list)
                 .clip(CircleShape)
                 .background(placeholderColor)
-                .shimmer()
         )
 
         Spacer(modifier = Modifier.width(Spacing.smd))
@@ -81,7 +80,6 @@ private fun SkeletonLine(width: Dp, height: Dp, color: Color) {
             .height(height)
             .clip(RoundedCornerShape(Dimensions.CornerRadius.small))
             .background(color)
-            .shimmer()
     )
 }
 

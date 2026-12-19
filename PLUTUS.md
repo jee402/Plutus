@@ -29,3 +29,22 @@ F-Droid omits Play billing, Play in-app review/update, and receipt-photo OCR
 (Tesseract). SMS tracking, text statement imports and manual transactions remain.
 Do not uninstall v0.1 to update; export a complete backup first and install with
 ADB's `install -r`. If Android rejects the update, stop and report the error.
+
+## v0.1.2 personal release
+
+Personal output version 114 / 0.1.2. Main-tab switches are immediate instead of
+crossfading two full-screen destinations; push/pop and predictive-back
+animations stay intact. The main navigation blur source is skipped when the
+existing Blur Effects preference is off. Home and ledger loading skeletons
+keep their geometry but use static fills rather than independent continuous
+shimmer animations. No intentional delay is added.
+
+The Recents task description supplies a decoded Torque bitmap rather than a
+resource ID, as a fallback for OEM task switchers. MIUI may still use its own
+cached launcher icon; remove the task from Recents and reopen, or reboot.
+Do not clear launcher data or uninstall Plutus for this.
+
+Same application ID, signing identity, database, parser, backup format,
+permissions and release optimisations as v0.1.1. Export a full backup and
+install in place. Runtime performance and the MIUI icon must be confirmed on
+the target device.

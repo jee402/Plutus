@@ -15,7 +15,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
 import com.pennywiseai.tracker.ui.components.cards.PennyWiseCardV2
-import com.pennywiseai.tracker.ui.components.shimmer
 import com.pennywiseai.tracker.ui.theme.Dimensions
 import com.pennywiseai.tracker.ui.theme.Spacing
 
@@ -23,6 +22,7 @@ import com.pennywiseai.tracker.ui.theme.Spacing
 fun BalanceCardSkeleton(
     modifier: Modifier = Modifier
 ) {
+    // Static placeholders avoid independent continuous animations during data loading.
     val placeholderColor = MaterialTheme.colorScheme.surfaceContainerHigh
 
     PennyWiseCardV2(modifier = modifier.fillMaxWidth()) {
@@ -37,7 +37,6 @@ fun BalanceCardSkeleton(
                     .height(28.dp)
                     .clip(RoundedCornerShape(Dimensions.CornerRadius.medium))
                     .background(placeholderColor)
-                    .shimmer()
             )
 
             Spacer(modifier = Modifier.height(Spacing.sm))
@@ -49,7 +48,6 @@ fun BalanceCardSkeleton(
                     .height(20.dp)
                     .clip(RoundedCornerShape(Dimensions.CornerRadius.full))
                     .background(placeholderColor)
-                    .shimmer()
             )
         }
     }
