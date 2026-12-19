@@ -4,10 +4,8 @@ import androidx.room3.*
 import com.pennywiseai.tracker.data.database.entity.TagEntity
 import com.pennywiseai.tracker.data.database.entity.TransactionTagCrossRef
 import com.pennywiseai.tracker.data.database.entity.TransactionTagName
+import com.pennywiseai.tracker.domain.model.ManagedTag
 import kotlinx.coroutines.flow.Flow
-
-/** A tag and the number of transaction links it currently has. */
-data class ManagedTag(val id: Long, val name: String, val linkCount: Int)
 
 /** Reads that can outgrow one CursorWindow are @Transaction: see [TransactionDao] (#1500). */
 @Dao

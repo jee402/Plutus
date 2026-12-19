@@ -4,9 +4,9 @@ import androidx.annotation.StringRes
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.pennywiseai.tracker.R
-import com.pennywiseai.tracker.data.database.dao.ManagedTag
 import com.pennywiseai.tracker.data.repository.TagChangeResult
 import com.pennywiseai.tracker.data.repository.TagManagementRepository
+import com.pennywiseai.tracker.domain.model.ManagedTag
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.CancellationException
