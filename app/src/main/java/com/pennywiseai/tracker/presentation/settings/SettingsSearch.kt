@@ -61,6 +61,7 @@ import com.pennywiseai.tracker.navigation.Appearance
 import com.pennywiseai.tracker.navigation.BackgroundAccess
 import com.pennywiseai.tracker.navigation.BottomNavItem
 import com.pennywiseai.tracker.navigation.Categories
+import com.pennywiseai.tracker.navigation.ManageTags
 import com.pennywiseai.tracker.navigation.ExchangeRates
 import com.pennywiseai.tracker.navigation.Faq
 import com.pennywiseai.tracker.navigation.ImportStatement
@@ -129,7 +130,8 @@ internal fun settingsSearchIndex(sdkInt: Int = Build.VERSION.SDK_INT): List<Sett
 
     page(R.string.manage_accounts_title, null, Icons.Default.AccountBalance, ManageAccounts)
     page(R.string.rules_title, null, Icons.AutoMirrored.Filled.Rule, Rules())
-    page(R.string.categories_title, null, Icons.Default.Category, Categories)
+    page(R.string.categories_title, R.string.plutus_categories_hint, Icons.Default.Category, Categories)
+    page(R.string.plutus_tags_title, R.string.plutus_tags_subtitle, Icons.Default.Category, ManageTags)
     page(R.string.import_statement_title, R.string.settings_tile_import_subtitle, Icons.Default.UploadFile, ImportStatement)
 
     section(

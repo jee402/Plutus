@@ -63,6 +63,9 @@ data class SettingsPage(val section: SettingsSection) : NavKey
 @Serializable
 data object Categories : NavKey
 
+@Serializable
+data object ManageTags : NavKey
+
 /** What the Plan tab shows. */
 @Serializable
 enum class PlanSection { BUDGETS, BILLS, GOALS, CHALLENGES }

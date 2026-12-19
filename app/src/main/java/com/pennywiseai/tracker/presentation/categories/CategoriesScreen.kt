@@ -42,6 +42,7 @@ import kotlinx.coroutines.launch
 @Composable
 fun CategoriesScreen(
     onNavigateBack: () -> Unit,
+    onManageTags: () -> Unit,
     viewModel: CategoriesViewModel = hiltViewModel()
 ) {
     val categories by viewModel.categories.collectAsStateWithLifecycle()
@@ -122,6 +123,22 @@ fun CategoriesScreen(
             verticalArrangement = Arrangement.spacedBy(Spacing.md),
             flingBehavior = rememberOverscrollFlingBehavior { lazyListState }
         ) {
+            item {
+                OutlinedButton(
+                    onClick = onManageTags,
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Icon(Icons.Default.Label, contentDescription = null)
+                    Spacer(Modifier.width(Spacing.sm))
+                    Text(stringResource(R.string.plutus_tags_title))
+                }
+                Text(
+                    text = stringResource(R.string.plutus_categories_hint),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(top = Spacing.sm)
+                )
+            }
             // Expense Categories Section
             if (expenseCategories.isNotEmpty()) {
                 item {

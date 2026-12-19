@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="plutus_tags_title">Manage tags</string>
+    <string name="plutus_tags_subtitle">Create and organise reusable labels. A transaction can have multiple tags.</string>
+    <string name="plutus_categories_hint">Create a category or choose a parent in the category editor to create a subcategory.</string>
+    <string name="plutus_tags_create">New tag</string>
+    <string name="plutus_tags_rename">Rename tag</string>
+    <string name="plutus_tags_delete">Delete tag</string>
+    <string name="plutus_tags_name">Tag name</string>
+    <string name="plutus_tags_save">Save</string>
+    <string name="plutus_tags_empty">No saved tags yet. Create one to use in your transactions.</string>
+    <string name="plutus_tags_delete_confirm">Remove “%1$s” from all linked transactions? No transactions or balances will be deleted.</string>
+    <string name="plutus_tags_invalid">Enter a tag name between 1 and 64 characters.</string>
+    <string name="plutus_tags_duplicate">A tag with this name already exists.</string>
+    <string name="plutus_tags_missing">This tag no longer exists.</string>
+    <string name="plutus_tags_rule_reference">An automatic rule uses this tag. Edit that rule before renaming or deleting it.</string>
+    <string name="plutus_tags_error">Unable to save the change. Try again.</string>
+    <plurals name="plutus_tags_links">
+        <item quantity="one">%d linked transaction</item>
+        <item quantity="other">%d linked transactions</item>
+    </plurals>
+</resources>

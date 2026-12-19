@@ -716,7 +716,14 @@ fun MainScreen(
             com.pennywiseai.tracker.presentation.categories.CategoriesScreen(
                 onNavigateBack = {
                     backFrom(tab, key)
-                }
+                },
+                onManageTags = { open(tab, ManageTags) }
+            )
+        }
+
+        entry<ManageTags> { key ->
+            com.pennywiseai.tracker.presentation.categories.ManageTagsScreen(
+                onNavigateBack = { backFrom(tab, key) }
             )
         }
 

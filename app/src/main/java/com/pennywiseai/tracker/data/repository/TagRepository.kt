@@ -52,7 +52,7 @@ class TagRepository @Inject constructor(
         tagWriteQueue.trySend(transactionId to tagNames)
     }
 
-    /** All tag names currently in use, for autocomplete suggestions. */
+    /** All saved tag names, for autocomplete suggestions. */
     fun observeAllTagNames(): Flow<List<String>> =
         tagDao.getAllTags().map { tags -> tags.map { it.name } }
 
@@ -79,13 +79,13 @@ class TagRepository @Inject constructor(
      * Returns the id of the tag with [name], creating it if necessary. Returns
      * -1 for a blank name (which is never persisted).
      */
-    suspend fun getOrCreateTag(name: String): Long {
+    suspend fun getOrCreateTag(name: String): Long = database.withTransaction {
         val normalized = name.trim()
-        if (normalized.isEmpty()) return -1L
-        tagDao.getTagByName(normalized)?.let { return it.id }
+        if (normalized.isEmpty()) return@withTransaction -1L
+        tagDao.getTagByName(normalized)?.let { return@withTransaction it.id }
         val inserted = tagDao.insertTag(TagEntity(name = normalized))
         // IGNORE conflict returns -1 on a race; re-read the existing row.
-        return if (inserted != -1L) inserted else tagDao.getTagByName(normalized)?.id ?: -1L
+        if (inserted != -1L) inserted else tagDao.getTagByName(normalized)?.id ?: -1L
     }
 
     /**
@@ -115,14 +115,13 @@ class TagRepository @Inject constructor(
                 val tagId = tagDao.getTagByName(name.trim())?.id ?: continue
                 if (tagDao.deleteCrossRef(transactionId, tagId) > 0) changed = true
             }
-            if (changed) tagDao.deleteOrphanTags()
             changed
         }
 
     /**
      * Replaces the full set of tags on a transaction with [tagNames]
-     * (deduplicated, case-insensitively). Creates any missing tags and prunes
-     * tags that no longer reference any transaction.
+     * (deduplicated, case-insensitively). Missing tags are created, and unused
+     * tags remain available until explicitly deleted in Organisation.
      */
     suspend fun setTagsForTransaction(transactionId: Long, tagNames: List<String>) {
         // Atomic: a crash/cancellation between the delete and the re-insert would
@@ -142,7 +141,6 @@ class TagRepository @Inject constructor(
             if (tagIds.isNotEmpty()) {
                 tagDao.insertCrossRefs(tagIds.map { TransactionTagCrossRef(transactionId, it) })
             }
-            tagDao.deleteOrphanTags()
         }
     }
 }

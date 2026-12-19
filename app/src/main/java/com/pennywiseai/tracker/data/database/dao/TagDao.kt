@@ -6,6 +6,9 @@ import com.pennywiseai.tracker.data.database.entity.TransactionTagCrossRef
 import com.pennywiseai.tracker.data.database.entity.TransactionTagName
 import kotlinx.coroutines.flow.Flow
 
+/** A tag and the number of transaction links it currently has. */
+data class ManagedTag(val id: Long, val name: String, val linkCount: Int)
+
 /** Reads that can outgrow one CursorWindow are @Transaction: see [TransactionDao] (#1500). */
 @Dao
 interface TagDao {
@@ -30,9 +33,26 @@ interface TagDao {
     @Query("DELETE FROM tags")
     suspend fun deleteAllTags()
 
-    /** Removes tags that are no longer referenced by any transaction. */
-    @Query("DELETE FROM tags WHERE id NOT IN (SELECT DISTINCT tag_id FROM transaction_tag_cross_ref)")
-    suspend fun deleteOrphanTags()
+    @Query("SELECT * FROM tags WHERE id = :id LIMIT 1")
+    suspend fun getTagById(id: Long): TagEntity?
+
+    @Query("UPDATE tags SET name = :name WHERE id = :id")
+    suspend fun renameTag(id: Long, name: String): Int
+
+    @Query("DELETE FROM tags WHERE id = :id")
+    suspend fun deleteTag(id: Long): Int
+
+    /** Includes unused and soft-deleted transaction links for an honest deletion count. */
+    @Transaction
+    @Query(
+        """
+        SELECT tags.id AS id, tags.name AS name, COUNT(ref.transaction_id) AS linkCount
+        FROM tags LEFT JOIN transaction_tag_cross_ref ref ON tags.id = ref.tag_id
+        GROUP BY tags.id, tags.name ORDER BY tags.name COLLATE NOCASE
+        """
+    )
+    fun observeManagedTags(): Flow<List<ManagedTag>>
+
 
     // ── Cross references ─────────────────────────────────────────────────
 
