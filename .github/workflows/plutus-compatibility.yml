@@ -1,0 +1,70 @@
+name: Plutus compatibility test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 25032430d7e8d2b6c98beb364d32c1d20533bccb
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+        with:
+          java-version: '21'
+          distribution: temurin
+      - uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd
+        with:
+          packages: platform-tools
+      - uses: gradle/actions/setup-gradle@0723195856401067f7a2779048b490ace7a47d7c
+
+      - name: Apply minimal test identity
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          def change(path, old, new, count):
+              p = Path(path)
+              source = p.read_text(encoding="utf-8")
+              if source.count(old) != count:
+                  raise SystemExit(f"Unexpected upstream contents: {path}")
+              p.write_text(source.replace(old, new), encoding="utf-8")
+          change("app/build.gradle.kts",
+                 'applicationId = "com.pennywiseai.tracker"',
+                 'applicationId = "com.plutus.finance"', 1)
+          change("app/src/main/AndroidManifest.xml",
+                 'android:label="@string/app_name"',
+                 'android:label="Plutus Test"', 2)
+          PY
+          git diff --check
+          git diff -- app/build.gradle.kts app/src/main/AndroidManifest.xml
+
+      - name: Build standard debug APK
+        run: ./gradlew :app:assembleStandardDebug --build-cache --no-daemon
+
+      - name: Prepare compatibility artifact
+        shell: bash
+        run: |
+          mkdir -p dist
+          cp app/build/outputs/apk/standard/debug/app-standard-universal-debug.apk dist/Plutus-v0.0-test.apk
+          AAPT="$(find "$ANDROID_HOME/build-tools" -type f -name aapt | sort -V | tail -1)"
+          test -x "$AAPT"
+          "$AAPT" dump badging dist/Plutus-v0.0-test.apk > dist/apk-info.txt
+          grep -F "package: name='com.plutus.finance.debug'" dist/apk-info.txt
+          grep -F "application-label:'Plutus Test'" dist/apk-info.txt
+          git diff -- app/build.gradle.kts app/src/main/AndroidManifest.xml > dist/compatibility.patch
+          (cd dist && sha256sum Plutus-v0.0-test.apk > SHA256SUMS.txt)
+
+      - name: Upload test APK
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: Plutus-v0.0-test
+          path: dist/
+          if-no-files-found: error
+          retention-days: 1
