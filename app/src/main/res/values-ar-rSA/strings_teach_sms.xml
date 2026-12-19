@@ -2,7 +2,7 @@
 <resources>
     <!-- ══ Teach PennyWise a message (#279) ══ -->
     <string name="teach_action">علّم</string>
-    <string name="teach_title">علّم PennyWise هذه الرسالة</string>
+    <string name="teach_title">علّم Plutus هذه الرسالة</string>
     <string name="teach_field_amount">المبلغ</string>
     <string name="teach_field_merchant">التاجر</string>
     <string name="teach_field_account">الحساب</string>
@@ -18,14 +18,14 @@
     <string name="teach_merchant_label">التاجر (اختياري)</string>
     <string name="teach_account_value">الحساب ••%1$s</string>
     <string name="teach_account_none">بدون حساب</string>
-    <string name="teach_note">سيطلب PennyWise موافقتك قبل إضافة الرسائل المشابهة من هذا المرسل.</string>
+    <string name="teach_note">سيطلب Plutus موافقتك قبل إضافة الرسائل المشابهة من هذا المرسل.</string>
     <string name="teach_save_expense">حفظ مصروف %1$s</string>
     <string name="teach_save_income">حفظ دخل %1$s</string>
     <string name="teach_need_amount">اضغط على المبلغ أولاً</string>
     <string name="teach_need_currency">اختر العملة</string>
     <string name="teach_need_format">اختر أي مبلغ هو</string>
     <string name="teach_need_direction">اختر إن كان المال صادرًا أو واردًا</string>
-    <string name="teach_cannot_learn">لا يستطيع PennyWise قراءة هذه الرسالة بشكل موثوق. جرّب الضغط على كلمات أخرى، أو أضف المزيد من اسم التاجر.</string>
+    <string name="teach_cannot_learn">لا يستطيع Plutus قراءة هذه الرسالة بشكل موثوق. جرّب الضغط على كلمات أخرى، أو أضف المزيد من اسم التاجر.</string>
     <string name="teach_saved">تمت الإضافة. ستطلب الرسائل المشابهة موافقتك قبل إضافتها.</string>
     <string name="teach_added">تمت الإضافة.</string>
     <string name="teach_settled">لم تتم الإضافة: إما أنها موجودة مسبقاً أو أن إعداداتك تستثنيها.</string>
@@ -43,7 +43,7 @@
     <string name="teach_auto_add_support">فقط الرسائل الجديدة التي تقرؤها صيغة مُعلَّمة. الرسالة المطابقة تمامًا لنص رسالة سابقة تبقى بانتظار ضغطك على «إضافة».</string>
     <string name="teach_auto_add_turn_on">تفعيل</string>
     <string name="teach_auto_add_not_now">ليس الآن</string>
-    <string name="teach_taught_body">يقرأ PennyWise هذه الصيغ ويسألك قبل الإضافة، إلا إذا فعّلت الإضافة التلقائية لمرسل معيّن. حذف إحداها يُبقي المعاملات التي أضافتها.</string>
+    <string name="teach_taught_body">يقرأ Plutus هذه الصيغ ويسألك قبل الإضافة، إلا إذا فعّلت الإضافة التلقائية لمرسل معيّن. حذف إحداها يُبقي المعاملات التي أضافتها.</string>
     <string name="teach_delete_template">حذف</string>
     <string name="notif_taught_text">من %1$s. أضفها، أو اضغط للمراجعة.</string>
 </resources>

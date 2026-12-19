@@ -2,7 +2,7 @@
 <resources>
     <!-- ══ Teach PennyWise a message (#279) ══ -->
     <string name="teach_action">Fundisha</string>
-    <string name="teach_title">Fundisha PennyWise ujumbe huu</string>
+    <string name="teach_title">Fundisha Plutus ujumbe huu</string>
     <string name="teach_field_amount">Kiasi</string>
     <string name="teach_field_merchant">Muuzaji</string>
     <string name="teach_field_account">Akaunti</string>
@@ -25,7 +25,7 @@
     <string name="teach_need_currency">Chagua sarafu</string>
     <string name="teach_need_format">Chagua ni kiasi kipi</string>
     <string name="teach_need_direction">Chagua pesa zimetoka au zimeingia</string>
-    <string name="teach_cannot_learn">PennyWise haiwezi kusoma ujumbe huu tena kwa uhakika. Jaribu kugusa maneno mengine, au ongeza sehemu zaidi ya jina la muuzaji.</string>
+    <string name="teach_cannot_learn">Plutus haiwezi kusoma ujumbe huu tena kwa uhakika. Jaribu kugusa maneno mengine, au ongeza sehemu zaidi ya jina la muuzaji.</string>
     <string name="teach_saved">Imeongezwa. Ujumbe unaofanana utakuuliza kabla ya kuongezwa.</string>
     <string name="teach_added">Imeongezwa.</string>
     <string name="teach_settled">Haikuongezwa: tayari ipo, au mipangilio yako huiruka.</string>

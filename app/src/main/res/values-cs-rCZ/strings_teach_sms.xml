@@ -2,7 +2,7 @@
 <resources>
     <!-- ══ Teach PennyWise a message (#279) ══ -->
     <string name="teach_action">Naučit</string>
-    <string name="teach_title">Naučte PennyWise tuto zprávu</string>
+    <string name="teach_title">Naučte Plutus tuto zprávu</string>
     <string name="teach_field_amount">Částka</string>
     <string name="teach_field_merchant">Obchodník</string>
     <string name="teach_field_account">Účet</string>
@@ -25,7 +25,7 @@
     <string name="teach_need_currency">Vyberte měnu</string>
     <string name="teach_need_format">Vyberte, která částka to je</string>
     <string name="teach_need_direction">Vyberte výdaj nebo příjem</string>
-    <string name="teach_cannot_learn">PennyWise tuto zprávu nedokáže spolehlivě znovu přečíst. Zkuste klepnout na jiná slova nebo přidejte víc z názvu obchodníka.</string>
+    <string name="teach_cannot_learn">Plutus tuto zprávu nedokáže spolehlivě znovu přečíst. Zkuste klepnout na jiná slova nebo přidejte víc z názvu obchodníka.</string>
     <string name="teach_saved">Přidáno. U podobných zpráv se aplikace zeptá, než je přidá.</string>
     <string name="teach_added">Přidáno.</string>
     <string name="teach_settled">Nepřidáno: už tam je, nebo ji vaše nastavení přeskakuje.</string>

@@ -57,7 +57,7 @@
     <string name="conscience_line_late_night_food_06">الوقت متأخر، الأكل حقيقي، وأنا عامل حالي نايم 😴</string>
 
     <!-- Late night, entertainment or shopping. Fact: a {category} purchase just now, between 11 PM and 5 AM. -->
-    <string name="conscience_line_late_night_01">{category} هالساعة؟ وضع البومة: شغّال 🦉</string>
+    <string name="conscience_line_late_night_01">{category} هالساعة؟ وضع البومة: شغّال</string>
     <string name="conscience_line_late_night_02">دوام ال{category} الليلي بلّش رسمياً 🌙</string>
     <string name="conscience_line_late_night_03">{category} بنص الليل؟ الصبح في كم سؤال ☕</string>
     <string name="conscience_line_late_night_04">الكل نايم إلا ال{category} 👀</string>

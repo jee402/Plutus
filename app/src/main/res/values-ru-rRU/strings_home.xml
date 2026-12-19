@@ -346,7 +346,7 @@
     <!-- A selected chart point that averages several days: their first and last date -->
     <!-- Under the date range above: the averaged amount (%1$s). Keep it short. -->
     <!-- One-time Home card for engaged free users (#945). No price, link or website. -->
-    <string name="pro_home_card_title">Нравится PennyWise?</string>
+    <string name="pro_home_card_title">Нравится Plutus?</string>
     <string name="pro_home_card_body">Pro добавляет неограниченные правила, цели, экспорт и импорт выписок.</string>
     <string name="pro_home_card_action">Подробнее о Pro</string>
     <string name="pro_home_card_dismiss">Скрыть</string>

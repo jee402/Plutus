@@ -47,9 +47,9 @@
     <string name="challenge_today_missed">امروز %1$s محاسبه شد. فردا یک روز تازه است.</string>
     <string name="challenge_last_day_settling">این آخرین روز بود. فردا پس از دریافت پیام‌های بانکی دیرهنگام محاسبه می‌شود.</string>
     <string name="challenge_out_of_reach">این بار از دسترس خارج شد. برای شروع چالش دیگری انصراف دهید، یا اجازه دهید هفته به پایان برسد.</string>
-    <string name="challenge_paused">متوقف شده: تا زمانی که PennyWise نتواند پیام‌های بانکی شما را بخواند، هیچ روزی محاسبه نمی‌شود.</string>
+    <string name="challenge_paused">متوقف شده: تا زمانی که Plutus نتواند پیام‌های بانکی شما را بخواند، هیچ روزی محاسبه نمی‌شود.</string>
     <string name="challenge_reading_inbox">در حال خواندن پیام‌های بانکی شما از روزهای گذشته. پس از اتمام، آن‌ها محاسبه خواهند شد.</string>
-    <string name="challenge_inbox_unread">برخی روزها پس از خواندن پیام‌های بانکی آن‌ها توسط PennyWise محاسبه می‌شوند. برای خواندن آن‌ها در حال حاضر، از صفحه خانه همگام‌سازی کنید.</string>
+    <string name="challenge_inbox_unread">برخی روزها پس از خواندن پیام‌های بانکی آن‌ها توسط Plutus محاسبه می‌شوند. برای خواندن آن‌ها در حال حاضر، از صفحه خانه همگام‌سازی کنید.</string>
     <string name="challenge_give_up">انصراف</string>
     <string name="challenge_give_up_title">این چالش متوقف شود؟</string>
     <string name="challenge_give_up_body">مشکلی نیست. هر زمان که بخواهید می‌توانید چالش دیگری را شروع کنید.</string>

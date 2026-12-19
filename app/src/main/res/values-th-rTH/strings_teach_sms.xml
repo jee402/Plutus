@@ -2,7 +2,7 @@
 <resources>
     <!-- ══ Teach PennyWise a message (#279) ══ -->
     <string name="teach_action">สอน</string>
-    <string name="teach_title">สอน PennyWise ให้อ่านข้อความนี้</string>
+    <string name="teach_title">สอน Plutus ให้อ่านข้อความนี้</string>
     <string name="teach_field_amount">จำนวนเงิน</string>
     <string name="teach_field_merchant">ร้านค้า</string>
     <string name="teach_field_account">บัญชี</string>
@@ -25,7 +25,7 @@
     <string name="teach_need_currency">เลือกสกุลเงิน</string>
     <string name="teach_need_format">เลือกว่าจำนวนเงินไหน</string>
     <string name="teach_need_direction">เลือกเงินออกหรือเงินเข้า</string>
-    <string name="teach_cannot_learn">PennyWise อ่านข้อความนี้ซ้ำได้ไม่แน่นอน ลองแตะคำอื่น หรือเพิ่มชื่อร้านค้าให้มากขึ้น</string>
+    <string name="teach_cannot_learn">Plutus อ่านข้อความนี้ซ้ำได้ไม่แน่นอน ลองแตะคำอื่น หรือเพิ่มชื่อร้านค้าให้มากขึ้น</string>
     <string name="teach_saved">เพิ่มแล้ว ข้อความที่คล้ายกันจะถามก่อนเพิ่ม</string>
     <string name="teach_added">เพิ่มแล้ว</string>
     <string name="teach_settled">ไม่ได้เพิ่ม: มีอยู่แล้ว หรือการตั้งค่าของคุณข้ามไป</string>

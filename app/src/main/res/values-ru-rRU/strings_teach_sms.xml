@@ -2,7 +2,7 @@
 <resources>
     <!-- ══ Teach PennyWise a message (#279) ══ -->
     <string name="teach_action">Научить</string>
-    <string name="teach_title">Научите PennyWise этому сообщению</string>
+    <string name="teach_title">Научите Plutus этому сообщению</string>
     <string name="teach_field_amount">Сумма</string>
     <string name="teach_field_merchant">Продавец</string>
     <string name="teach_field_account">Счет</string>
@@ -25,7 +25,7 @@
     <string name="teach_need_currency">Выберите валюту</string>
     <string name="teach_need_format">Выберите, какая это сумма</string>
     <string name="teach_need_direction">Выберите расход или доход</string>
-    <string name="teach_cannot_learn">PennyWise не может надежно прочитать такое сообщение снова. Попробуйте нажать на другие слова или добавьте больше от названия продавца.</string>
+    <string name="teach_cannot_learn">Plutus не может надежно прочитать такое сообщение снова. Попробуйте нажать на другие слова или добавьте больше от названия продавца.</string>
     <string name="teach_saved">Добавлено. О похожих сообщениях приложение спросит перед добавлением.</string>
     <string name="teach_added">Добавлено.</string>
     <string name="teach_settled">Не добавлено: оно уже есть или ваши настройки его пропускают.</string>

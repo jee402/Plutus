@@ -8,7 +8,7 @@
     <string name="settings_action_cancel">ยกเลิก</string>
     <string name="settings_action_ok">ตกลง</string>
     <!-- PennyWise Pro -->
-    <string name="settings_pro_title_upgrade">อัปเกรดเป็น PennyWise Pro</string>
+    <string name="settings_pro_title_upgrade">อัปเกรดเป็น Plutus Pro</string>
     <string name="settings_pro_subtitle_active">ใช้งานอยู่ · ปลดล็อกฟีเจอร์ขั้นสูงทั้งหมดแล้ว</string>
     <string name="settings_pro_subtitle_upgrade">กฎ Statement การส่งออก และอื่นๆ ได้ไม่จำกัด</string>
     <!-- Personalization -->
@@ -187,7 +187,7 @@
     <string name="settings_save_backup_choose">เลือกวิธีบันทึก:</string>
     <string name="settings_save_backup_to_files">บันทึกลงไฟล์</string>
     <string name="settings_save_backup_share">แชร์</string>
-    <string name="settings_share_backup_subject">ข้อมูลสำรอง PennyWise</string>
+    <string name="settings_share_backup_subject">ข้อมูลสำรอง Plutus</string>
     <string name="settings_share_backup_chooser">แชร์ข้อมูลสำรอง</string>
     <!-- Notifications -->
     <string name="settings_notifications_section">การแจ้งเตือน</string>
@@ -200,7 +200,7 @@
     <!-- #994 step 4: pick apps whose notifications become suggested transactions -->
     <string name="settings_daily_summary_title">สรุปรายวัน</string>
     <string name="settings_daily_summary_subtitle">สรุปการใช้จ่ายของวันนี้ตอน 21:00 น.</string>
-    <string name="settings_daily_summary_needs_permission">อนุญาตการแจ้งเตือนสำหรับ PennyWise เพื่อรับสรุปรายวัน</string>
+    <string name="settings_daily_summary_needs_permission">อนุญาตการแจ้งเตือนสำหรับ Plutus เพื่อรับสรุปรายวัน</string>
     <!-- AI Features -->
     <string name="settings_ai_section">ฟีเจอร์ AI</string>
     <string name="settings_ai_chat_title">ผู้ช่วยแชท AI</string>
@@ -319,7 +319,7 @@
     <string name="webhooks_editor_name">ชื่อ</string>
     <string name="webhooks_editor_url">URL ปลายทาง HTTPS</string>
     <plurals name="webhooks_editor_auto_on_warning">
-        <item quantity="other">PennyWise จะส่งข้อมูลการเงินที่เลือกออกนอกโทรศัพท์เครื่องนี้ไปยัง URL นี้ทุก %1$d ชั่วโมง Android อาจส่งข้อมูลเบื้องหลังล่าช้าได้ ใช้เฉพาะ URL ที่คุณเชื่อถือ</item>
+        <item quantity="other">Plutus จะส่งข้อมูลการเงินที่เลือกออกนอกโทรศัพท์เครื่องนี้ไปยัง URL นี้ทุก %1$d ชั่วโมง Android อาจส่งข้อมูลเบื้องหลังล่าช้าได้ ใช้เฉพาะ URL ที่คุณเชื่อถือ</item>
     </plurals>
     <string name="webhooks_editor_auto_off_warning">การส่งอัตโนมัติปิดอยู่ การซิงค์ด้วยตนเองจะส่งข้อมูลการเงินที่เลือกออกนอกโทรศัพท์เครื่องนี้ไปยัง URL นี้ ใช้เฉพาะ URL ที่คุณเชื่อถือ</string>
     <string name="webhooks_editor_http_warning">HTTP จะส่งข้อมูลและข้อมูลยืนยันตัวตนใน Header โดยไม่เข้ารหัส</string>

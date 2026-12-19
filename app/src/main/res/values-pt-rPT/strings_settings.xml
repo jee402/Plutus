@@ -8,8 +8,8 @@
     <string name="settings_action_cancel">cancelar</string>
     <string name="settings_action_ok">Certo</string>
     <!-- PennyWise Pro -->
-    <string name="settings_pro_title_active">PennyWise Pro</string>
-    <string name="settings_pro_title_upgrade">Atualizar para PennyWise Pro</string>
+    <string name="settings_pro_title_active">Plutus Pro</string>
+    <string name="settings_pro_title_upgrade">Atualizar para Plutus Pro</string>
     <string name="settings_pro_subtitle_active">Ativo · todos os recursos de energia desbloqueados</string>
     <string name="settings_pro_subtitle_upgrade">Regras ilimitadas, declarações, exportações e muito mais</string>
     <!-- Personalization -->
@@ -197,7 +197,7 @@
     <string name="settings_save_backup_choose">Escolha como você deseja salvá-lo:</string>
     <string name="settings_save_backup_to_files">Salvar em Arquivos</string>
     <string name="settings_save_backup_share">Compartilhar</string>
-    <string name="settings_share_backup_subject">Backup PennyWise</string>
+    <string name="settings_share_backup_subject">Backup Plutus</string>
     <string name="settings_share_backup_chooser">Compartilhar backup</string>
     <!-- Notifications -->
     <string name="settings_notifications_section">Notificações</string>
@@ -210,7 +210,7 @@
     <!-- #994 step 4: pick apps whose notifications become suggested transactions -->
     <string name="settings_daily_summary_title">Resumo diário</string>
     <string name="settings_daily_summary_subtitle">Um resumo das despesas de hoje às 21h00</string>
-    <string name="settings_daily_summary_needs_permission">Permita as notificações do PennyWise para receber o resumo diário.</string>
+    <string name="settings_daily_summary_needs_permission">Permita as notificações do Plutus para receber o resumo diário.</string>
     <!-- AI Features -->
     <string name="settings_ai_section">Funcionalidades IA</string>
     <string name="settings_ai_chat_title">Assistente de Chat com IA</string>
@@ -243,7 +243,7 @@
     <string name="settings_report_issue_title">Relatar um problema</string>
     <string name="settings_report_issue_subtitle">Enviar relatórios de erros no GitHub</string>
     <!-- %1$s = app version, e.g. 2.18.0 -->
-    <string name="settings_app_version">PennyWise versão %1$s</string>
+    <string name="settings_app_version">Plutus versão %1$s</string>
     <!-- Settings hub: section headers -->
     <!-- Settings hub: the profile block and shortcut tiles -->
     <!-- %1$d = position of the color in the picker, e.g. 3 -->
@@ -329,8 +329,8 @@
     <string name="webhooks_editor_name">Nome</string>
     <string name="webhooks_editor_url">URL do endpoint HTTPS</string>
     <plurals name="webhooks_editor_auto_on_warning">
-        <item quantity="one">O PennyWise vai enviar os dados financeiros escolhidos para fora deste telemóvel, para este URL, a cada %1$d hora. O Android pode atrasar as entregas em segundo plano. Use apenas um URL em que confie.</item>
-        <item quantity="other">O PennyWise vai enviar os dados financeiros escolhidos para fora deste telemóvel, para este URL, a cada %1$d horas. O Android pode atrasar as entregas em segundo plano. Use apenas um URL em que confie.</item>
+        <item quantity="one">O Plutus vai enviar os dados financeiros escolhidos para fora deste telemóvel, para este URL, a cada %1$d hora. O Android pode atrasar as entregas em segundo plano. Use apenas um URL em que confie.</item>
+        <item quantity="other">O Plutus vai enviar os dados financeiros escolhidos para fora deste telemóvel, para este URL, a cada %1$d horas. O Android pode atrasar as entregas em segundo plano. Use apenas um URL em que confie.</item>
     </plurals>
     <string name="webhooks_editor_auto_off_warning">A entrega automática está desativada. A sincronização manual envia os dados financeiros escolhidos para fora deste telemóvel, para este URL. Use apenas um URL em que confie.</string>
     <string name="webhooks_editor_http_warning">O HTTP envia os dados e as credenciais dos cabeçalhos sem encriptação.</string>

@@ -2,7 +2,7 @@
 <resources>
     <!-- ══ Teach PennyWise a message (#279) ══ -->
     <string name="teach_action">Apprendre</string>
-    <string name="teach_title">Apprendre ce message à PennyWise</string>
+    <string name="teach_title">Apprendre ce message à Plutus</string>
     <string name="teach_field_amount">Montant</string>
     <string name="teach_field_merchant">Marchand</string>
     <string name="teach_field_account">Compte</string>
@@ -25,7 +25,7 @@
     <string name="teach_need_currency">Choisissez la devise</string>
     <string name="teach_need_format">Choisissez quel est le montant</string>
     <string name="teach_need_direction">Choisissez dépense ou revenu</string>
-    <string name="teach_cannot_learn">PennyWise ne peut pas relire ce message de façon fiable. Essayez de toucher d\'autres mots ou ajoutez plus du nom du marchand.</string>
+    <string name="teach_cannot_learn">Plutus ne peut pas relire ce message de façon fiable. Essayez de toucher d\'autres mots ou ajoutez plus du nom du marchand.</string>
     <string name="teach_saved">Ajouté. Les messages similaires vous seront soumis avant d\'être ajoutés.</string>
     <string name="teach_added">Ajoutée.</string>
     <string name="teach_settled">Non ajouté : il existe déjà, ou vos réglages l\'ignorent.</string>

@@ -58,9 +58,9 @@
     <string name="challenge_today_missed">احتُسب %1$s اليوم. غدًا يوم جديد.</string>
     <string name="challenge_last_day_settling">كان ذلك اليوم الأخير. يُحتسب غدًا بعد وصول أي رسائل بنكية متأخرة.</string>
     <string name="challenge_out_of_reach">لم يعد بلوغه ممكنًا هذه المرة. انسحب لتبدأ تحديًا آخر، أو دع الأسبوع ينتهي.</string>
-    <string name="challenge_paused">متوقف مؤقتًا: لا يُحتسب أي يوم ما دام PennyWise لا يستطيع قراءة رسائل البنك.</string>
+    <string name="challenge_paused">متوقف مؤقتًا: لا يُحتسب أي يوم ما دام Plutus لا يستطيع قراءة رسائل البنك.</string>
     <string name="challenge_reading_inbox">جارٍ قراءة رسائل البنك للأيام الماضية. تُحتسب الأيام بعد انتهاء القراءة.</string>
-    <string name="challenge_inbox_unread">تُحتسب بعض الأيام بعد أن يقرأ PennyWise رسائل البنك الخاصة بها. زامِن من الرئيسية لقراءتها الآن.</string>
+    <string name="challenge_inbox_unread">تُحتسب بعض الأيام بعد أن يقرأ Plutus رسائل البنك الخاصة بها. زامِن من الرئيسية لقراءتها الآن.</string>
     <string name="challenge_give_up">انسحاب</string>
     <string name="challenge_give_up_title">إيقاف هذا التحدي؟</string>
     <string name="challenge_give_up_body">لا مشكلة. يمكنك بدء تحدٍّ آخر متى شئت.</string>

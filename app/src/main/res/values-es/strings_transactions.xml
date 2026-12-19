@@ -22,7 +22,7 @@
     <string name="txn_export_action_export">Exportar</string>
     <string name="txn_export_action_export_first">Exportar las primeras %1$d</string>
     <string name="txn_export_action_done">Listo</string>
-    <string name="txn_export_share_subject">Exportación de transacciones de PennyWise</string>
+    <string name="txn_export_share_subject">Exportación de transacciones de Plutus</string>
     <string name="txn_export_share_chooser_title">Compartir CSV</string>
     <string name="txn_export_action_share">Compartir</string>
     <string name="txn_export_action_close">Cerrar</string>
@@ -370,7 +370,7 @@
     <string name="recurring_field_active">Activa</string>
     <!-- %1$s = month name -->
     <string name="share_banner_title">Resumen de %1$s</string>
-    <string name="share_banner_subtitle">Mira lo que PennyWise registró por ti</string>
+    <string name="share_banner_subtitle">Mira lo que Plutus registró por ti</string>
     <string name="share_banner_dismiss">Descartar</string>
     <!-- Shared transaction components -->
     <string name="quick_category_title">Cambiar categoría</string>

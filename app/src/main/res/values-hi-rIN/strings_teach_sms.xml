@@ -2,7 +2,7 @@
 <resources>
     <!-- ══ Teach PennyWise a message (#279) ══ -->
     <string name="teach_action">सिखाएँ</string>
-    <string name="teach_title">PennyWise को यह मैसेज सिखाएँ</string>
+    <string name="teach_title">Plutus को यह मैसेज सिखाएँ</string>
     <string name="teach_field_amount">राशि</string>
     <string name="teach_field_merchant">व्यापारी</string>
     <string name="teach_field_account">खाता</string>
@@ -25,7 +25,7 @@
     <string name="teach_need_currency">मुद्रा चुनें</string>
     <string name="teach_need_format">चुनें कि कौन-सी राशि है</string>
     <string name="teach_need_direction">खर्च या आमदनी चुनें</string>
-    <string name="teach_cannot_learn">PennyWise इस मैसेज को भरोसे से दोबारा नहीं पढ़ पा रहा। दूसरे शब्दों पर टैप करके देखें, या व्यापारी का नाम और जोड़ें।</string>
+    <string name="teach_cannot_learn">Plutus इस मैसेज को भरोसे से दोबारा नहीं पढ़ पा रहा। दूसरे शब्दों पर टैप करके देखें, या व्यापारी का नाम और जोड़ें।</string>
     <string name="teach_saved">जोड़ दिया गया। ऐसे ही मैसेज जोड़ने से पहले पूछे जाएँगे।</string>
     <string name="teach_added">जोड़ा गया।</string>
     <string name="teach_settled">जोड़ा नहीं गया: यह पहले से मौजूद है, या आपकी सेटिंग इसे छोड़ देती है।</string>

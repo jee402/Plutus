@@ -1,0 +1,4 @@
+<svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision">
+        <path d="M64 20H68C85.6731 20 100 34.3269 100 52V64H74V52C74 46.4772 69.5228 42 64 42V20Z" fill="#FFFFFF"/>
+        <path d="M64 20H68C85.6731 20 100 34.3269 100 52V64H74V52C74 46.4772 69.5228 42 64 42V20Z" fill="#FFFFFF" transform="rotate(180 60 60)"/>
+      </svg>

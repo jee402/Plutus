@@ -9,7 +9,7 @@
     <string name="ai_access_pro_only">Přístup pro AI je funkce Pro.</string>
     <string name="ai_access_unlock">Odemknout s Pro</string>
     <string name="ai_access_session_title">AI relace</string>
-    <string name="ai_access_session_off">Vypnuto. Vyberte, jak dlouho má PennyWise zůstat připojená, nebo použijte dlaždici PennyWise AI v Rychlém nastavení.</string>
+    <string name="ai_access_session_off">Vypnuto. Vyberte, jak dlouho má Plutus zůstat připojená, nebo použijte dlaždici Plutus AI v Rychlém nastavení.</string>
     <string name="ai_access_session_on">Zapnuto · zbývá %1$d:%2$02d</string>
     <string name="ai_access_session_connecting">Připojování… · zbývá %1$d:%2$02d</string>
     <string name="ai_access_stop">Zastavit</string>
@@ -46,8 +46,8 @@
     <string name="ai_access_all_disconnected">Všechny AI aplikace jsou odpojené.</string>
     <string name="ai_access_offline">Nepodařilo se spojit s relay. Zkontrolujte připojení k internetu a zkuste to znovu.</string>
     <string name="ai_session_channel">AI relace</string>
-    <string name="ai_session_channel_description">Zobrazuje se, dokud připojené AI aplikace mohou číst vaše data v PennyWise</string>
-    <string name="ai_session_notification_title">AI aplikace mohou číst vaše data v PennyWise</string>
+    <string name="ai_session_channel_description">Zobrazuje se, dokud připojené AI aplikace mohou číst vaše data v Plutus</string>
+    <string name="ai_session_notification_title">AI aplikace mohou číst vaše data v Plutus</string>
     <string name="ai_session_notification_connected">Připojeno · jen pro čtení</string>
     <string name="ai_session_notification_connecting">Připojování…</string>
     <string name="ai_session_tile_on">Zapnuto</string>

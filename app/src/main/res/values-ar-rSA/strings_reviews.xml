@@ -37,7 +37,7 @@
     <!-- %1$s, %2$s = first and last recorded dates -->
     <string name="review_coverage_span">مبني على المعاملات المسجّلة من %1$s إلى %2$s، ولا يشمل الدفع النقدي الذي لم تضفه.</string>
     <!-- PDF report: printed, so worded for paper rather than the screen -->
-    <string name="review_pdf_title">تقرير PennyWise</string>
+    <string name="review_pdf_title">تقرير Plutus</string>
     <!-- %1$s = profile name, or "All profiles" -->
     <string name="review_pdf_profile">الملف الشخصي: %1$s</string>
     <!-- %1$s = date the report was made -->
@@ -60,7 +60,7 @@
     <!-- Weekly recap -->
     <string name="settings_weekly_summary_title">الملخص الأسبوعي</string>
     <string name="settings_weekly_summary_subtitle">مصروف الأسبوع الماضي مقارنة بالأسبوع الذي قبله</string>
-    <string name="settings_weekly_summary_needs_permission">اسمح بإشعارات PennyWise ليصلك الملخص الأسبوعي.</string>
+    <string name="settings_weekly_summary_needs_permission">اسمح بإشعارات Plutus ليصلك الملخص الأسبوعي.</string>
     <string name="notif_weekly_channel_name">الملخص الأسبوعي</string>
     <string name="notif_weekly_channel_description">ملخص قصير لمصروفات الأسبوع الماضي</string>
     <!-- %1$s = amount -->

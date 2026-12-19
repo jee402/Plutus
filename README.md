@@ -1,3 +1,5 @@
+> **Plutus** is an independent personal Android fork of PennyWise AI. See [PLUTUS.md](PLUTUS.md) for attribution, changes and scope. The original project documentation follows.
+
 <a name="top"></a>
 [![PennyWise: no typing, your bank SMS does it](banner.png)](https://github.com/sarim2000/pennywiseai-tracker)
 

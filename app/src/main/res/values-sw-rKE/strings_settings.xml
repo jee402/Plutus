@@ -8,7 +8,7 @@
     <string name="settings_action_cancel">Ghairi</string>
     <string name="settings_action_ok">Sawa</string>
     <!-- PennyWise Pro -->
-    <string name="settings_pro_title_upgrade">Pandisha hadi PennyWise Pro</string>
+    <string name="settings_pro_title_upgrade">Pandisha hadi Plutus Pro</string>
     <string name="settings_pro_subtitle_active">Inatumika · vipengele vyote vya ziada vimefunguliwa</string>
     <string name="settings_pro_subtitle_upgrade">Kanuni, taarifa za benki, uhamishaji wa data bila kikomo, na zaidi</string>
     <!-- Personalization -->
@@ -196,7 +196,7 @@
     <string name="settings_save_backup_choose">Chagua jinsi unavyotaka kuihifadhi:</string>
     <string name="settings_save_backup_to_files">Hifadhi kwenye Faili</string>
     <string name="settings_save_backup_share">Shiriki</string>
-    <string name="settings_share_backup_subject">Nakala ya PennyWise</string>
+    <string name="settings_share_backup_subject">Nakala ya Plutus</string>
     <string name="settings_share_backup_chooser">Shiriki Nakala</string>
     <!-- Notifications -->
     <string name="settings_notifications_section">Arifa</string>
@@ -209,7 +209,7 @@
     <!-- #994 step 4: pick apps whose notifications become suggested transactions -->
     <string name="settings_daily_summary_title">Muhtasari wa siku</string>
     <string name="settings_daily_summary_subtitle">Muhtasari wa matumizi ya leo saa 3 usiku (9 PM)</string>
-    <string name="settings_daily_summary_needs_permission">Ruhusu arifa za PennyWise ili upate muhtasari wa siku.</string>
+    <string name="settings_daily_summary_needs_permission">Ruhusu arifa za Plutus ili upate muhtasari wa siku.</string>
     <!-- AI Features -->
     <string name="settings_ai_section">Vipengele vya AI</string>
     <string name="settings_ai_chat_title">Msaidizi wa Gumzo wa AI</string>
@@ -241,7 +241,7 @@
     <string name="settings_report_issue_title">Ripoti Tatizo</string>
     <string name="settings_report_issue_subtitle">Tuma ripoti za hitilafu kwenye GitHub</string>
     <!-- %1$s = app version, e.g. 2.18.0 -->
-    <string name="settings_app_version">PennyWise toleo %1$s</string>
+    <string name="settings_app_version">Plutus toleo %1$s</string>
     <!-- Settings hub: section headers -->
     <!-- Settings hub: the profile block and shortcut tiles -->
     <!-- %1$d = position of the color in the picker, e.g. 3 -->
@@ -328,8 +328,8 @@
     <string name="webhooks_editor_name">Jina</string>
     <string name="webhooks_editor_url">URL ya endpoint ya HTTPS</string>
     <plurals name="webhooks_editor_auto_on_warning">
-        <item quantity="one">PennyWise itatuma data ya kifedha uliyochagua nje ya simu hii kwenda URL hii kila saa %1$d. Android inaweza kuchelewesha utumaji wa chinichini. Tumia tu URL unayoiamini.</item>
-        <item quantity="other">PennyWise itatuma data ya kifedha uliyochagua nje ya simu hii kwenda URL hii kila baada ya saa %1$d. Android inaweza kuchelewesha utumaji wa chinichini. Tumia tu URL unayoiamini.</item>
+        <item quantity="one">Plutus itatuma data ya kifedha uliyochagua nje ya simu hii kwenda URL hii kila saa %1$d. Android inaweza kuchelewesha utumaji wa chinichini. Tumia tu URL unayoiamini.</item>
+        <item quantity="other">Plutus itatuma data ya kifedha uliyochagua nje ya simu hii kwenda URL hii kila baada ya saa %1$d. Android inaweza kuchelewesha utumaji wa chinichini. Tumia tu URL unayoiamini.</item>
     </plurals>
     <string name="webhooks_editor_auto_off_warning">Utumaji wa kiotomatiki umezimwa. Usawazishaji wa mkono hutuma data ya kifedha uliyochagua nje ya simu hii kwenda URL hii. Tumia tu URL unayoiamini.</string>
     <string name="webhooks_editor_http_warning">HTTP hutuma data na vitambulisho vya header bila usimbaji fiche.</string>

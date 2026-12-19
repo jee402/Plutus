@@ -364,7 +364,7 @@ class AiToolsRulesTest {
         assertTrue(error("create_rule", withActions(setType, ""","apply_to_past":"uncategorized"""")).contains("changes more than categories or tags"))
         assertTrue(error("preview_rule", withActions(setBank)).contains("changes more than categories or tags"))
         assertTrue(error("preview_rule", withActions(append, ""","apply_to_past":"all"""")).contains("appends text"))
-        assertTrue(error("update_rule", """{"id":"r1","apply_to_past":"all","actions":[$append]}""").contains("Apply it from PennyWise"))
+        assertTrue(error("update_rule", """{"id":"r1","apply_to_past":"all","actions":[$append]}""").contains("Apply it from Plutus"))
         coVerify(exactly = 0) { rules.insertRule(any()) }
         coVerify(exactly = 0) { rules.updateRule(any()) }
         assertFalse(call("create_rule", withActions(append, ""","apply_to_past":"none"""")).first)
@@ -383,7 +383,7 @@ class AiToolsRulesTest {
     @Test
     fun `a switched-off rule is not applied or previewed, but can be saved with none and stays off`() {
         assertTrue(error("update_rule", """{"id":"off","apply_to_past":"all"}""").contains("switched off"))
-        assertTrue(error("preview_rule", """{"id":"off"}""").contains("Turn it on in PennyWise"))
+        assertTrue(error("preview_rule", """{"id":"off"}""").contains("Turn it on in Plutus"))
         coVerify(exactly = 0) { rules.updateRule(any()) }
         assertFalse(call("update_rule", """{"id":"off","name":"Still off"}""").first)
         coVerify { rules.updateRule(match { it.id == "off" && !it.isActive }) }
@@ -402,7 +402,7 @@ class AiToolsRulesTest {
     @Test
     fun `a stored rule the validator rejects is reported as such, not blamed on the caller`() {
         assertEquals(
-            "This rule uses a condition that can't be written from here. Edit it in PennyWise → Rules.",
+            "This rule uses a condition that can't be written from here. Edit it in Plutus → Rules.",
             error("update_rule", """{"id":"old","name":"x"}"""),
         )
         // Supplying the conditions replaces the stored ones, so that rule can be repaired from here.

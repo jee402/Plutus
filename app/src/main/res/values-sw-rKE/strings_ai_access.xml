@@ -9,7 +9,7 @@
     <string name="ai_access_pro_only">Ufikiaji wa AI ni kipengele cha Pro.</string>
     <string name="ai_access_unlock">Fungua kwa Pro</string>
     <string name="ai_access_session_title">Kipindi cha AI</string>
-    <string name="ai_access_session_off">Kimezimwa. Chagua muda wa kuweka PennyWise ikiwa imeunganishwa, au tumia kigae cha PennyWise AI kwenye Mipangilio ya Haraka.</string>
+    <string name="ai_access_session_off">Kimezimwa. Chagua muda wa kuweka Plutus ikiwa imeunganishwa, au tumia kigae cha Plutus AI kwenye Mipangilio ya Haraka.</string>
     <string name="ai_access_session_minutes">Dak %d</string>
     <string name="ai_access_session_on">Kimewashwa · zimebaki %1$d:%2$02d</string>
     <string name="ai_access_session_connecting">Inaunganisha… · zimebaki %1$d:%2$02d</string>
@@ -48,8 +48,8 @@
     <string name="ai_access_all_disconnected">Kila app ya AI imetenganishwa.</string>
     <string name="ai_access_offline">Imeshindwa kufikia relay. Angalia muunganisho wako wa intaneti kisha ujaribu tena.</string>
     <string name="ai_session_channel">Kipindi cha AI</string>
-    <string name="ai_session_channel_description">Huonekana wakati app za AI zilizounganishwa zinaweza kusoma data yako ya PennyWise</string>
-    <string name="ai_session_notification_title">App za AI zinaweza kusoma data yako ya PennyWise</string>
+    <string name="ai_session_channel_description">Huonekana wakati app za AI zilizounganishwa zinaweza kusoma data yako ya Plutus</string>
+    <string name="ai_session_notification_title">App za AI zinaweza kusoma data yako ya Plutus</string>
     <string name="ai_session_notification_connected">Imeunganishwa · kusoma tu</string>
     <string name="ai_session_notification_connecting">Inaunganisha…</string>
     <string name="ai_session_tile_on">Imewashwa</string>

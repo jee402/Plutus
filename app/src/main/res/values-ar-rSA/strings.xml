@@ -46,14 +46,14 @@
          section on F-Droid builds (which have no Play billing). Intentionally
          public (a name-based UPI VPA, not a phone number). -->
     <string name="support_title">ادعم التطوير</string>
-    <string name="support_subtitle">يطوّره مطوّر واحد — إكرامية صغيرة تساعده على الاستمرار 🦉</string>
-    <string name="support_dialog_body">PennyWise مجاني ومفتوح المصدر، ويطوّره مطوّر واحد. كل الميزات مفتوحة بالفعل في هذا الإصدار. إذا وجدته مفيدًا، فإكرامية صغيرة تساعده على الاستمرار 🦉</string>
+    <string name="support_subtitle">يطوّره مطوّر واحد — إكرامية صغيرة تساعده على الاستمرار</string>
+    <string name="support_dialog_body">PennyWise مجاني ومفتوح المصدر، ويطوّره مطوّر واحد. كل الميزات مفتوحة بالفعل في هذا الإصدار. إذا وجدته مفيدًا، فإكرامية صغيرة تساعده على الاستمرار</string>
     <string name="support_pay_via_upi">الدفع عبر UPI</string>
     <string name="support_close">إغلاق</string>
     <string name="support_copy_upi_id">نسخ معرّف UPI</string>
     <string name="support_copied_toast">تم نسخ معرّف UPI</string>
     <string name="support_no_upi_app">لم يتم العثور على تطبيق UPI. انسخ معرّف UPI بدلًا من ذلك.</string>
-    <string name="support_nudge_body">يعجبك PennyWise؟ ادعم التطوير 💛</string>
+    <string name="support_nudge_body">يعجبك Plutus؟ ادعم التطوير 💛</string>
     <string name="duplicate_accounts_title">حسابات قد تكون مكررة</string>
     <string name="duplicate_accounts_message">قد تؤدي الاختلافات في صيغ الرسائل البنكية القصيرة، أو قراءتها بطريقة سابقة، إلى إنشاء حسابات مكررة بأرقام من ثلاث خانات وأربع خانات. إذا كان %1$s و%2$s الحساب نفسه، فهل تريد دمجهما؟ ستنتقل المعاملات إلى الحساب ذي الخانات الأربع، وسيُحتفظ بسجل رصيده، وستُسجَّل عليه الرسائل القادمة تلقائيًا.</string>
     <string name="duplicate_accounts_merge">دمج وتذكّر ذلك</string>
@@ -85,7 +85,7 @@
     <string name="mascot_playground_grid_title">كل الأشكال والحالات</string>
     <string name="mascot_playground_grid_body">اضغط على أحدها لعرضه في الأعلى.</string>
     <string name="update_ready_title">التحديث جاهز</string>
-    <string name="update_ready_body">تم تنزيل إصدار جديد من PennyWise. أعد التشغيل لتثبيته.</string>
+    <string name="update_ready_body">تم تنزيل إصدار جديد من Plutus. أعد التشغيل لتثبيته.</string>
     <string name="update_restart">إعادة التشغيل</string>
     <string name="update_later">لاحقًا</string>
     <!-- rd:home -->
@@ -195,7 +195,7 @@
     </plurals>
     <!-- rd:settings -->
     <string name="settings_notifications_permission_title">السماح بالإشعارات</string>
-    <string name="settings_notifications_permission_subtitle">ملخصات PennyWise وتنبيهاته. رسائل البنك التي يقرؤها التطبيق أمر منفصل.</string>
+    <string name="settings_notifications_permission_subtitle">ملخصات Plutus وتنبيهاته. رسائل البنك التي يقرؤها التطبيق أمر منفصل.</string>
     <string name="appearance_accessibility_section">تسهيلات الاستخدام</string>
     <!-- rd:lead -->
     <string name="settings_help_community_subtitle">تحدّث مع مستخدمي PennyWise الآخرين</string>

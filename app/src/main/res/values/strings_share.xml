@@ -119,11 +119,11 @@
 
     <!-- The message sent with the image, in the sharer's voice. It never carries a figure:
          those stay on the image, where the user chose them. %1$s = the app's website -->
-    <string name="share_text_recap">My recap, from PennyWise. It tracks spending from bank SMS on the phone itself. https://%1$s</string>
-    <string name="share_text_spending">How my spending changed, from PennyWise. It tracks spending from bank SMS on the phone itself. https://%1$s</string>
-    <string name="share_text_savings">My savings rate, from PennyWise. It tracks spending from bank SMS on the phone itself. https://%1$s</string>
-    <string name="share_text_goal">My goal so far, from PennyWise. It tracks spending from bank SMS on the phone itself. https://%1$s</string>
-    <string name="share_text_budget">How my budget went, from PennyWise. It tracks spending from bank SMS on the phone itself. https://%1$s</string>
+    <string name="share_text_recap">My recap, from Plutus. It tracks spending from bank SMS on the phone itself. https://%1$s</string>
+    <string name="share_text_spending">How my spending changed, from Plutus. It tracks spending from bank SMS on the phone itself. https://%1$s</string>
+    <string name="share_text_savings">My savings rate, from Plutus. It tracks spending from bank SMS on the phone itself. https://%1$s</string>
+    <string name="share_text_goal">My goal so far, from Plutus. It tracks spending from bank SMS on the phone itself. https://%1$s</string>
+    <string name="share_text_budget">How my budget went, from Plutus. It tracks spending from bank SMS on the phone itself. https://%1$s</string>
 
     <!-- Achievements card -->
     <string name="share_kind_achievements">Achievements</string>
@@ -139,5 +139,5 @@
         <item quantity="other">achievements earned</item>
     </plurals>
     <!-- %1$s = the app's website -->
-    <string name="share_text_achievements">My achievements, from PennyWise. It tracks spending from bank SMS on the phone itself. https://%1$s</string>
+    <string name="share_text_achievements">My achievements, from Plutus. It tracks spending from bank SMS on the phone itself. https://%1$s</string>
 </resources>

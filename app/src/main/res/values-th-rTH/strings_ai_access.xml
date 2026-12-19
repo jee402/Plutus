@@ -9,7 +9,7 @@
     <string name="ai_access_pro_only">การเข้าถึงของ AI เป็นฟีเจอร์ Pro</string>
     <string name="ai_access_unlock">ปลดล็อกด้วย Pro</string>
     <string name="ai_access_session_title">เซสชัน AI</string>
-    <string name="ai_access_session_off">ปิดอยู่ เลือกว่าจะให้ PennyWise เชื่อมต่อนานแค่ไหน หรือใช้ไทล์ PennyWise AI ในการตั้งค่าด่วน</string>
+    <string name="ai_access_session_off">ปิดอยู่ เลือกว่าจะให้ Plutus เชื่อมต่อนานแค่ไหน หรือใช้ไทล์ Plutus AI ในการตั้งค่าด่วน</string>
     <string name="ai_access_session_minutes">%d นาที</string>
     <string name="ai_access_session_on">เปิดอยู่ · เหลือ %1$d:%2$02d</string>
     <string name="ai_access_session_connecting">กำลังเชื่อมต่อ… · เหลือ %1$d:%2$02d</string>
@@ -48,8 +48,8 @@
     <string name="ai_access_all_disconnected">ตัดการเชื่อมต่อแอป AI ทุกแอปแล้ว</string>
     <string name="ai_access_offline">เชื่อมต่อรีเลย์ไม่ได้ ตรวจสอบอินเทอร์เน็ตแล้วลองอีกครั้ง</string>
     <string name="ai_session_channel">เซสชัน AI</string>
-    <string name="ai_session_channel_description">แสดงขณะที่แอป AI ที่เชื่อมต่ออ่านข้อมูล PennyWise ของคุณได้</string>
-    <string name="ai_session_notification_title">แอป AI อ่านข้อมูล PennyWise ของคุณได้อยู่</string>
+    <string name="ai_session_channel_description">แสดงขณะที่แอป AI ที่เชื่อมต่ออ่านข้อมูล Plutus ของคุณได้</string>
+    <string name="ai_session_notification_title">แอป AI อ่านข้อมูล Plutus ของคุณได้อยู่</string>
     <string name="ai_session_notification_connected">เชื่อมต่อแล้ว · อ่านอย่างเดียว</string>
     <string name="ai_session_notification_connecting">กำลังเชื่อมต่อ…</string>
     <string name="ai_session_tile_on">เปิด</string>

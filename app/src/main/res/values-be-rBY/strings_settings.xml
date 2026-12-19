@@ -7,7 +7,7 @@
     <!-- Shared dialog actions -->
     <string name="settings_action_cancel">Скасаваць</string>
     <!-- PennyWise Pro -->
-    <string name="settings_pro_title_upgrade">Перайсці на PennyWise Pro</string>
+    <string name="settings_pro_title_upgrade">Перайсці на Plutus Pro</string>
     <string name="settings_pro_subtitle_active">Актыўна · усе пашыраныя функцыі адкрыты</string>
     <string name="settings_pro_subtitle_upgrade">Неабмежаваныя правілы, выпіскі, экспарт і іншае</string>
     <!-- Personalization -->
@@ -213,7 +213,7 @@
     <string name="settings_save_backup_choose">Абярыце, як яе захаваць:</string>
     <string name="settings_save_backup_to_files">Захаваць у файлы</string>
     <string name="settings_save_backup_share">Падзяліцца</string>
-    <string name="settings_share_backup_subject">Рэзервовая копія PennyWise</string>
+    <string name="settings_share_backup_subject">Рэзервовая копія Plutus</string>
     <string name="settings_share_backup_chooser">Падзяліцца копіяй</string>
     <!-- Notifications -->
     <string name="settings_notifications_section">Апавяшчэнні</string>
@@ -226,7 +226,7 @@
     <!-- #994 step 4: pick apps whose notifications become suggested transactions -->
     <string name="settings_daily_summary_title">Штодзённая зводка</string>
     <string name="settings_daily_summary_subtitle">Зводка сённяшніх выдаткаў у 21:00</string>
-    <string name="settings_daily_summary_needs_permission">Дазвольце апавяшчэнні для PennyWise, каб атрымліваць штодзённую зводку.</string>
+    <string name="settings_daily_summary_needs_permission">Дазвольце апавяшчэнні для Plutus, каб атрымліваць штодзённую зводку.</string>
     <!-- AI Features -->
     <string name="settings_ai_section">Функцыі AI</string>
     <string name="settings_ai_chat_title">AI-памочнік у чаце</string>
@@ -349,10 +349,10 @@
     <string name="webhooks_editor_name">Назва</string>
     <string name="webhooks_editor_url">URL-адрас HTTPS</string>
     <plurals name="webhooks_editor_auto_on_warning">
-        <item quantity="one">PennyWise будзе адпраўляць абраныя фінансавыя даныя за межы гэтага тэлефона на гэты URL кожную %1$d гадзіну. Android можа затрымліваць фонавую адпраўку. Выкарыстоўвайце толькі URL, якому давяраеце.</item>
-        <item quantity="few">PennyWise будзе адпраўляць абраныя фінансавыя даныя за межы гэтага тэлефона на гэты URL кожныя %1$d гадзіны. Android можа затрымліваць фонавую адпраўку. Выкарыстоўвайце толькі URL, якому давяраеце.</item>
-        <item quantity="many">PennyWise будзе адпраўляць абраныя фінансавыя даныя за межы гэтага тэлефона на гэты URL кожныя %1$d гадзін. Android можа затрымліваць фонавую адпраўку. Выкарыстоўвайце толькі URL, якому давяраеце.</item>
-        <item quantity="other">PennyWise будзе адпраўляць абраныя фінансавыя даныя за межы гэтага тэлефона на гэты URL кожныя %1$d гадзіны. Android можа затрымліваць фонавую адпраўку. Выкарыстоўвайце толькі URL, якому давяраеце.</item>
+        <item quantity="one">Plutus будзе адпраўляць абраныя фінансавыя даныя за межы гэтага тэлефона на гэты URL кожную %1$d гадзіну. Android можа затрымліваць фонавую адпраўку. Выкарыстоўвайце толькі URL, якому давяраеце.</item>
+        <item quantity="few">Plutus будзе адпраўляць абраныя фінансавыя даныя за межы гэтага тэлефона на гэты URL кожныя %1$d гадзіны. Android можа затрымліваць фонавую адпраўку. Выкарыстоўвайце толькі URL, якому давяраеце.</item>
+        <item quantity="many">Plutus будзе адпраўляць абраныя фінансавыя даныя за межы гэтага тэлефона на гэты URL кожныя %1$d гадзін. Android можа затрымліваць фонавую адпраўку. Выкарыстоўвайце толькі URL, якому давяраеце.</item>
+        <item quantity="other">Plutus будзе адпраўляць абраныя фінансавыя даныя за межы гэтага тэлефона на гэты URL кожныя %1$d гадзіны. Android можа затрымліваць фонавую адпраўку. Выкарыстоўвайце толькі URL, якому давяраеце.</item>
     </plurals>
     <string name="webhooks_editor_auto_off_warning">Аўтаматычная адпраўка адключана. Ручная сінхранізацыя адпраўляе абраныя фінансавыя даныя за межы гэтага тэлефона на гэты URL. Выкарыстоўвайце толькі URL, якому давяраеце.</string>
     <string name="webhooks_editor_http_warning">HTTP перадае даныя і ўліковыя даныя ў загалоўках без шыфравання.</string>

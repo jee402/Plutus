@@ -110,11 +110,11 @@
     <string name="share_card_budget_spent_of">أُنفقت من %1$s</string>
     <!-- The message sent with the image, in the sharer's voice. It never carries a figure:
          those stay on the image, where the user chose them. %1$s = the app's website -->
-    <string name="share_text_recap">ملخصي من PennyWise، يتتبّع الإنفاق من رسائل البنك على الهاتف نفسه. https://%1$s</string>
-    <string name="share_text_spending">كيف تغيّر إنفاقي، من PennyWise، يتتبّع الإنفاق من رسائل البنك على الهاتف نفسه. https://%1$s</string>
-    <string name="share_text_savings">نسبة ادخاري، من PennyWise، يتتبّع الإنفاق من رسائل البنك على الهاتف نفسه. https://%1$s</string>
-    <string name="share_text_goal">تقدّمي نحو هدفي، من PennyWise، يتتبّع الإنفاق من رسائل البنك على الهاتف نفسه. https://%1$s</string>
-    <string name="share_text_budget">كيف كانت ميزانيتي، من PennyWise، يتتبّع الإنفاق من رسائل البنك على الهاتف نفسه. https://%1$s</string>
+    <string name="share_text_recap">ملخصي من Plutus، يتتبّع الإنفاق من رسائل البنك على الهاتف نفسه. https://%1$s</string>
+    <string name="share_text_spending">كيف تغيّر إنفاقي، من Plutus، يتتبّع الإنفاق من رسائل البنك على الهاتف نفسه. https://%1$s</string>
+    <string name="share_text_savings">نسبة ادخاري، من Plutus، يتتبّع الإنفاق من رسائل البنك على الهاتف نفسه. https://%1$s</string>
+    <string name="share_text_goal">تقدّمي نحو هدفي، من Plutus، يتتبّع الإنفاق من رسائل البنك على الهاتف نفسه. https://%1$s</string>
+    <string name="share_text_budget">كيف كانت ميزانيتي، من Plutus، يتتبّع الإنفاق من رسائل البنك على الهاتف نفسه. https://%1$s</string>
     <!-- Achievements card -->
     <string name="share_kind_achievements">الإنجازات</string>
     <string name="share_studio_section_achievements">الإنجازات على البطاقة</string>
@@ -133,5 +133,5 @@
         <item quantity="other">إنجاز مُحقَّق</item>
     </plurals>
     <!-- %1$s = the app's website -->
-    <string name="share_text_achievements">إنجازاتي، من PennyWise. يتتبّع الإنفاق من رسائل البنك على الهاتف نفسه. https://%1$s</string>
+    <string name="share_text_achievements">إنجازاتي، من Plutus. يتتبّع الإنفاق من رسائل البنك على الهاتف نفسه. https://%1$s</string>
 </resources>

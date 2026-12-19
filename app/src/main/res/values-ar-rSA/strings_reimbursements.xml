@@ -20,7 +20,7 @@
     <!-- %1$s is a currency code, %2$s the expense's date -->
     <string name="reimburse_sheet_hint">الأموال المستلمة بعملة %1$s منذ %2$s</string>
     <string name="reimburse_sheet_unlinked">بلا دفعة مرتبطة</string>
-    <string name="reimburse_sheet_unlinked_hint">نقدًا، أو دفعة لم يسجّلها PennyWise</string>
+    <string name="reimburse_sheet_unlinked_hint">نقدًا، أو دفعة لم يسجّلها Plutus</string>
     <string name="reimburse_sheet_empty">لم تُستلم أموال بهذه العملة منذ ذلك الحين.</string>
     <!-- Reimbursements screen -->
     <string name="reimburse_screen_title">المبالغ المستردة</string>

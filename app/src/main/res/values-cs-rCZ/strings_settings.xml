@@ -8,8 +8,8 @@
     <string name="settings_action_cancel">Zrušit</string>
     <string name="settings_action_ok">OK</string>
     <!-- PennyWise Pro -->
-    <string name="settings_pro_title_active">PennyWise Pro</string>
-    <string name="settings_pro_title_upgrade">Upgradovat na PennyWise Pro</string>
+    <string name="settings_pro_title_active">Plutus Pro</string>
+    <string name="settings_pro_title_upgrade">Upgradovat na Plutus Pro</string>
     <string name="settings_pro_subtitle_active">Aktivní · odemknuté funkce</string>
     <string name="settings_pro_subtitle_upgrade">Neomezená pravidla, prohlášení, vývoz a další</string>
     <!-- Personalization -->
@@ -215,7 +215,7 @@
     <string name="settings_save_backup_choose">Vyberte si, jak ho chcete uložit:</string>
     <string name="settings_save_backup_to_files">Uložit do souborů</string>
     <string name="settings_save_backup_share">Sdílet</string>
-    <string name="settings_share_backup_subject">PennyWise zálohování</string>
+    <string name="settings_share_backup_subject">Plutus zálohování</string>
     <string name="settings_share_backup_chooser">Sdílet zálohu</string>
     <!-- Notifications -->
     <string name="settings_notifications_section">Oznámení</string>
@@ -228,7 +228,7 @@
     <!-- #994 step 4: pick apps whose notifications become suggested transactions -->
     <string name="settings_daily_summary_title">Denní souhrn</string>
     <string name="settings_daily_summary_subtitle">Shrnutí dnešních výdajů ve 21:00</string>
-    <string name="settings_daily_summary_needs_permission">Povolte oznámení pro PennyWise, abyste dostávali denní souhrn.</string>
+    <string name="settings_daily_summary_needs_permission">Povolte oznámení pro Plutus, abyste dostávali denní souhrn.</string>
     <!-- AI Features -->
     <string name="settings_ai_section">Funkce AI</string>
     <string name="settings_ai_chat_title">AI Chat Asistent</string>
@@ -262,7 +262,7 @@
     <string name="settings_report_issue_title">Nahlásit problém</string>
     <string name="settings_report_issue_subtitle">Odeslat hlášení o chybách na GitHub</string>
     <!-- %1$s = app version, e.g. 2.18.0 -->
-    <string name="settings_app_version">PennyWise verze %1$s</string>
+    <string name="settings_app_version">Plutus verze %1$s</string>
     <!-- Settings hub: section headers -->
     <!-- Settings hub: the profile block and shortcut tiles -->
     <!-- %1$d = position of the color in the picker, e.g. 3 -->
@@ -352,10 +352,10 @@
     <string name="webhooks_editor_name">Název</string>
     <string name="webhooks_editor_url">URL endpointu (HTTPS)</string>
     <plurals name="webhooks_editor_auto_on_warning">
-        <item quantity="one">PennyWise bude každou %1$d hodinu odesílat vybraná finanční data mimo tento telefon na tuto URL. Android může doručení na pozadí zdržet. Používejte jen URL, které důvěřujete.</item>
-        <item quantity="few">PennyWise bude každé %1$d hodiny odesílat vybraná finanční data mimo tento telefon na tuto URL. Android může doručení na pozadí zdržet. Používejte jen URL, které důvěřujete.</item>
-        <item quantity="many">PennyWise bude každých %1$d hodiny odesílat vybraná finanční data mimo tento telefon na tuto URL. Android může doručení na pozadí zdržet. Používejte jen URL, které důvěřujete.</item>
-        <item quantity="other">PennyWise bude každých %1$d hodin odesílat vybraná finanční data mimo tento telefon na tuto URL. Android může doručení na pozadí zdržet. Používejte jen URL, které důvěřujete.</item>
+        <item quantity="one">Plutus bude každou %1$d hodinu odesílat vybraná finanční data mimo tento telefon na tuto URL. Android může doručení na pozadí zdržet. Používejte jen URL, které důvěřujete.</item>
+        <item quantity="few">Plutus bude každé %1$d hodiny odesílat vybraná finanční data mimo tento telefon na tuto URL. Android může doručení na pozadí zdržet. Používejte jen URL, které důvěřujete.</item>
+        <item quantity="many">Plutus bude každých %1$d hodiny odesílat vybraná finanční data mimo tento telefon na tuto URL. Android může doručení na pozadí zdržet. Používejte jen URL, které důvěřujete.</item>
+        <item quantity="other">Plutus bude každých %1$d hodin odesílat vybraná finanční data mimo tento telefon na tuto URL. Android může doručení na pozadí zdržet. Používejte jen URL, které důvěřujete.</item>
     </plurals>
     <string name="webhooks_editor_auto_off_warning">Automatické doručování je vypnuté. Ruční synchronizace odešle vybraná finanční data mimo tento telefon na tuto URL. Používejte jen URL, které důvěřujete.</string>
     <string name="webhooks_editor_http_warning">HTTP odesílá data i přihlašovací údaje v hlavičkách bez šifrování.</string>

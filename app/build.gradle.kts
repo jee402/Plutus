@@ -29,7 +29,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.pennywiseai.tracker"
+        applicationId = "com.plutus.finance"
         minSdk = 26
         targetSdk = 36
         versionCode = 112
@@ -47,6 +47,19 @@ android {
     }
 
     signingConfigs {
+        // Personal fork: a stable private key across GitHub Actions runners.
+        // Local development still uses AGP's default debug key unless configured.
+        val plutusKey = System.getenv("PLUTUS_KEYSTORE_FILE")
+        if (!plutusKey.isNullOrBlank()) {
+            val plutusPassword = requireNotNull(System.getenv("PLUTUS_KEYSTORE_PASSWORD"))
+            getByName("debug").apply {
+                storeFile = file(plutusKey)
+                storePassword = plutusPassword
+                keyAlias = "plutus"
+                keyPassword = plutusPassword
+                storeType = "PKCS12"
+            }
+        }
         // Only create signing config for non-F-Droid builds
         if (!gradle.startParameter.taskNames.any { it.contains("fdroid", ignoreCase = true) }) {
             if (localPropertiesFile.exists()) {

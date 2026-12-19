@@ -43,6 +43,7 @@ import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.isSpecified
 import androidx.compose.ui.graphics.takeOrElse
+import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -172,12 +173,33 @@ fun Mascot(
                 val scratch = Path()
                 val outline = Path()
                 val layer = Paint()
+                val transitionLayer = Paint()
                 val k = this.size.minDimension / BOX
                 onDrawBehind {
                     val pose = state.pose(motion).let { it.copy(gazeX = it.gazeX * direction, roll = it.roll * direction) }
                     if (colors != null) scale(k, k, pivot = Offset.Zero) { drawShadow(pose, colors.shadow) }
                     val decor = Decor(state.arrivedCue, state.arrivalProgress, tint, colors, scratch, layer)
-                    if (morph == null) {
+                    if (current == MascotShape.Owl || from?.shape == MascotShape.Owl) {
+                        // The two disconnected Torque arcs cannot use the owl's single-outline morph.
+                        // Crossfade only transitions involving the brand; keep every object morph intact.
+                        val progress = if (morph == null || from?.shape == current) 1f else state.morphProgress.coerceIn(0f, 1f)
+                        if (from != null && from.shape != current && progress < 1f) {
+                            withMascotAlpha(1f - progress, transitionLayer) {
+                                if (from.shape == MascotShape.Owl) drawTorque(pose, k, tint)
+                                else drawShape(
+                                    from.shape,
+                                    morph?.fromGeometry ?: from.shape.geometry(from.value),
+                                    pose,
+                                    k,
+                                    Decor(null, 1f, tint, colors, scratch, layer),
+                                )
+                            }
+                        }
+                        withMascotAlpha(progress, transitionLayer) {
+                            if (current == MascotShape.Owl) drawTorque(pose, k, tint)
+                            else drawShape(current, geometry, pose, k, decor)
+                        }
+                    } else if (morph == null || from?.owl?.let { it > 0f } == true) {
                         drawShape(current, geometry, pose, k, decor)
                     } else {
                         drawMorph(morph, current, geometry, state.morphProgress, pose, k, decor, outline)
@@ -198,10 +220,7 @@ internal fun DrawScope.drawStaticOwl(mood: MascotMood, tint: Color, rtl: Boolean
     val direction = if (rtl) -1f else 1f
     val pose = moodPose(mood, 0L, MOOD_MOTION_MS, 0f, MascotMotion.Still)
         .let { it.copy(gazeX = it.gazeX * direction, roll = it.roll * direction) }
-    // The owl reads only its body colour; the other roles are for objects.
-    val colors = MascotColors(tint, tint, tint, tint, tint, tint)
-    val decor = Decor(null, 1f, tint, colors, Path(), Paint())
-    drawShape(MascotShape.Owl, MascotShape.Owl.geometry(), pose, size.minDimension / BOX, decor)
+    drawTorque(pose, size.minDimension / BOX, tint)
 }
 
 /**
@@ -242,6 +261,31 @@ private fun Modifier.mascotGestures(state: MascotState, direction: Float): Modif
 private fun isSweeping(shape: MascotShape, mood: MascotMood) = shape == MascotShape.Bubble && mood == MascotMood.Thinking
 
 private const val BOX = 100f
+
+// Original Torque SVG, not an approximation of the arcs. The path is read-only after creation.
+private val torquePath: Path by lazy {
+    PathParser().parsePathString("M64 20H68C85.6731 20 100 34.3269 100 52V64H74V52C74 46.4772 69.5228 42 64 42V20Z").toPath()
+}
+
+private fun DrawScope.drawTorque(pose: MascotPose, k: Float, tint: Color) {
+    posed(pose, Offset(50f, 50f), k) {
+        scale(BOX / 120f, BOX / 120f, pivot = Offset.Zero) {
+            drawPath(torquePath, tint)
+            rotate(180f, pivot = Offset(60f, 60f)) { drawPath(torquePath, tint) }
+        }
+    }
+}
+
+private inline fun DrawScope.withMascotAlpha(alpha: Float, paint: Paint, content: DrawScope.() -> Unit) {
+    if (alpha >= 1f) {
+        content()
+    } else if (alpha > 0f) {
+        paint.alpha = alpha
+        drawContext.canvas.saveLayer(Rect(0f, 0f, size.width, size.height), paint)
+        content()
+        drawContext.canvas.restore()
+    }
+}
 
 /** Pill eyes are drawn this much larger in the two-tone glyph, so they still read at 24dp. */
 private const val TWO_TONE_EYE_SCALE = 1.5f

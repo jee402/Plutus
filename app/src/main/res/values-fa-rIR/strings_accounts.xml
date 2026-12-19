@@ -323,7 +323,7 @@
     <string name="net_worth_title">دارایی خالص</string>
     <string name="net_worth_back">بازگشت</string>
     <string name="net_worth_empty_headline">هنوز حسابی وجود ندارد</string>
-    <string name="net_worth_empty_body">یک حساب اضافه کنید یا به PennyWise اجازه دهید پیامک‌های بانکی شما را بخواند تا ببینید دارایی شما منهای بدهی‌هایتان چقدر است.</string>
+    <string name="net_worth_empty_body">یک حساب اضافه کنید یا به Plutus اجازه دهید پیامک‌های بانکی شما را بخواند تا ببینید دارایی شما منهای بدهی‌هایتان چقدر است.</string>
     <string name="net_worth_summary_hint">آنچه دارید منهای آنچه بدهکارید</string>
     <string name="net_worth_assets">حساب‌ها</string>
     <string name="net_worth_cards">کارت‌های اعتباری</string>

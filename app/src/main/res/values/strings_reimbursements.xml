@@ -22,7 +22,7 @@
     <!-- %1$s is a currency code, %2$s the expense's date -->
     <string name="reimburse_sheet_hint">Money received in %1$s since %2$s</string>
     <string name="reimburse_sheet_unlinked">No linked payment</string>
-    <string name="reimburse_sheet_unlinked_hint">Cash, or a payment PennyWise didn\'t record</string>
+    <string name="reimburse_sheet_unlinked_hint">Cash, or a payment Plutus didn\'t record</string>
     <string name="reimburse_sheet_empty">No money received in this currency since then.</string>
 
     <!-- Reimbursements screen -->

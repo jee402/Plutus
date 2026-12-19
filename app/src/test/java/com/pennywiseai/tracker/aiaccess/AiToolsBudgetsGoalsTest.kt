@@ -302,7 +302,7 @@ class AiToolsBudgetsGoalsTest {
         assertTrue(refused("update_budget", """{"id":"abc","name":"Y"}""").contains("list_budgets"))
         assertTrue(refused("update_budget", """{"id":"1","color":"red"}""").contains("isn't a field"))
         assertTrue(refused("update_budget", """{"id":"1"}""").startsWith("Nothing to change"))
-        assertTrue(refused("update_budget", """{"id":"2","name":"Y"}""").contains("only be changed in PennyWise"))
+        assertTrue(refused("update_budget", """{"id":"2","name":"Y"}""").contains("only be changed in Plutus"))
         assertTrue(refused("update_budget", """{"id":"1","limit":"1.234"}""").contains("decimal places"))
         assertTrue(refused("update_budget", """{"id":"1","rollover":"yes"}""").contains("true or false"))
         assertTrue(refused("update_budget", """{"id":"1","name":"nest egg"}""").contains("already exists"))

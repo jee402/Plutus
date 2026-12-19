@@ -60,7 +60,7 @@
     <string name="conscience_line_late_night_food_06">It\'s late, the food is real, and I\'m pretending to be asleep 😴</string>
 
     <!-- Late night, entertainment or shopping. Fact: a {category} purchase just now, between 11 PM and 5 AM. -->
-    <string name="conscience_line_late_night_01">{category} at this hour? Night-owl mode: on 🦉</string>
+    <string name="conscience_line_late_night_01">{category} at this hour? Late-night mode: on 🌙</string>
     <string name="conscience_line_late_night_02">The {category} night shift has clocked in 🌙</string>
     <string name="conscience_line_late_night_03">Late-night {category}. Morning-you will have questions ☕</string>
     <string name="conscience_line_late_night_04">Everyone\'s asleep except you and {category} 👀</string>

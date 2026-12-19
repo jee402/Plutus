@@ -22,6 +22,6 @@
     <string name="voice_error_permission">دسترسی به میکروفون خاموش است. برای اجازه دادن، روی میکروفون بزنید.</string>
     <string name="voice_error_generic">ورودی صوتی متوقف شد. دوباره تلاش کنید.</string>
     <string name="voice_online_title">از ورودی صوتی آنلاین برای %1$s استفاده شود؟</string>
-    <string name="voice_online_body">%1$s به صورت آفلاین در این گوشی در دسترس نیست. %2$s صدای شما را از طریق اینترنت به متن تبدیل می‌کند. PennyWise صدا را ضبط یا ذخیره نمی‌کند و خودتان متن را ارسال می‌کنید.</string>
+    <string name="voice_online_body">%1$s به صورت آفلاین در این گوشی در دسترس نیست. %2$s صدای شما را از طریق اینترنت به متن تبدیل می‌کند. Plutus صدا را ضبط یا ذخیره نمی‌کند و خودتان متن را ارسال می‌کنید.</string>
     <string name="voice_online_confirm">استفاده آنلاین</string>
 </resources>

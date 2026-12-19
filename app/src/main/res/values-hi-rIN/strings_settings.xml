@@ -8,7 +8,7 @@
     <string name="settings_action_cancel">रद्द करें</string>
     <string name="settings_action_ok">ठीक है</string>
     <!-- PennyWise Pro -->
-    <string name="settings_pro_title_upgrade">PennyWise Pro में अपग्रेड करें</string>
+    <string name="settings_pro_title_upgrade">Plutus Pro में अपग्रेड करें</string>
     <string name="settings_pro_subtitle_active">एक्टिव · सभी पावर फ़ीचर्स अनलॉक</string>
     <string name="settings_pro_subtitle_upgrade">अनलिमिटेड नियम, स्टेटमेंट, निर्यात और भी बहुत कुछ</string>
     <!-- Personalization -->
@@ -196,7 +196,7 @@
     <string name="settings_save_backup_choose">चुनें कि इसे कैसे सहेजना है:</string>
     <string name="settings_save_backup_to_files">Files में सहेजें</string>
     <string name="settings_save_backup_share">साझा करें</string>
-    <string name="settings_share_backup_subject">PennyWise बैकअप</string>
+    <string name="settings_share_backup_subject">Plutus बैकअप</string>
     <string name="settings_share_backup_chooser">बैकअप साझा करें</string>
     <!-- Notifications -->
     <string name="settings_notifications_section">सूचनाएँ</string>
@@ -209,7 +209,7 @@
     <!-- #994 step 4: pick apps whose notifications become suggested transactions -->
     <string name="settings_daily_summary_title">रोज़ का सारांश</string>
     <string name="settings_daily_summary_subtitle">रात 9 बजे आज के खर्च का सारांश</string>
-    <string name="settings_daily_summary_needs_permission">रोज़ का सारांश पाने के लिए PennyWise को नोटिफ़िकेशन की अनुमति दें।</string>
+    <string name="settings_daily_summary_needs_permission">रोज़ का सारांश पाने के लिए Plutus को नोटिफ़िकेशन की अनुमति दें।</string>
     <!-- AI Features -->
     <string name="settings_ai_section">AI फ़ीचर्स</string>
     <string name="settings_ai_chat_title">एआई चैट सहायक</string>
@@ -329,8 +329,8 @@
     <string name="webhooks_editor_name">नाम</string>
     <string name="webhooks_editor_url">HTTPS एंडपॉइंट URL</string>
     <plurals name="webhooks_editor_auto_on_warning">
-        <item quantity="one">PennyWise हर %1$d घंटे में चुना हुआ वित्तीय डेटा इस फ़ोन से बाहर इस URL पर भेजेगा। Android बैकग्राउंड डिलीवरी में देरी कर सकता है। सिर्फ़ भरोसेमंद URL ही इस्तेमाल करें।</item>
-        <item quantity="other">PennyWise हर %1$d घंटे में चुना हुआ वित्तीय डेटा इस फ़ोन से बाहर इस URL पर भेजेगा। Android बैकग्राउंड डिलीवरी में देरी कर सकता है। सिर्फ़ भरोसेमंद URL ही इस्तेमाल करें।</item>
+        <item quantity="one">Plutus हर %1$d घंटे में चुना हुआ वित्तीय डेटा इस फ़ोन से बाहर इस URL पर भेजेगा। Android बैकग्राउंड डिलीवरी में देरी कर सकता है। सिर्फ़ भरोसेमंद URL ही इस्तेमाल करें।</item>
+        <item quantity="other">Plutus हर %1$d घंटे में चुना हुआ वित्तीय डेटा इस फ़ोन से बाहर इस URL पर भेजेगा। Android बैकग्राउंड डिलीवरी में देरी कर सकता है। सिर्फ़ भरोसेमंद URL ही इस्तेमाल करें।</item>
     </plurals>
     <string name="webhooks_editor_auto_off_warning">ऑटोमैटिक डिलीवरी बंद है। मैनुअल सिंक चुना हुआ वित्तीय डेटा इस फ़ोन से बाहर इस URL पर भेजता है। सिर्फ़ भरोसेमंद URL ही इस्तेमाल करें।</string>
     <string name="webhooks_editor_http_warning">HTTP डेटा और हेडर क्रेडेंशियल बिना एन्क्रिप्शन के भेजता है।</string>

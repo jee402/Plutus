@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- ══ App lock ══ -->
-    <string name="applock_prompt_title">Desbloquear PennyWise</string>
+    <string name="applock_prompt_title">Desbloquear Plutus</string>
     <string name="applock_prompt_subtitle">Autentique-se para acessar seus dados de despesa</string>
     <string name="applock_prompt_description">Use sua credencial biométrica ou PIN do dispositivo</string>
     <string name="applock_icon_cd">App bloqueado</string>
-    <string name="applock_title">PennyWise está bloqueado</string>
+    <string name="applock_title">Plutus está bloqueado</string>
     <string name="applock_subtitle">Autentique-se para acessar seus dados de despesa</string>
     <string name="applock_unlock">Desbloquear</string>
     <string name="applock_no_screen_lock_notice">O bloqueio do app precisa de um bloqueio de tela. Configure um nas configurações do aparelho.</string>
@@ -24,10 +24,10 @@
     <string name="biometric_error_unknown">Status biométrico desconhecido</string>
     <!-- ══ SMS permission screen ══ -->
     <string name="permission_title">Ativar Detecção Automática de Transação</string>
-    <string name="permission_description">PennyWise pode detectar automaticamente e classificar suas transações bancárias a partir de mensagens SMS, poupando tempo e esforço.</string>
+    <string name="permission_description">Plutus pode detectar automaticamente e classificar suas transações bancárias a partir de mensagens SMS, poupando tempo e esforço.</string>
     <string name="permission_privacy_title">Sua privacidade é importante</string>
     <string name="permission_notification_title">Ativar Acesso a Notificações do Banco</string>
-    <string name="permission_notification_description">Permitir que o PennyWise leia notificações de transações de aplicativos bancários suportados. Isso ajuda a capturar compras quando o SMS estiver atrasado ou indisponível.</string>
+    <string name="permission_notification_description">Permitir que o Plutus leia notificações de transações de aplicativos bancários suportados. Isso ajuda a capturar compras quando o SMS estiver atrasado ou indisponível.</string>
     <string name="permission_notification_enabled">Acesso às notificações ativado</string>
     <string name="permission_notification_open_settings">Abrir configurações de acesso às notificações</string>
     <string name="permission_rationale">Sem acesso SMS, você precisará adicionar manualmente todas as suas transações. Nós só lemos mensagens bancárias, não conversas pessoais.</string>
@@ -94,7 +94,7 @@
     <string name="import_statement_select_spreadsheet">Selecionar extrato em Excel ou CSV</string>
     <string name="import_statement_xls_hint">Arquivo .xls antigo? Salve como .xlsx ou .csv antes.</string>
     <string name="import_statement_map_title">Mapear colunas</string>
-    <string name="import_statement_map_body">Diga ao PennyWise o que é cada coluna. Ele lembra disso no próximo extrato com as mesmas colunas.</string>
+    <string name="import_statement_map_body">Diga ao Plutus o que é cada coluna. Ele lembra disso no próximo extrato com as mesmas colunas.</string>
     <string name="import_statement_header_row">Linha de cabeçalho: %1$d</string>
     <string name="import_statement_header_row_up">Linha anterior</string>
     <string name="import_statement_header_row_down">Próxima linha</string>
@@ -123,11 +123,11 @@
     <string name="import_statement_cancel">Cancelar</string>
     <string name="import_statement_preview_title">Revise antes de importar</string>
     <string name="import_statement_preview_new">Novas</string>
-    <string name="import_statement_preview_matched">Já estão no PennyWise</string>
+    <string name="import_statement_preview_matched">Já estão no Plutus</string>
     <string name="import_statement_preview_account">Conta: %1$s</string>
     <string name="import_statement_preview_new_rows">Transações novas</string>
     <string name="import_statement_preview_new_rows_hint">Desmarque as que você não quer adicionar.</string>
-    <string name="import_statement_preview_all_matched">Todas as linhas deste extrato já estão no PennyWise.</string>
+    <string name="import_statement_preview_all_matched">Todas as linhas deste extrato já estão no Plutus.</string>
     <plurals name="import_statement_confirm">
         <item quantity="one">Importar %1$d transação</item>
         <item quantity="other">Importar %1$d transações</item>
@@ -137,16 +137,16 @@
     <string name="import_statement_balance_title">Conferência do saldo final</string>
     <string name="import_statement_balance_subtitle">%1$s em %2$s</string>
     <string name="import_statement_balance_statement">Segundo o extrato</string>
-    <string name="import_statement_balance_app">Segundo o PennyWise</string>
+    <string name="import_statement_balance_app">Segundo o Plutus</string>
     <string name="import_statement_balance_difference">Diferença</string>
-    <string name="import_statement_balance_unknown_note">O PennyWise não tem saldo desta conta em %1$s ou antes, então ainda não há com o que comparar.</string>
+    <string name="import_statement_balance_unknown_note">O Plutus não tem saldo desta conta em %1$s ou antes, então ainda não há com o que comparar.</string>
     <string name="import_statement_balance_match">Os saldos batem.</string>
     <string name="import_statement_balance_set">Definir saldo como %1$s</string>
-    <string name="import_statement_balance_set_note">Saldo do extrato mais o que o PennyWise registrou depois do fim do extrato.</string>
+    <string name="import_statement_balance_set_note">Saldo do extrato mais o que o Plutus registrou depois do fim do extrato.</string>
     <string name="import_statement_balance_applied">Saldo atualizado para %1$s.</string>
-    <string name="import_statement_balance_newer">Seu banco informou um saldo mais recente depois deste extrato, então o PennyWise mantém esse.</string>
+    <string name="import_statement_balance_newer">Seu banco informou um saldo mais recente depois deste extrato, então o Plutus mantém esse.</string>
     <!-- ══ Upgrade sheet (Pro) — wording is Play-policy reviewed (#802); keep as-is ══ -->
-    <string name="upgrade_title">PennyWise Pro</string>
+    <string name="upgrade_title">Plutus Pro</string>
     <string name="upgrade_subtitle_member">Todos os recursos Pro ativados</string>
     <string name="upgrade_subtitle_upgrade">Tudo desbloqueado com uma chave de licença</string>
     <string name="upgrade_enter_license_key">Digite a chave da licença</string>
@@ -165,7 +165,7 @@
     <string name="upgrade_get_help">Obter ajuda</string>
     <string name="upgrade_welcome_eyebrow">BEM</string>
     <string name="upgrade_celebration_title">Você é membro Pro</string>
-    <string name="upgrade_celebration_body">Obrigado por apoiar o PennyWise — todos os recursos da lista agora são seus.</string>
+    <string name="upgrade_celebration_body">Obrigado por apoiar o Plutus — todos os recursos da lista agora são seus.</string>
     <string name="upgrade_continue">Continuar</string>
     <string name="upgrade_active_eyebrow">ATIVO</string>
     <string name="upgrade_active_title">Todos os recursos Pro desbloqueados</string>
@@ -185,8 +185,8 @@
     <string name="upgrade_license_error_active_elsewhere">Esta chave já está ativa em outro dispositivo.</string>
     <string name="upgrade_license_error_offline">Não foi possível alcançar o servidor de licença. Verifique sua conexão e tente novamente.</string>
     <!-- ══ Onboarding ══ -->
-    <string name="onboarding_logo_cd">PennyWise</string>
-    <string name="onboarding_welcome_title">Bem-vindo ao PennyWise</string>
+    <string name="onboarding_logo_cd">Plutus</string>
+    <string name="onboarding_welcome_title">Bem-vindo ao Plutus</string>
     <string name="onboarding_welcome_body">Seu rastreador de despesas com energia de IA que detecta automaticamente transações de mensagens SMS.</string>
     <string name="onboarding_setup_heading">O que você vai configurar:</string>
     <string name="onboarding_setup_steps">1. Seu perfil\n2. Permissões de SMS para detecção automática\n3. Verificação inicial de transação\n4. Sua conta bancária principal</string>
@@ -201,7 +201,7 @@
     <string name="onboarding_background_color_title">Escolha uma cor de fundo</string>
     <string name="onboarding_selected_cd">Selecionado</string>
     <string name="onboarding_permission_title">Ativar detecção automática</string>
-    <string name="onboarding_permission_body">PennyWise detecta e categoriza automaticamente suas transações bancárias a partir de mensagens SMS.</string>
+    <string name="onboarding_permission_body">Plutus detecta e categoriza automaticamente suas transações bancárias a partir de mensagens SMS.</string>
     <string name="onboarding_scan_in_progress">Escanear suas mensagens...</string>
     <plurals name="onboarding_scan_processed">
         <item quantity="one">Mensagem %1$d / %2$d processada</item>
@@ -300,7 +300,7 @@
     <string name="chat_error_download_failed">O download falhou. Por favor, tente novamente.</string>
     <string name="chat_error_download_roaming">O download não é feito em roaming. Conecte-se ao Wi-Fi ou desative o roaming e tente de novo.</string>
     <string name="chat_download_notification_title">Modelo de chat IA</string>
-    <string name="chat_download_notification_description">Baixando o Assistente de chat IA para PennyWise</string>
+    <string name="chat_download_notification_description">Baixando o Assistente de chat IA para Plutus</string>
     <!-- ══ Smart Rules list ══ -->
     <string name="rules_title">Regras Inteligentes</string>
     <string name="rules_navigate_back">Navegar para trás</string>

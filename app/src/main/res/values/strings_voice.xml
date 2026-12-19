@@ -22,6 +22,6 @@
     <string name="voice_error_permission">Microphone access is off. Tap the mic to allow it.</string>
     <string name="voice_error_generic">Voice input stopped. Try again.</string>
     <string name="voice_online_title">Use online voice for %1$s?</string>
-    <string name="voice_online_body">%1$s isn\'t available offline on this phone. %2$s will turn your voice into text over the internet. PennyWise doesn\'t record or keep the audio, and you send the text yourself.</string>
+    <string name="voice_online_body">%1$s isn\'t available offline on this phone. %2$s will turn your voice into text over the internet. Plutus doesn\'t record or keep the audio, and you send the text yourself.</string>
     <string name="voice_online_confirm">Use online</string>
 </resources>

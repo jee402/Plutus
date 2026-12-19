@@ -2,7 +2,7 @@
 <!-- Tracking check-up widget: whether PennyWise is still reading bank SMS. -->
 <resources>
     <string name="widget_name_tracking">بررسی وضعیت ردیابی</string>
-    <string name="widget_tracking_description">اینکه آیا PennyWise همچنان پیامک‌های بانکی شما را می‌خواند یا خیر، و در صورت مشکل چه چیزی را باید اصلاح کنید.</string>
+    <string name="widget_tracking_description">اینکه آیا Plutus همچنان پیامک‌های بانکی شما را می‌خواند یا خیر، و در صورت مشکل چه چیزی را باید اصلاح کنید.</string>
     <string name="widget_tracking_on">ردیابی روشن است</string>
     <string name="widget_tracking_scanning">در حال اسکن پیامک‌ها…</string>
     <string name="widget_tracking_sms_off">دسترسی پیامک خاموش است</string>

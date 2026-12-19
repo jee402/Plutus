@@ -8,7 +8,7 @@
     <string name="settings_action_cancel">Cancelar</string>
     <string name="settings_action_ok">Aceptar</string>
     <!-- PennyWise Pro -->
-    <string name="settings_pro_title_upgrade">Pásate a PennyWise Pro</string>
+    <string name="settings_pro_title_upgrade">Pásate a Plutus Pro</string>
     <string name="settings_pro_subtitle_active">Activo · todas las funciones avanzadas desbloqueadas</string>
     <string name="settings_pro_subtitle_upgrade">Reglas, estados de cuenta, exportaciones ilimitadas y más</string>
     <!-- Personalization -->
@@ -195,7 +195,7 @@
     <string name="settings_save_backup_choose">Elige cómo quieres guardarla:</string>
     <string name="settings_save_backup_to_files">Guardar en Archivos</string>
     <string name="settings_save_backup_share">Compartir</string>
-    <string name="settings_share_backup_subject">Copia de seguridad de PennyWise</string>
+    <string name="settings_share_backup_subject">Copia de seguridad de Plutus</string>
     <string name="settings_share_backup_chooser">Compartir copia de seguridad</string>
     <!-- Notifications -->
     <string name="settings_notifications_section">Notificaciones</string>
@@ -208,7 +208,7 @@
     <!-- #994 step 4: pick apps whose notifications become suggested transactions -->
     <string name="settings_daily_summary_title">Resumen diario</string>
     <string name="settings_daily_summary_subtitle">Un resumen de los gastos del día a las 21:00</string>
-    <string name="settings_daily_summary_needs_permission">Permite las notificaciones de PennyWise para recibir el resumen diario.</string>
+    <string name="settings_daily_summary_needs_permission">Permite las notificaciones de Plutus para recibir el resumen diario.</string>
     <!-- AI Features -->
     <string name="settings_ai_section">Funciones de AI</string>
     <string name="settings_ai_chat_title">Asistente de chat con AI</string>
@@ -323,8 +323,8 @@
     <string name="webhooks_editor_name">Nombre</string>
     <string name="webhooks_editor_url">URL del endpoint HTTPS</string>
     <plurals name="webhooks_editor_auto_on_warning">
-        <item quantity="one">PennyWise enviará los datos financieros seleccionados fuera de este teléfono a esta URL cada %1$d hora. Android puede retrasar los envíos en segundo plano. Usa solo una URL de confianza.</item>
-        <item quantity="other">PennyWise enviará los datos financieros seleccionados fuera de este teléfono a esta URL cada %1$d horas. Android puede retrasar los envíos en segundo plano. Usa solo una URL de confianza.</item>
+        <item quantity="one">Plutus enviará los datos financieros seleccionados fuera de este teléfono a esta URL cada %1$d hora. Android puede retrasar los envíos en segundo plano. Usa solo una URL de confianza.</item>
+        <item quantity="other">Plutus enviará los datos financieros seleccionados fuera de este teléfono a esta URL cada %1$d horas. Android puede retrasar los envíos en segundo plano. Usa solo una URL de confianza.</item>
     </plurals>
     <string name="webhooks_editor_auto_off_warning">El envío automático está desactivado. La sincronización manual envía los datos financieros seleccionados fuera de este teléfono a esta URL. Usa solo una URL de confianza.</string>
     <string name="webhooks_editor_http_warning">HTTP envía los datos y las credenciales de los encabezados sin cifrar.</string>

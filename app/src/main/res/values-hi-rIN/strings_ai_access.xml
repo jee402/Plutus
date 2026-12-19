@@ -9,7 +9,7 @@
     <string name="ai_access_pro_only">AI एक्सेस एक Pro सुविधा है।</string>
     <string name="ai_access_unlock">Pro से अनलॉक करें</string>
     <string name="ai_access_session_title">AI सेशन</string>
-    <string name="ai_access_session_off">बंद है। चुनें कि PennyWise कितनी देर कनेक्ट रहे, या क्विक सेटिंग्स में PennyWise AI टाइल इस्तेमाल करें।</string>
+    <string name="ai_access_session_off">बंद है। चुनें कि Plutus कितनी देर कनेक्ट रहे, या क्विक सेटिंग्स में Plutus AI टाइल इस्तेमाल करें।</string>
     <string name="ai_access_session_minutes">%d मिनट</string>
     <string name="ai_access_session_on">चालू · %1$d:%2$02d बाकी</string>
     <string name="ai_access_session_connecting">कनेक्ट हो रहा है… · %1$d:%2$02d बाकी</string>
@@ -48,8 +48,8 @@
     <string name="ai_access_all_disconnected">हर AI ऐप डिस्कनेक्ट हो गया है।</string>
     <string name="ai_access_offline">रिले से कनेक्ट नहीं हो पाया। इंटरनेट कनेक्शन जाँचकर फिर कोशिश करें।</string>
     <string name="ai_session_channel">AI सेशन</string>
-    <string name="ai_session_channel_description">तब दिखता है जब कनेक्ट किए गए AI ऐप्स आपका PennyWise डेटा पढ़ सकते हैं</string>
-    <string name="ai_session_notification_title">AI ऐप्स आपका PennyWise डेटा पढ़ सकते हैं</string>
+    <string name="ai_session_channel_description">तब दिखता है जब कनेक्ट किए गए AI ऐप्स आपका Plutus डेटा पढ़ सकते हैं</string>
+    <string name="ai_session_notification_title">AI ऐप्स आपका Plutus डेटा पढ़ सकते हैं</string>
     <string name="ai_session_notification_connected">कनेक्टेड · सिर्फ़ पढ़ सकते हैं</string>
     <string name="ai_session_notification_connecting">कनेक्ट हो रहा है…</string>
     <string name="ai_session_tile_on">चालू</string>

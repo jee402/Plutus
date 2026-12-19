@@ -38,7 +38,7 @@
     <string name="review_coverage_span">Based on transactions recorded from %1$s to %2$s. Cash you didn\'t add isn\'t included.</string>
 
     <!-- PDF report: printed, so worded for paper rather than the screen -->
-    <string name="review_pdf_title">PennyWise report</string>
+    <string name="review_pdf_title">Plutus report</string>
     <!-- %1$s = profile name, or "All profiles" -->
     <string name="review_pdf_profile">Profile: %1$s</string>
     <!-- %1$s = date the report was made -->
@@ -63,7 +63,7 @@
     <!-- Weekly recap -->
     <string name="settings_weekly_summary_title">Weekly recap</string>
     <string name="settings_weekly_summary_subtitle">Last week\'s spending compared with the week before</string>
-    <string name="settings_weekly_summary_needs_permission">Allow notifications for PennyWise to get the weekly recap.</string>
+    <string name="settings_weekly_summary_needs_permission">Allow notifications for Plutus to get the weekly recap.</string>
     <string name="notif_weekly_channel_name">Weekly recap</string>
     <string name="notif_weekly_channel_description">A short recap of last week\'s spending</string>
     <!-- %1$s = amount -->

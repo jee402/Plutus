@@ -371,7 +371,7 @@
     <string name="recurring_field_active">Actif</string>
     <!-- %1$s = month name -->
     <string name="share_banner_title">%1$s, résumé</string>
-    <string name="share_banner_subtitle">Voir ce que PennyWise a suivi pour vous</string>
+    <string name="share_banner_subtitle">Voir ce que Plutus a suivi pour vous</string>
     <string name="share_banner_dismiss">Refuser</string>
     <!-- Shared transaction components -->
     <string name="quick_category_title">Changer de catégorie</string>

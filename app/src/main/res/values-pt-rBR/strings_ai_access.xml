@@ -9,7 +9,7 @@
     <string name="ai_access_pro_only">O acesso por AI é um recurso Pro.</string>
     <string name="ai_access_unlock">Desbloquear com Pro</string>
     <string name="ai_access_session_title">Sessão de AI</string>
-    <string name="ai_access_session_off">Desativada. Escolha por quanto tempo manter o PennyWise conectado ou use o bloco PennyWise AI nas Configurações rápidas.</string>
+    <string name="ai_access_session_off">Desativada. Escolha por quanto tempo manter o Plutus conectado ou use o bloco Plutus AI nas Configurações rápidas.</string>
     <string name="ai_access_session_on">Ativa · faltam %1$d:%2$02d</string>
     <string name="ai_access_session_connecting">Conectando… · faltam %1$d:%2$02d</string>
     <string name="ai_access_stop">Parar</string>
@@ -46,8 +46,8 @@
     <string name="ai_access_all_disconnected">Todos os apps de AI foram desconectados.</string>
     <string name="ai_access_offline">Não foi possível acessar o relay. Verifique sua conexão com a internet e tente de novo.</string>
     <string name="ai_session_channel">Sessão de AI</string>
-    <string name="ai_session_channel_description">Aparece enquanto apps de AI conectados podem ler seus dados do PennyWise</string>
-    <string name="ai_session_notification_title">Apps de AI podem ler seus dados do PennyWise</string>
+    <string name="ai_session_channel_description">Aparece enquanto apps de AI conectados podem ler seus dados do Plutus</string>
+    <string name="ai_session_notification_title">Apps de AI podem ler seus dados do Plutus</string>
     <string name="ai_session_notification_connected">Conectado · somente leitura</string>
     <string name="ai_session_notification_connecting">Conectando…</string>
     <string name="ai_session_tile_on">Ativada</string>

@@ -8,8 +8,8 @@
     <string name="settings_action_cancel">Abandonner</string>
     <string name="settings_action_ok">Ok</string>
     <!-- PennyWise Pro -->
-    <string name="settings_pro_title_active">PennyWise Pro</string>
-    <string name="settings_pro_title_upgrade">Mettre à niveau vers PennyWise Pro</string>
+    <string name="settings_pro_title_active">Plutus Pro</string>
+    <string name="settings_pro_title_upgrade">Mettre à niveau vers Plutus Pro</string>
     <string name="settings_pro_subtitle_active">Activé · toutes les fonctionnalités d\'énergie déverrouillées</string>
     <string name="settings_pro_subtitle_upgrade">Règles illimitées, relevés, exports et plus encore</string>
     <!-- Personalization -->
@@ -193,7 +193,7 @@
     <string name="settings_save_backup_choose">Choisissez comment vous voulez l\'enregistrer :</string>
     <string name="settings_save_backup_to_files">Enregistrer dans les fichiers</string>
     <string name="settings_save_backup_share">Partager</string>
-    <string name="settings_share_backup_subject">Sauvegarde PennyWise</string>
+    <string name="settings_share_backup_subject">Sauvegarde Plutus</string>
     <string name="settings_share_backup_chooser">Partager la sauvegarde</string>
     <!-- Notifications -->
     <string name="settings_notifications_section">Notifications</string>
@@ -206,7 +206,7 @@
     <!-- #994 step 4: pick apps whose notifications become suggested transactions -->
     <string name="settings_daily_summary_title">Résumé quotidien</string>
     <string name="settings_daily_summary_subtitle">Un récapitulatif des dépenses du jour à 21 h</string>
-    <string name="settings_daily_summary_needs_permission">Autorisez les notifications de PennyWise pour recevoir le résumé quotidien.</string>
+    <string name="settings_daily_summary_needs_permission">Autorisez les notifications de Plutus pour recevoir le résumé quotidien.</string>
     <!-- AI Features -->
     <string name="settings_ai_section">Fonctionnalités IA</string>
     <string name="settings_ai_chat_title">Assistant de chat IA</string>
@@ -239,7 +239,7 @@
     <string name="settings_report_issue_title">Signaler un problème</string>
     <string name="settings_report_issue_subtitle">Soumettre des rapports de bogue sur GitHub</string>
     <!-- %1$s = app version, e.g. 2.18.0 -->
-    <string name="settings_app_version">PennyWise v%1$s</string>
+    <string name="settings_app_version">Plutus v%1$s</string>
     <!-- Settings hub: section headers -->
     <!-- Settings hub: the profile block and shortcut tiles -->
     <!-- %1$d = position of the color in the picker, e.g. 3 -->
@@ -325,8 +325,8 @@
     <string name="webhooks_editor_name">Nom</string>
     <string name="webhooks_editor_url">URL de l\'endpoint HTTPS</string>
     <plurals name="webhooks_editor_auto_on_warning">
-        <item quantity="one">PennyWise enverra les données financières choisies hors de ce téléphone vers cette URL à intervalle de %1$d heure. Android peut retarder les envois en arrière-plan. N\'utilisez qu\'une URL de confiance.</item>
-        <item quantity="other">PennyWise enverra les données financières choisies hors de ce téléphone vers cette URL à intervalle de %1$d heures. Android peut retarder les envois en arrière-plan. N\'utilisez qu\'une URL de confiance.</item>
+        <item quantity="one">Plutus enverra les données financières choisies hors de ce téléphone vers cette URL à intervalle de %1$d heure. Android peut retarder les envois en arrière-plan. N\'utilisez qu\'une URL de confiance.</item>
+        <item quantity="other">Plutus enverra les données financières choisies hors de ce téléphone vers cette URL à intervalle de %1$d heures. Android peut retarder les envois en arrière-plan. N\'utilisez qu\'une URL de confiance.</item>
     </plurals>
     <string name="webhooks_editor_auto_off_warning">L\'envoi automatique est désactivé. La synchronisation manuelle envoie les données financières choisies hors de ce téléphone vers cette URL. N\'utilisez qu\'une URL de confiance.</string>
     <string name="webhooks_editor_http_warning">HTTP envoie les données et les identifiants des en-têtes sans chiffrement.</string>

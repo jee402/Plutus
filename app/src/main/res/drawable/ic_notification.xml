@@ -1,20 +1,14 @@
-<!-- PennyWise owl for the status bar / notification small icon. Solid white: the system tints it.
-     The mascot's drawing (MascotShapes.kt): a solid face with its eye rings, pill eyes and beak
-     cut out. One even-odd path: the face, then the two rings' joined outer edge (a hole), their
-     inner discs (solid again), and the eyes and beak (holes). -->
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Plutus Torque: original 120-unit SVG paths, with 180-degree rotational symmetry. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"
-    android:viewportWidth="100"
-    android:viewportHeight="100">
-    <path
-        android:fillColor="#FFFFFF"
-        android:fillType="evenOdd"
-        android:pathData="M50,19.5C58.5,19.5 64.5,20.5 69.5,22.2L75.3,15.3Q82.5,8.5 84.4,18.8L85.4,30.4C89.5,37.8 91.5,45 91.5,53C91.5,75.6 73.2,91.5 50,91.5C26.8,91.5 8.5,75.6 8.5,53C8.5,45 10.5,37.8 14.6,30.4L15.6,18.8Q17.5,8.5 24.7,15.3L30.5,22.2C35.5,20.5 41.5,19.5 50,19.5Z
-            M50,46.785A15.75,15.75 0,1 0,50 61.215A15.75,15.75 0,1 0,50 46.785Z
-            M24.75,54a11.25,11.25 0,1 0,22.5 0a11.25,11.25 0,1 0,-22.5 0Z
-            M52.75,54a11.25,11.25 0,1 0,22.5 0a11.25,11.25 0,1 0,-22.5 0Z
-            M33,50a3,3 0,0 1,6 0v8a3,3 0,0 1,-6 0Z
-            M61,50a3,3 0,0 1,6 0v8a3,3 0,0 1,-6 0Z
-            M50,64.5L54.5,70L50,76.5L45.5,70Z" />
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+    <group android:pivotX="60" android:pivotY="60" android:scaleX="1.0" android:scaleY="1.0">
+        <path android:fillColor="#FFFFFF" android:pathData="M64 20H68C85.6731 20 100 34.3269 100 52V64H74V52C74 46.4772 69.5228 42 64 42V20Z" />
+        <group android:pivotX="60" android:pivotY="60" android:rotation="180">
+            <path android:fillColor="#FFFFFF" android:pathData="M64 20H68C85.6731 20 100 34.3269 100 52V64H74V52C74 46.4772 69.5228 42 64 42V20Z" />
+        </group>
+    </group>
 </vector>

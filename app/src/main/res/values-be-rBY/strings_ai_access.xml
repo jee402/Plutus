@@ -9,7 +9,7 @@
     <string name="ai_access_pro_only">Доступ для AI — функцыя Pro.</string>
     <string name="ai_access_unlock">Адкрыць з Pro</string>
     <string name="ai_access_session_title">AI-сеанс</string>
-    <string name="ai_access_session_off">Выключаны. Выберыце, як доўга PennyWise будзе падключаны, або скарыстайцеся пліткай PennyWise AI у хуткіх наладах.</string>
+    <string name="ai_access_session_off">Выключаны. Выберыце, як доўга Plutus будзе падключаны, або скарыстайцеся пліткай Plutus AI у хуткіх наладах.</string>
     <string name="ai_access_session_minutes">%d хв</string>
     <string name="ai_access_session_on">Уключаны · засталося %1$d:%2$02d</string>
     <string name="ai_access_session_connecting">Падключэнне… · засталося %1$d:%2$02d</string>
@@ -48,8 +48,8 @@
     <string name="ai_access_all_disconnected">Усе AI-праграмы адключаны.</string>
     <string name="ai_access_offline">Не ўдалося звязацца з рэтранслятарам. Праверце падключэнне да інтэрнэту і паспрабуйце яшчэ раз.</string>
     <string name="ai_session_channel">AI-сеанс</string>
-    <string name="ai_session_channel_description">Паказваецца, пакуль падключаныя AI-праграмы могуць чытаць вашы даныя PennyWise</string>
-    <string name="ai_session_notification_title">AI-праграмы могуць чытаць вашы даныя PennyWise</string>
+    <string name="ai_session_channel_description">Паказваецца, пакуль падключаныя AI-праграмы могуць чытаць вашы даныя Plutus</string>
+    <string name="ai_session_notification_title">AI-праграмы могуць чытаць вашы даныя Plutus</string>
     <string name="ai_session_notification_connected">Падключана · толькі чытанне</string>
     <string name="ai_session_notification_connecting">Падключэнне…</string>
     <string name="ai_session_tile_on">Укл.</string>

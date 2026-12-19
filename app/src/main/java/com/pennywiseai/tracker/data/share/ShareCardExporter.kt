@@ -11,7 +11,7 @@ import java.io.File
 import java.io.FileOutputStream
 
 /** Printed on the share card and appended to the share text. */
-const val SHARE_CARD_URL = "pennywise.zynth.dev"
+const val SHARE_CARD_URL = "github.com/jee402/Plutus"
 
 /**
  * Writes a rendered share card to disk and hands it to the system share sheet.

@@ -9,7 +9,7 @@
     <string name="ai_access_pro_only">AI पहुँच Pro सुविधा हो।</string>
     <string name="ai_access_unlock">Pro बाट अनलक गर्नुहोस्</string>
     <string name="ai_access_session_title">AI सत्र</string>
-    <string name="ai_access_session_off">बन्द छ। PennyWise कति समय जोडिएर रहने छान्नुहोस्, वा Quick Settings मा PennyWise AI टाइल प्रयोग गर्नुहोस्।</string>
+    <string name="ai_access_session_off">बन्द छ। Plutus कति समय जोडिएर रहने छान्नुहोस्, वा Quick Settings मा Plutus AI टाइल प्रयोग गर्नुहोस्।</string>
     <string name="ai_access_session_minutes">%d मिनेट</string>
     <string name="ai_access_session_on">चालु · %1$d:%2$02d बाँकी</string>
     <string name="ai_access_session_connecting">जोडिँदै… · %1$d:%2$02d बाँकी</string>
@@ -48,8 +48,8 @@
     <string name="ai_access_all_disconnected">सबै AI app विच्छेद भए।</string>
     <string name="ai_access_offline">रिलेसम्म पुग्न सकिएन। इन्टरनेट जडान जाँच गरेर फेरि प्रयास गर्नुहोस्।</string>
     <string name="ai_session_channel">AI सत्र</string>
-    <string name="ai_session_channel_description">जोडिएका AI app ले तपाईंको PennyWise डेटा पढ्न सक्ने बेला देखिन्छ</string>
-    <string name="ai_session_notification_title">AI app ले तपाईंको PennyWise डेटा पढ्न सक्छन्</string>
+    <string name="ai_session_channel_description">जोडिएका AI app ले तपाईंको Plutus डेटा पढ्न सक्ने बेला देखिन्छ</string>
+    <string name="ai_session_notification_title">AI app ले तपाईंको Plutus डेटा पढ्न सक्छन्</string>
     <string name="ai_session_notification_connected">जोडियो · पढ्न मात्र</string>
     <string name="ai_session_notification_connecting">जोडिँदै…</string>
     <string name="ai_session_tile_on">चालु</string>

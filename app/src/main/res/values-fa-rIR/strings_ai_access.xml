@@ -10,7 +10,7 @@
     <string name="ai_access_pro_only">دسترسی هوش مصنوعی یکی از ویژگی‌های نسخه حرفه‌ای (Pro) است.</string>
     <string name="ai_access_unlock">باز کردن قفل با نسخه حرفه‌ای</string>
     <string name="ai_access_session_title">نشست هوش مصنوعی</string>
-    <string name="ai_access_session_off">خاموش. مدت زمان متصل ماندن PennyWise را انتخاب کنید، یا از کاشی PennyWise AI در تنظیمات سریع استفاده کنید.</string>
+    <string name="ai_access_session_off">خاموش. مدت زمان متصل ماندن Plutus را انتخاب کنید، یا از کاشی Plutus AI در تنظیمات سریع استفاده کنید.</string>
     <string name="ai_access_session_minutes">%d دقیقه</string>
     <string name="ai_access_session_on">روشن · %1$d : %2$02d باقی‌مانده</string>
     <string name="ai_access_session_connecting">در حال اتصال … · %1$d : %2$02d باقی‌مانده</string>
@@ -52,8 +52,8 @@
     <string name="ai_access_all_disconnected">اتصال همه برنامه‌های هوش مصنوعی قطع شد.</string>
     <string name="ai_access_offline">برقراری ارتباط با رله ممکن نشد. اتصال اینترنت خود را بررسی کنید و دوباره تلاش کنید.</string>
     <string name="ai_session_channel">نشست هوش مصنوعی</string>
-    <string name="ai_session_channel_description">زمانی نمایش داده می‌شود که برنامه‌های هوش مصنوعی متصل می‌توانند داده‌های PennyWise شما را بخوانند</string>
-    <string name="ai_session_notification_title">برنامه‌های هوش مصنوعی می‌توانند داده‌های PennyWise شما را بخوانند</string>
+    <string name="ai_session_channel_description">زمانی نمایش داده می‌شود که برنامه‌های هوش مصنوعی متصل می‌توانند داده‌های Plutus شما را بخوانند</string>
+    <string name="ai_session_notification_title">برنامه‌های هوش مصنوعی می‌توانند داده‌های Plutus شما را بخوانند</string>
     <string name="ai_session_notification_connected">متصل · فقط خواندنی</string>
     <string name="ai_session_notification_connected_changes">متصل · تغییرات مجاز</string>
     <string name="ai_session_notification_connecting">در حال اتصال …</string>

@@ -197,7 +197,7 @@ private fun fontWeightAdjustment(configuration: Configuration): Int =
  * types override that ("PennyWise Debug"), and the title would no longer
  * contain it.
  */
-private const val BRAND = "PennyWise"
+private const val BRAND = "Plutus"
 
 /** The longest wait for window focus before the wordmark plays anyway. */
 private const val MAX_FOCUS_WAIT_MS = 1_000L

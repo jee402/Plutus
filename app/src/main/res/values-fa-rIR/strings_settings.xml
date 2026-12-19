@@ -17,8 +17,8 @@
     <string name="settings_action_cancel">لغو</string>
     <string name="settings_action_ok">تأیید</string>
     <!-- PennyWise Pro -->
-    <string name="settings_pro_title_active">PennyWise Pro</string>
-    <string name="settings_pro_title_upgrade">ارتقا به PennyWise Pro</string>
+    <string name="settings_pro_title_active">Plutus Pro</string>
+    <string name="settings_pro_title_upgrade">ارتقا به Plutus Pro</string>
     <string name="settings_pro_subtitle_active">فعال · همه امکانات پیشرفته باز هستند</string>
     <string name="settings_pro_subtitle_upgrade">قوانین نامحدود، صورت‌حساب‌ها، خروجی گرفتن و موارد بیشتر</string>
     <!-- Personalization -->
@@ -282,7 +282,7 @@
     <string name="settings_save_backup_choose">نحوه ذخیره آن را انتخاب کنید:</string>
     <string name="settings_save_backup_to_files">ذخیره در فایل‌ها</string>
     <string name="settings_save_backup_share">اشتراک‌گذاری</string>
-    <string name="settings_share_backup_subject">نسخه پشتیبان PennyWise</string>
+    <string name="settings_share_backup_subject">نسخه پشتیبان Plutus</string>
     <string name="settings_share_backup_chooser">اشتراک‌گذاری نسخه پشتیبان</string>
     <!-- Notifications -->
     <string name="settings_notifications_section">اعلان‌ها</string>
@@ -293,7 +293,7 @@
     <string name="settings_notification_access_off">خاموش</string>
     <!-- Dismiss the SMS app's alert for a bank SMS PennyWise already alerted on -->
     <string name="settings_hide_sms_alerts_title">پنهان کردن هشدارهای پیامک بانکی</string>
-    <string name="settings_hide_sms_alerts_subtitle">پاک کردن هشدار برنامه پیام‌رسان برای پیامک بانکی که PennyWise درباره آن به شما هشدار داده است. پیامک در پیام‌های شما باقی می‌ماند.</string>
+    <string name="settings_hide_sms_alerts_subtitle">پاک کردن هشدار برنامه پیام‌رسان برای پیامک بانکی که Plutus درباره آن به شما هشدار داده است. پیامک در پیام‌های شما باقی می‌ماند.</string>
     <!-- #994 step 4: pick apps whose notifications become suggested transactions -->
     <string name="settings_tracked_apps_title">ردیابی برنامه‌های دیگر</string>
     <string name="settings_tracked_apps_subtitle_none">پیشنهاد تراکنش‌ها از اعلان‌های هر برنامه</string>
@@ -307,7 +307,7 @@
     <string name="settings_tracked_apps_done">انجام شد</string>
     <string name="settings_daily_summary_title">خلاصه روزانه</string>
     <string name="settings_daily_summary_subtitle">مروری بر هزینه‌های امروز در ساعت ۹ شب</string>
-    <string name="settings_daily_summary_needs_permission">برای دریافت خلاصه روزانه، اعلان‌ها را برای PennyWise مجاز کنید.</string>
+    <string name="settings_daily_summary_needs_permission">برای دریافت خلاصه روزانه، اعلان‌ها را برای Plutus مجاز کنید.</string>
     <!-- AI Features -->
     <string name="settings_ai_section">ویژگی‌های هوش مصنوعی</string>
     <string name="settings_ai_chat_title">دستیار گفتگوی هوش مصنوعی</string>
@@ -341,7 +341,7 @@
     <string name="settings_report_issue_title">گزارش مشکل</string>
     <string name="settings_report_issue_subtitle">ارسال گزارش خطا در گیت‌هاب</string>
     <!-- %1$s = app version, e.g. 2.18.0 -->
-    <string name="settings_app_version">PennyWise نسخه %1$s</string>
+    <string name="settings_app_version">Plutus نسخه %1$s</string>
     <!-- Settings hub: section headers -->
     <string name="settings_hub_money">پول شما</string>
     <string name="settings_hub_privacy_data">حریم خصوصی و داده‌ها</string>
@@ -388,12 +388,12 @@
     <string name="settings_ai_summary">گفتگوی روی دستگاه، اتصال برنامه‌های هوش مصنوعی</string>
     <string name="settings_developer_summary">وب‌هوک‌ها، جزئیات فنی</string>
     <!-- Settings pages: the short explanation at the top of each page -->
-    <string name="settings_tracking_intro">PennyWise پیامک‌ها و اعلان‌های بانکی را مستقیماً در همین گوشی می‌خواند تا تراکنش‌ها را برای شما اضافه کند.</string>
+    <string name="settings_tracking_intro">Plutus پیامک‌ها و اعلان‌های بانکی را مستقیماً در همین گوشی می‌خواند تا تراکنش‌ها را برای شما اضافه کند.</string>
     <string name="settings_accounts_categories_intro">انتخاب کنید کدام حساب‌ها ردیابی شوند و تراکنش‌ها چگونه مرتب شوند.</string>
     <string name="settings_planning_intro">چرخه بودجه، تراکنش‌های دوره‌ای و وام‌های خود را مدیریت کنید. چرخه بودجه بازه زمانی نمایش‌داده‌شده در صفحه اصلی و بینش‌ها را تعیین می‌کند.</string>
     <string name="settings_currency_intro">هر تراکنش ارز اصلی خود را حفظ می‌کند. ارز پیش‌فرض شما برای جمع کل و تبدیل‌ها استفاده می‌شود و حالت یکپارچه همه چیز را با یک ارز نمایش می‌دهد.</string>
     <string name="settings_formats_intro">انتخاب کنید متن، مبالغ و تاریخ‌ها چگونه در سراسر برنامه نمایش داده شوند.</string>
-    <string name="settings_notifications_intro">انتخاب کنید PennyWise درباره چه مواردی به شما اطلاع دهد. هر نوع هشدار را می‌توان به صورت جداگانه در تنظیمات سیستم نیز بی‌صدا کرد.</string>
+    <string name="settings_notifications_intro">انتخاب کنید Plutus درباره چه مواردی به شما اطلاع دهد. هر نوع هشدار را می‌توان به صورت جداگانه در تنظیمات سیستم نیز بی‌صدا کرد.</string>
     <string name="settings_security_intro">هنگامی که گوشی شما دست شخص دیگری است، امور مالی خود را خصوصی نگه دارید.</string>
     <string name="settings_data_intro">داده‌های شما فقط روی همین گوشی ذخیره می‌شوند، بنابراین پیش از تعویض یا بازنشانی دستگاه از آن‌ها پشتیبان تهیه کنید.</string>
     <string name="settings_ai_intro">گفتگوی هوش مصنوعی کاملاً روی گوشی شما اجرا می‌شود. برنامه‌های هوش مصنوعی متصل تنها زمانی که اجازه دهید می‌توانند داده‌های شما را بخوانند.</string>
@@ -494,8 +494,8 @@
     <string name="webhooks_editor_name">نام</string>
     <string name="webhooks_editor_url">نشانی نقطه پایانی HTTPS</string>
     <plurals name="webhooks_editor_auto_on_warning">
-        <item quantity="one">PennyWise داده‌های مالی انتخاب‌شده را هر %1$d ساعت از این گوشی به این نشانی ارسال می‌کند. اندروید ممکن است ارسال در پس‌زمینه را به تأخیر بیندازد. فقط از نشانی مورد اعتماد خود استفاده کنید.</item>
-        <item quantity="other">PennyWise داده‌های مالی انتخاب‌شده را هر %1$d ساعت از این گوشی به این نشانی ارسال می‌کند. اندروید ممکن است ارسال در پس‌زمینه را به تأخیر بیندازد. فقط از نشانی مورد اعتماد خود استفاده کنید.</item>
+        <item quantity="one">Plutus داده‌های مالی انتخاب‌شده را هر %1$d ساعت از این گوشی به این نشانی ارسال می‌کند. اندروید ممکن است ارسال در پس‌زمینه را به تأخیر بیندازد. فقط از نشانی مورد اعتماد خود استفاده کنید.</item>
+        <item quantity="other">Plutus داده‌های مالی انتخاب‌شده را هر %1$d ساعت از این گوشی به این نشانی ارسال می‌کند. اندروید ممکن است ارسال در پس‌زمینه را به تأخیر بیندازد. فقط از نشانی مورد اعتماد خود استفاده کنید.</item>
     </plurals>
     <string name="webhooks_editor_auto_off_warning">ارسال خودکار خاموش است. همگام‌سازی دستی داده‌های مالی انتخاب‌شده را از این گوشی به این نشانی ارسال می‌کند. فقط از نشانی مورد اعتماد خود استفاده کنید.</string>
     <string name="webhooks_editor_http_warning">HTTP داده‌ها و اطلاعات ورود هدر را بدون رمزنگاری ارسال می‌کند.</string>

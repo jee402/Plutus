@@ -2,7 +2,7 @@
 <resources>
     <!-- ══ Teach PennyWise a message (#279) ══ -->
     <string name="teach_action">Beibringen</string>
-    <string name="teach_title">PennyWise diese Nachricht beibringen</string>
+    <string name="teach_title">Plutus diese Nachricht beibringen</string>
     <string name="teach_field_amount">Betrag</string>
     <string name="teach_field_merchant">Händler</string>
     <string name="teach_field_account">Konto</string>
@@ -25,7 +25,7 @@
     <string name="teach_need_currency">Wähle die Währung</string>
     <string name="teach_need_format">Wähle, welcher Betrag es ist</string>
     <string name="teach_need_direction">Wähle Ausgabe oder Einnahme</string>
-    <string name="teach_cannot_learn">PennyWise kann diese Nachricht nicht zuverlässig wieder lesen. Tippe auf andere Wörter oder nimm mehr vom Namen des Händlers dazu.</string>
+    <string name="teach_cannot_learn">Plutus kann diese Nachricht nicht zuverlässig wieder lesen. Tippe auf andere Wörter oder nimm mehr vom Namen des Händlers dazu.</string>
     <string name="teach_saved">Hinzugefügt. Bei ähnlichen Nachrichten wirst du vorher gefragt.</string>
     <string name="teach_added">Hinzugefügt.</string>
     <string name="teach_settled">Nicht hinzugefügt: Sie ist schon vorhanden oder deine Einstellungen überspringen sie.</string>

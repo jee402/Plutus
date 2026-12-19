@@ -8,8 +8,8 @@
     <string name="settings_action_cancel">Отмена</string>
     <string name="settings_action_ok">ОК</string>
     <!-- PennyWise Pro -->
-    <string name="settings_pro_title_active">PennyWise Pro</string>
-    <string name="settings_pro_title_upgrade">Обновить до PennyWise Pro</string>
+    <string name="settings_pro_title_active">Plutus Pro</string>
+    <string name="settings_pro_title_upgrade">Обновить до Plutus Pro</string>
     <string name="settings_pro_subtitle_active">Активные · все функции разблокированы</string>
     <string name="settings_pro_subtitle_upgrade">Неограниченные правила, заявления, экспорт и многое другое</string>
     <!-- Personalization -->
@@ -215,7 +215,7 @@
     <string name="settings_save_backup_choose">Выберите, как вы хотите сохранить его:</string>
     <string name="settings_save_backup_to_files">Сохранить в файлы</string>
     <string name="settings_save_backup_share">Поделиться</string>
-    <string name="settings_share_backup_subject">Резервное копирование PennyWise</string>
+    <string name="settings_share_backup_subject">Резервное копирование Plutus</string>
     <string name="settings_share_backup_chooser">Поделиться резервным копией</string>
     <!-- Notifications -->
     <string name="settings_notifications_section">Уведомления</string>
@@ -228,7 +228,7 @@
     <!-- #994 step 4: pick apps whose notifications become suggested transactions -->
     <string name="settings_daily_summary_title">Итоги дня</string>
     <string name="settings_daily_summary_subtitle">Сводка расходов за день в 21:00</string>
-    <string name="settings_daily_summary_needs_permission">Разрешите уведомления для PennyWise, чтобы получать итоги дня.</string>
+    <string name="settings_daily_summary_needs_permission">Разрешите уведомления для Plutus, чтобы получать итоги дня.</string>
     <!-- AI Features -->
     <string name="settings_ai_section">Функции AI</string>
     <string name="settings_ai_chat_title">AI-чат-ассистент</string>
@@ -262,7 +262,7 @@
     <string name="settings_report_issue_title">Сообщить о проблеме</string>
     <string name="settings_report_issue_subtitle">Отправить сообщения об ошибках на GitHub</string>
     <!-- %1$s = app version, e.g. 2.18.0 -->
-    <string name="settings_app_version">PennyWise, версия %1$s</string>
+    <string name="settings_app_version">Plutus, версия %1$s</string>
     <!-- Settings hub: section headers -->
     <!-- Settings hub: the profile block and shortcut tiles -->
     <!-- %1$d = position of the color in the picker, e.g. 3 -->
@@ -352,10 +352,10 @@
     <string name="webhooks_editor_name">Название</string>
     <string name="webhooks_editor_url">URL адреса HTTPS</string>
     <plurals name="webhooks_editor_auto_on_warning">
-        <item quantity="one">PennyWise будет отправлять выбранные финансовые данные за пределы телефона на этот URL каждый %1$d час. Android может задерживать фоновую отправку. Используйте только URL, которому доверяете.</item>
-        <item quantity="few">PennyWise будет отправлять выбранные финансовые данные за пределы телефона на этот URL каждые %1$d часа. Android может задерживать фоновую отправку. Используйте только URL, которому доверяете.</item>
-        <item quantity="many">PennyWise будет отправлять выбранные финансовые данные за пределы телефона на этот URL каждые %1$d часов. Android может задерживать фоновую отправку. Используйте только URL, которому доверяете.</item>
-        <item quantity="other">PennyWise будет отправлять выбранные финансовые данные за пределы телефона на этот URL каждые %1$d часа. Android может задерживать фоновую отправку. Используйте только URL, которому доверяете.</item>
+        <item quantity="one">Plutus будет отправлять выбранные финансовые данные за пределы телефона на этот URL каждый %1$d час. Android может задерживать фоновую отправку. Используйте только URL, которому доверяете.</item>
+        <item quantity="few">Plutus будет отправлять выбранные финансовые данные за пределы телефона на этот URL каждые %1$d часа. Android может задерживать фоновую отправку. Используйте только URL, которому доверяете.</item>
+        <item quantity="many">Plutus будет отправлять выбранные финансовые данные за пределы телефона на этот URL каждые %1$d часов. Android может задерживать фоновую отправку. Используйте только URL, которому доверяете.</item>
+        <item quantity="other">Plutus будет отправлять выбранные финансовые данные за пределы телефона на этот URL каждые %1$d часа. Android может задерживать фоновую отправку. Используйте только URL, которому доверяете.</item>
     </plurals>
     <string name="webhooks_editor_auto_off_warning">Автоматическая отправка выключена. Ручная синхронизация отправляет выбранные финансовые данные за пределы телефона на этот URL. Используйте только URL, которому доверяете.</string>
     <string name="webhooks_editor_http_warning">HTTP передает данные и учетные данные из заголовков без шифрования.</string>

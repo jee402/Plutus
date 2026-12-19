@@ -310,7 +310,7 @@
     <!-- A selected chart point that averages several days: their first and last date -->
     <!-- Under the date range above: the averaged amount (%1$s). Keep it short. -->
     <!-- One-time Home card for engaged free users (#945). No price, link or website. -->
-    <string name="pro_home_card_title">PennyWise पसंद आ रहा है?</string>
+    <string name="pro_home_card_title">Plutus पसंद आ रहा है?</string>
     <string name="pro_home_card_body">Pro में मिलते हैं अनलिमिटेड नियम, लक्ष्य, निर्यात और स्टेटमेंट आयात।</string>
     <string name="pro_home_card_action">Pro देखें</string>
     <string name="pro_home_card_dismiss">हटाएं</string>

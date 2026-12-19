@@ -11,7 +11,7 @@
         <item quantity="one">%d step left.</item>
         <item quantity="other">%d steps left.</item>
     </plurals>
-    <string name="background_access_all_set">All set. PennyWise can keep tracking your bank messages in the background.</string>
+    <string name="background_access_all_set">All set. Plutus can keep tracking your bank messages in the background.</string>
 
     <string name="background_access_allow">Allow</string>
     <string name="background_access_open_settings">Open Settings</string>
@@ -23,26 +23,26 @@
     <string name="background_access_status_optional">Optional</string>
 
     <string name="background_access_battery_title">Battery: Unrestricted</string>
-    <string name="background_access_battery_why">Stops Android from putting PennyWise to sleep, so your bank transactions arrive on time. Find PennyWise in the list and choose Don\'t optimize.</string>
+    <string name="background_access_battery_why">Stops Android from putting Plutus to sleep, so your bank transactions arrive on time. Find Plutus in the list and choose Don\'t optimize.</string>
     <string name="background_access_activity_title">Background activity</string>
-    <string name="background_access_activity_why">PennyWise is set to Restricted. Open its battery settings and choose Unrestricted.</string>
+    <string name="background_access_activity_why">Plutus is set to Restricted. Open its battery settings and choose Unrestricted.</string>
     <string name="background_access_keep_title">Keep access when not opened</string>
-    <string name="background_access_keep_why">Turn off \"Pause app activity if unused\" or \"Remove permissions if app is unused\". Otherwise Android takes back PennyWise\'s SMS access after a few months.</string>
+    <string name="background_access_keep_why">Turn off \"Pause app activity if unused\" or \"Remove permissions if app is unused\". Otherwise Android takes back Plutus\'s SMS access after a few months.</string>
 
     <string name="background_access_oem_title_samsung">Never sleeping apps</string>
     <string name="background_access_oem_title_autostart">Autostart</string>
-    <string name="background_access_oem_howto_samsung">Prefer not to allow the battery step? Samsung can put PennyWise to sleep, so open this list, tap Add apps and pick PennyWise.</string>
-    <string name="background_access_oem_howto_xiaomi">Turn on Autostart for PennyWise. Path: Settings → Apps → Permissions → Background autostart.</string>
-    <string name="background_access_oem_howto_huawei">For PennyWise, turn off Manage automatically, then turn on Auto-launch, Secondary launch and Run in background. Path: Settings → Battery → App launch.</string>
-    <string name="background_access_oem_howto_coloros">Turn on Allow auto launch and Allow background activity for PennyWise. Not on the screen that opens? Look in App info → Battery usage.</string>
-    <string name="background_access_oem_howto_vivo">Turn on Autostart for PennyWise, then allow it in Settings → Battery → Background power consumption management.</string>
-    <string name="background_access_oem_howto_transsion">Allow PennyWise under Auto-start in the Phone Master app.</string>
-    <string name="background_access_oem_howto_asus">Allow PennyWise under Auto-start Manager in the Mobile Manager app.</string>
-    <string name="background_access_oem_howto_other">Some phones have their own background controls. In App info, turn on anything like Auto launch or Run in background for PennyWise.</string>
+    <string name="background_access_oem_howto_samsung">Prefer not to allow the battery step? Samsung can put Plutus to sleep, so open this list, tap Add apps and pick Plutus.</string>
+    <string name="background_access_oem_howto_xiaomi">Turn on Autostart for Plutus. Path: Settings → Apps → Permissions → Background autostart.</string>
+    <string name="background_access_oem_howto_huawei">For Plutus, turn off Manage automatically, then turn on Auto-launch, Secondary launch and Run in background. Path: Settings → Battery → App launch.</string>
+    <string name="background_access_oem_howto_coloros">Turn on Allow auto launch and Allow background activity for Plutus. Not on the screen that opens? Look in App info → Battery usage.</string>
+    <string name="background_access_oem_howto_vivo">Turn on Autostart for Plutus, then allow it in Settings → Battery → Background power consumption management.</string>
+    <string name="background_access_oem_howto_transsion">Allow Plutus under Auto-start in the Phone Master app.</string>
+    <string name="background_access_oem_howto_asus">Allow Plutus under Auto-start Manager in the Mobile Manager app.</string>
+    <string name="background_access_oem_howto_other">Some phones have their own background controls. In App info, turn on anything like Auto launch or Run in background for Plutus.</string>
 
     <string name="home_tracking_card_title">Tracking may miss transactions</string>
-    <string name="home_tracking_card_sms">PennyWise can\'t read your bank SMS. Allow SMS access to keep tracking.</string>
-    <string name="home_tracking_card_background">Android has restricted PennyWise in the background.</string>
+    <string name="home_tracking_card_sms">Plutus can\'t read your bank SMS. Allow SMS access to keep tracking.</string>
+    <string name="home_tracking_card_background">Android has restricted Plutus in the background.</string>
     <string name="home_tracking_card_fix">Fix</string>
     <string name="home_tracking_card_dismiss">Hide for a week</string>
 </resources>

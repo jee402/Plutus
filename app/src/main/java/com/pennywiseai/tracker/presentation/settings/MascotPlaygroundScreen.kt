@@ -186,7 +186,7 @@ fun MascotPlaygroundScreen(
                     }
                 }
                 Text(
-                    text = "${shape.name} · ${mood.name}",
+                    text = "${shape.displayName} · ${mood.name}",
                     style = MaterialTheme.typography.titleMedium,
                     modifier = Modifier.padding(top = Spacing.md),
                 )
@@ -279,7 +279,7 @@ fun MascotPlaygroundScreen(
                 items(MascotShape.entries, key = { it.name }) { rowShape ->
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(
-                            text = rowShape.name,
+                            text = rowShape.displayName,
                             style = MaterialTheme.typography.labelMedium,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
@@ -327,7 +327,7 @@ private fun GridCell(
             .clip(MaterialTheme.shapes.medium)
             .background(fill)
             .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
-            .semantics { contentDescription = "${shape.name}, ${mood.name}" },
+            .semantics { contentDescription = "${shape.displayName}, ${mood.name}" },
         contentAlignment = Alignment.Center,
     ) {
         Mascot(size = Dimensions.Icon.avatar, shape = shape, mood = mood, value = value)
@@ -354,3 +354,6 @@ private fun TransactionType.label(): Int = when (this) {
 
 /** The figure every value-drawing shape starts at, and shows in the grid until picked. */
 private const val SAMPLE_VALUE = 0.6f
+
+private val MascotShape.displayName: String
+    get() = if (this == MascotShape.Owl) "Torque" else name

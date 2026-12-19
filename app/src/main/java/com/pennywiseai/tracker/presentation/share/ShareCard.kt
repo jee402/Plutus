@@ -276,7 +276,7 @@ private fun BrandRow(p: SharePalette, periodLabel: String?) {
         )
         Spacer(Modifier.width(8.dp))
         Text(
-            text = "PENNYWISE",
+            text = "PLUTUS",
             style = Heading.copy(fontSize = 12.sp, fontWeight = FontWeight.Bold, letterSpacing = 2.sp, color = p.text),
         )
         Spacer(Modifier.weight(1f))

@@ -36,21 +36,21 @@
     <string name="widget_challenge_ended">پایان یافت با %1$s</string>
     <!-- Quick-add entry points: QS tile + launcher long-press shortcut -->
     <string name="tile_add_transaction">افزودن تراکنش</string>
-    <string name="ai_session_tile">PennyWise AI</string>
+    <string name="ai_session_tile">Plutus AI</string>
     <string name="shortcut_add_transaction_short">افزودن</string>
     <string name="shortcut_add_transaction_long">افزودن تراکنش</string>
     <!-- Developer's public donation address, shown in the "Support development"
          section on F-Droid builds (which have no Play billing). Intentionally
          public (a name-based UPI VPA, not a phone number). -->
     <string name="support_title">حمایت از توسعه</string>
-    <string name="support_subtitle">ساخته شده توسط یک توسعه‌دهنده مستقل — یک انعام کوچک به ادامه کار کمک می‌کند 🦉</string>
-    <string name="support_dialog_body">PennyWise رایگان و متن‌باز است و توسط یک توسعه‌دهنده مستقل ساخته شده است. همه چیز در این نسخه از قبل باز است. اگر برایتان مفید است، یک انعام به ادامه کار آن کمک می‌کند 🦉</string>
+    <string name="support_subtitle">ساخته شده توسط یک توسعه‌دهنده مستقل — یک انعام کوچک به ادامه کار کمک می‌کند</string>
+    <string name="support_dialog_body">PennyWise رایگان و متن‌باز است و توسط یک توسعه‌دهنده مستقل ساخته شده است. همه چیز در این نسخه از قبل باز است. اگر برایتان مفید است، یک انعام به ادامه کار آن کمک می‌کند</string>
     <string name="support_pay_via_upi">پرداخت از طریق UPI</string>
     <string name="support_close">بستن</string>
     <string name="support_copy_upi_id">کپی شناسه UPI</string>
     <string name="support_copied_toast">شناسه UPI کپی شد</string>
     <string name="support_no_upi_app">هیچ برنامه UPI یافت نشد. به جای آن شناسه UPI را کپی کنید.</string>
-    <string name="support_nudge_body">از PennyWise لذت می‌برید؟ از توسعه آن حمایت کنید 💛</string>
+    <string name="support_nudge_body">از Plutus لذت می‌برید؟ از توسعه آن حمایت کنید 💛</string>
     <string name="duplicate_accounts_title">حساب‌های تکراری احتمالی</string>
     <string name="duplicate_accounts_message">تفاوت در قالب پیامک‌های بانکی یا پردازش‌های قبلی ممکن است حساب‌های تکراری با سه و چهار رقم ایجاد کرده باشد. اگر %1$s و %2$s یک حساب هستند، آیا ادغام شوند؟ تراکنش‌ها به حساب چهاررقمی منتقل می‌شوند، تاریخچه موجودی آن حفظ می‌شود و پیامک‌های آینده به‌طور خودکار از آن استفاده خواهند کرد.</string>
     <string name="duplicate_accounts_merge">ادغام و به خاطر سپردن</string>
@@ -80,7 +80,7 @@
     <string name="mascot_playground_grid_title">همه شکل‌ها و حالت‌ها</string>
     <string name="mascot_playground_grid_body">برای نمایش در بالا، روی یکی ضربه بزنید.</string>
     <string name="update_ready_title">به‌روزرسانی آماده است</string>
-    <string name="update_ready_body">نسخه جدیدی از PennyWise دانلود شده است. برای نصب آن را مجدداً راه‌اندازی کنید.</string>
+    <string name="update_ready_body">نسخه جدیدی از Plutus دانلود شده است. برای نصب آن را مجدداً راه‌اندازی کنید.</string>
     <string name="update_restart">راه‌اندازی مجدد</string>
     <string name="update_later">بعداً</string>
     <!-- rd:home -->
@@ -184,7 +184,7 @@
     </plurals>
     <!-- rd:settings -->
     <string name="settings_notifications_permission_title">اجازه اعلان‌ها</string>
-    <string name="settings_notifications_permission_subtitle">خلاصه‌ها و هشدارهای PennyWise. پیام‌های بانکی که برنامه می‌خواند جدا هستند.</string>
+    <string name="settings_notifications_permission_subtitle">خلاصه‌ها و هشدارهای Plutus. پیام‌های بانکی که برنامه می‌خواند جدا هستند.</string>
     <string name="appearance_accessibility_section">دسترسی‌پذیری</string>
     <!-- rd:lead -->
     <string name="settings_help_community_subtitle">گفتگو با سایر کاربران PennyWise</string>

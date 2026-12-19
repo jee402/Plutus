@@ -8,8 +8,8 @@
     <string name="settings_action_cancel">Abbrechen</string>
     <string name="settings_action_ok">Ok</string>
     <!-- PennyWise Pro -->
-    <string name="settings_pro_title_active">PennyWise Pro</string>
-    <string name="settings_pro_title_upgrade">Upgrade auf PennyWise Pro</string>
+    <string name="settings_pro_title_active">Plutus Pro</string>
+    <string name="settings_pro_title_upgrade">Upgrade auf Plutus Pro</string>
     <string name="settings_pro_subtitle_active">Aktiv · Alle Leistungsmerkmale entsperrt</string>
     <string name="settings_pro_subtitle_upgrade">Unbegrenzte Regeln, Anweisungen, Exporte und mehr</string>
     <!-- Personalization -->
@@ -197,7 +197,7 @@
     <string name="settings_save_backup_choose">Wähle wie du es speichern möchtest:</string>
     <string name="settings_save_backup_to_files">In Dateien speichern</string>
     <string name="settings_save_backup_share">Teilen</string>
-    <string name="settings_share_backup_subject">PennyWise-Backup</string>
+    <string name="settings_share_backup_subject">Plutus-Backup</string>
     <string name="settings_share_backup_chooser">Backup teilen</string>
     <!-- Notifications -->
     <string name="settings_notifications_section">Benachrichtigungen</string>
@@ -210,7 +210,7 @@
     <!-- #994 step 4: pick apps whose notifications become suggested transactions -->
     <string name="settings_daily_summary_title">Tägliche Zusammenfassung</string>
     <string name="settings_daily_summary_subtitle">Ein Rückblick auf die heutigen Ausgaben um 21:00 Uhr</string>
-    <string name="settings_daily_summary_needs_permission">Erlauben Sie Benachrichtigungen für PennyWise, um die tägliche Zusammenfassung zu erhalten.</string>
+    <string name="settings_daily_summary_needs_permission">Erlauben Sie Benachrichtigungen für Plutus, um die tägliche Zusammenfassung zu erhalten.</string>
     <!-- AI Features -->
     <string name="settings_ai_section">KI-Funktionen</string>
     <string name="settings_ai_chat_title">KI-Chat-Assistent</string>
@@ -243,7 +243,7 @@
     <string name="settings_report_issue_title">Ein Problem melden</string>
     <string name="settings_report_issue_subtitle">Fehlerberichte auf GitHub senden</string>
     <!-- %1$s = app version, e.g. 2.18.0 -->
-    <string name="settings_app_version">PennyWise v%1$s</string>
+    <string name="settings_app_version">Plutus v%1$s</string>
     <!-- Settings hub: section headers -->
     <!-- Settings hub: the profile block and shortcut tiles -->
     <!-- %1$d = position of the color in the picker, e.g. 3 -->
@@ -327,8 +327,8 @@
     <!-- Editor -->
     <string name="webhooks_editor_url">HTTPS-Endpunkt-URL</string>
     <plurals name="webhooks_editor_auto_on_warning">
-        <item quantity="one">PennyWise sendet die ausgewählten Finanzdaten im Abstand von %1$d Stunde von diesem Telefon an diese URL. Android kann die Zustellung im Hintergrund verzögern. Verwenden Sie nur eine URL, der Sie vertrauen.</item>
-        <item quantity="other">PennyWise sendet die ausgewählten Finanzdaten alle %1$d Stunden von diesem Telefon an diese URL. Android kann die Zustellung im Hintergrund verzögern. Verwenden Sie nur eine URL, der Sie vertrauen.</item>
+        <item quantity="one">Plutus sendet die ausgewählten Finanzdaten im Abstand von %1$d Stunde von diesem Telefon an diese URL. Android kann die Zustellung im Hintergrund verzögern. Verwenden Sie nur eine URL, der Sie vertrauen.</item>
+        <item quantity="other">Plutus sendet die ausgewählten Finanzdaten alle %1$d Stunden von diesem Telefon an diese URL. Android kann die Zustellung im Hintergrund verzögern. Verwenden Sie nur eine URL, der Sie vertrauen.</item>
     </plurals>
     <string name="webhooks_editor_auto_off_warning">Die automatische Zustellung ist aus. Eine manuelle Synchronisierung sendet die ausgewählten Finanzdaten von diesem Telefon an diese URL. Verwenden Sie nur eine URL, der Sie vertrauen.</string>
     <string name="webhooks_editor_http_warning">HTTP sendet Daten und Zugangsdaten in den Headern unverschlüsselt.</string>

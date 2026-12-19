@@ -2,7 +2,7 @@
 <resources>
     <!-- ══ Teach PennyWise a message (#279) ══ -->
     <string name="teach_action">सिकाउनुहोस्</string>
-    <string name="teach_title">PennyWise लाई यो सन्देश सिकाउनुहोस्</string>
+    <string name="teach_title">Plutus लाई यो सन्देश सिकाउनुहोस्</string>
     <string name="teach_field_amount">रकम</string>
     <string name="teach_field_merchant">व्यापारी</string>
     <string name="teach_field_account">खाता</string>
@@ -25,7 +25,7 @@
     <string name="teach_need_currency">मुद्रा छान्नुहोस्</string>
     <string name="teach_need_format">कुन रकम हो छान्नुहोस्</string>
     <string name="teach_need_direction">खर्च वा आम्दानी छान्नुहोस्</string>
-    <string name="teach_cannot_learn">PennyWise ले यो सन्देश भरपर्दो रूपमा फेरि पढ्न सक्दैन। अरू शब्दहरू ट्याप गरेर हेर्नुहोस्, वा व्यापारीको नाम अझ थप्नुहोस्।</string>
+    <string name="teach_cannot_learn">Plutus ले यो सन्देश भरपर्दो रूपमा फेरि पढ्न सक्दैन। अरू शब्दहरू ट्याप गरेर हेर्नुहोस्, वा व्यापारीको नाम अझ थप्नुहोस्।</string>
     <string name="teach_saved">थपियो। यस्तै सन्देशहरू थप्नुअघि सोधिनेछ।</string>
     <string name="teach_added">थपियो।</string>
     <string name="teach_settled">थपिएन: यो पहिल्यै छ, वा तपाईँको सेटिङले छोड्छ।</string>

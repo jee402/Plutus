@@ -146,7 +146,7 @@ class AiBudgetsGoals @Inject constructor(
         val (name, limit) = database.withTransaction {
             val group = budgets.getActiveGroup(id) ?: throw Refused(noBudget(id))
             val existing = group.budget
-            if (existing.groupType != BudgetGroupType.LIMIT) throw Refused("\"${existing.name}\" is a savings target or expected-spend budget, which can only be changed in PennyWise → Budgets.")
+            if (existing.groupType != BudgetGroupType.LIMIT) throw Refused("\"${existing.name}\" is a savings target or expected-spend budget, which can only be changed in Plutus → Budgets.")
             val schedule = schedule(args, existing)
             if (rollover == true && !BudgetRollover.isAvailable(BudgetGroupType.LIMIT, schedule.period)) throw Refused(NO_ROLLOVER)
             val limit = sentLimit ?: existing.limitAmount.takeIf { it.signum() > 0 }
@@ -268,7 +268,7 @@ class AiBudgetsGoals @Inject constructor(
             dueDate = args.date("deadline") ?: today.plusYears(1), alreadySaved = saved.orEmpty(),
         )
         form.refusal(today, null)?.let { throw Refused(it) }
-        if (!goals.canCreateGoal(entitlementGate.isProEntitled.value)) throw Refused("PennyWise's free plan allows one active goal. Activate Pro in PennyWise to add more.")
+        if (!goals.canCreateGoal(entitlementGate.isProEntitled.value)) throw Refused("Plutus's free plan allows one active goal. Activate Pro in Plutus to add more.")
         checkNewGoalName(name, null)
         val id = goals.createGoal(
             name = form.name, targetAmount = form.targetAmount!!, currency = form.currency, dueDate = form.dueDate!!,
@@ -383,7 +383,7 @@ class AiBudgetsGoals @Inject constructor(
     }
 
     private fun JsonObject.currency(): String? = string("currency")?.uppercase()?.also {
-        if (it !in CurrencyFormatter.getSupportedCurrencies()) throw Refused("PennyWise doesn't support the currency \"$it\". Use a three-letter code such as INR, USD or EUR.")
+        if (it !in CurrencyFormatter.getSupportedCurrencies()) throw Refused("Plutus doesn't support the currency \"$it\". Use a three-letter code such as INR, USD or EUR.")
     }
 
     /** A positive amount, as typed: digits with an optional fraction, no more places than [currency] has. */

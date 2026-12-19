@@ -89,7 +89,7 @@ private fun ConscienceKind.emoji(): String = when (this) {
     ConscienceKind.COMEBACK -> "🪃"
     ConscienceKind.REPEAT -> "🔁"
     ConscienceKind.WEEKLY -> "🗓️"
-    ConscienceKind.LATE_NIGHT -> "🦉"
+    ConscienceKind.LATE_NIGHT -> "🌙"
     ConscienceKind.RECORD_DAY -> "🏆"
     ConscienceKind.SPIKE -> "📈"
     ConscienceKind.HELLO -> "👋"

@@ -19,8 +19,8 @@
     <string name="settings_action_ok">OK</string>
 
     <!-- PennyWise Pro -->
-    <string name="settings_pro_title_active">PennyWise Pro</string>
-    <string name="settings_pro_title_upgrade">Upgrade to PennyWise Pro</string>
+    <string name="settings_pro_title_active">Plutus Pro</string>
+    <string name="settings_pro_title_upgrade">Upgrade to Plutus Pro</string>
     <string name="settings_pro_subtitle_active">Active · all power features unlocked</string>
     <string name="settings_pro_subtitle_upgrade">Unlimited rules, statements, exports, and more</string>
 
@@ -296,7 +296,7 @@
     <string name="settings_save_backup_choose">Choose how you want to save it:</string>
     <string name="settings_save_backup_to_files">Save to Files</string>
     <string name="settings_save_backup_share">Share</string>
-    <string name="settings_share_backup_subject">PennyWise Backup</string>
+    <string name="settings_share_backup_subject">Plutus Backup</string>
     <string name="settings_share_backup_chooser">Share Backup</string>
 
     <!-- Notifications -->
@@ -308,7 +308,7 @@
     <string name="settings_notification_access_off">Off</string>
     <!-- Dismiss the SMS app's alert for a bank SMS PennyWise already alerted on -->
     <string name="settings_hide_sms_alerts_title">Hide Bank SMS Alerts</string>
-    <string name="settings_hide_sms_alerts_subtitle">Clear the messaging app\'s alert for a bank SMS PennyWise has alerted you about. The SMS stays in your messages.</string>
+    <string name="settings_hide_sms_alerts_subtitle">Clear the messaging app\'s alert for a bank SMS Plutus has alerted you about. The SMS stays in your messages.</string>
     <!-- #994 step 4: pick apps whose notifications become suggested transactions -->
     <string name="settings_tracked_apps_title">Track Other Apps</string>
     <string name="settings_tracked_apps_subtitle_none">Suggest transactions from any app\'s notifications</string>
@@ -322,7 +322,7 @@
     <string name="settings_tracked_apps_done">Done</string>
     <string name="settings_daily_summary_title">Daily summary</string>
     <string name="settings_daily_summary_subtitle">A recap of today\'s spending at 9\u00A0PM</string>
-    <string name="settings_daily_summary_needs_permission">Allow notifications for PennyWise to get the daily summary.</string>
+    <string name="settings_daily_summary_needs_permission">Allow notifications for Plutus to get the daily summary.</string>
 
     <!-- AI Features -->
     <string name="settings_ai_section">AI Features</string>
@@ -359,7 +359,7 @@
     <string name="settings_report_issue_title">Report an Issue</string>
     <string name="settings_report_issue_subtitle">Submit bug reports on GitHub</string>
     <!-- %1$s = app version, e.g. 2.18.0 -->
-    <string name="settings_app_version">PennyWise v%1$s</string>
+    <string name="settings_app_version">Plutus v%1$s</string>
 
     <!-- Settings hub: section headers -->
     <string name="settings_hub_money">Your money</string>
@@ -410,12 +410,12 @@
     <string name="settings_developer_summary">Webhooks, technical details</string>
 
     <!-- Settings pages: the short explanation at the top of each page -->
-    <string name="settings_tracking_intro">PennyWise reads bank messages and notifications right on this phone to add transactions for you.</string>
+    <string name="settings_tracking_intro">Plutus reads bank messages and notifications right on this phone to add transactions for you.</string>
     <string name="settings_accounts_categories_intro">Choose which accounts are tracked and how transactions get sorted.</string>
     <string name="settings_planning_intro">Manage your budget cycle, recurring transactions, and loans. The budget cycle sets the period shown on Home and in Insights.</string>
     <string name="settings_currency_intro">Every transaction keeps its original currency. Your default currency is used for totals and conversions, and Unified mode shows everything in one currency.</string>
     <string name="settings_formats_intro">Choose how text, amounts and dates appear across the app.</string>
-    <string name="settings_notifications_intro">Choose what PennyWise tells you about. Each alert type can also be silenced on its own in system settings.</string>
+    <string name="settings_notifications_intro">Choose what Plutus tells you about. Each alert type can also be silenced on its own in system settings.</string>
     <string name="settings_security_intro">Keep your finances private when someone else has your phone.</string>
     <string name="settings_data_intro">Your data lives only on this phone, so back it up before you switch or reset your device.</string>
     <string name="settings_ai_intro">AI chat runs entirely on your phone. Connected AI apps can read your data only while you allow it.</string>
@@ -542,8 +542,8 @@
     <string name="webhooks_editor_name">Name</string>
     <string name="webhooks_editor_url">HTTPS endpoint URL</string>
     <plurals name="webhooks_editor_auto_on_warning">
-        <item quantity="one">PennyWise will send the selected financial data outside this phone to this URL every %1$d hour. Android may delay background delivery. Only use a URL you trust.</item>
-        <item quantity="other">PennyWise will send the selected financial data outside this phone to this URL every %1$d hours. Android may delay background delivery. Only use a URL you trust.</item>
+        <item quantity="one">Plutus will send the selected financial data outside this phone to this URL every %1$d hour. Android may delay background delivery. Only use a URL you trust.</item>
+        <item quantity="other">Plutus will send the selected financial data outside this phone to this URL every %1$d hours. Android may delay background delivery. Only use a URL you trust.</item>
     </plurals>
     <string name="webhooks_editor_auto_off_warning">Automatic delivery is off. Manual sync sends the selected financial data outside this phone to this URL. Only use a URL you trust.</string>
     <string name="webhooks_editor_http_warning">HTTP sends data and header credentials without encryption.</string>

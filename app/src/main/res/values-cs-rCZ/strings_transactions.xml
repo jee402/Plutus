@@ -27,7 +27,7 @@
     <string name="txn_export_action_export">Exportovat</string>
     <string name="txn_export_action_export_first">Exportovat první %1$d</string>
     <string name="txn_export_action_done">Hotovo</string>
-    <string name="txn_export_share_subject">Export transakcí do PennyWise</string>
+    <string name="txn_export_share_subject">Export transakcí do Plutus</string>
     <string name="txn_export_share_chooser_title">Sdílet CSV</string>
     <string name="txn_export_action_share">Sdílet</string>
     <string name="txn_export_action_close">Zavřít</string>
@@ -392,7 +392,7 @@
     <string name="recurring_field_active">Aktivní</string>
     <!-- %1$s = month name -->
     <string name="share_banner_title">%1$ssečteno</string>
-    <string name="share_banner_subtitle">Podívejte se, co pro vás PennyWise zaznamenal</string>
+    <string name="share_banner_subtitle">Podívejte se, co pro vás Plutus zaznamenal</string>
     <string name="share_banner_dismiss">Odmítnout</string>
     <!-- Shared transaction components -->
     <string name="quick_category_title">Změnit kategorii</string>

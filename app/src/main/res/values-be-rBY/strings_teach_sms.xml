@@ -2,7 +2,7 @@
 <resources>
     <!-- ══ Teach PennyWise a message (#279) ══ -->
     <string name="teach_action">Навучыць</string>
-    <string name="teach_title">Навучыце PennyWise гэтаму паведамленню</string>
+    <string name="teach_title">Навучыце Plutus гэтаму паведамленню</string>
     <string name="teach_field_amount">Сума</string>
     <string name="teach_field_merchant">Атрымальнік</string>
     <string name="teach_field_account">Рахунак</string>
@@ -25,7 +25,7 @@
     <string name="teach_need_currency">Выберыце валюту</string>
     <string name="teach_need_format">Выберыце, якая гэта сума</string>
     <string name="teach_need_direction">Выберыце расход або прыход</string>
-    <string name="teach_cannot_learn">PennyWise не можа надзейна прачытаць гэта паведамленне зноў. Паспрабуйце націснуць на іншыя словы або дадайце больш з назвы атрымальніка.</string>
+    <string name="teach_cannot_learn">Plutus не можа надзейна прачытаць гэта паведамленне зноў. Паспрабуйце націснуць на іншыя словы або дадайце больш з назвы атрымальніка.</string>
     <string name="teach_saved">Дададзена. Пра падобныя паведамленні праграма спытае перад даданнем.</string>
     <string name="teach_added">Дададзена.</string>
     <string name="teach_settled">Не дададзена: яно ўжо ёсць або вашы налады яго прапускаюць.</string>

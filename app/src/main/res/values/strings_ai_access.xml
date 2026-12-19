@@ -12,7 +12,7 @@
     <string name="ai_access_unlock">Unlock with Pro</string>
 
     <string name="ai_access_session_title">AI session</string>
-    <string name="ai_access_session_off">Off. Pick how long to keep PennyWise connected, or use the PennyWise AI tile in Quick Settings.</string>
+    <string name="ai_access_session_off">Off. Pick how long to keep Plutus connected, or use the Plutus AI tile in Quick Settings.</string>
     <string name="ai_access_session_minutes">%d min</string>
     <string name="ai_access_session_on">On · %1$d:%2$02d left</string>
     <string name="ai_access_session_connecting">Connecting… · %1$d:%2$02d left</string>
@@ -61,8 +61,8 @@
     <string name="ai_access_offline">Couldn\'t reach the relay. Check your internet connection and try again.</string>
 
     <string name="ai_session_channel">AI session</string>
-    <string name="ai_session_channel_description">Shows while connected AI apps can read your PennyWise data</string>
-    <string name="ai_session_notification_title">AI apps can read your PennyWise data</string>
+    <string name="ai_session_channel_description">Shows while connected AI apps can read your Plutus data</string>
+    <string name="ai_session_notification_title">AI apps can read your Plutus data</string>
     <string name="ai_session_notification_connected">Connected · read-only</string>
     <string name="ai_session_notification_connected_changes">Connected · changes allowed</string>
     <string name="ai_session_notification_connecting">Connecting…</string>

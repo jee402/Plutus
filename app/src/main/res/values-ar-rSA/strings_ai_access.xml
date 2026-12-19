@@ -10,7 +10,7 @@
     <string name="ai_access_pro_only">وصول الذكاء الاصطناعي ميزة في Pro.</string>
     <string name="ai_access_unlock">افتح مع Pro</string>
     <string name="ai_access_session_title">جلسة الذكاء الاصطناعي</string>
-    <string name="ai_access_session_off">متوقفة. اختر مدة بقاء PennyWise متصلًا، أو استخدم مربع PennyWise AI في الإعدادات السريعة.</string>
+    <string name="ai_access_session_off">متوقفة. اختر مدة بقاء Plutus متصلًا، أو استخدم مربع Plutus AI في الإعدادات السريعة.</string>
     <string name="ai_access_session_minutes">%d دقيقة</string>
     <string name="ai_access_session_on">تعمل · متبقٍ %1$d:%2$02d</string>
     <string name="ai_access_session_connecting">جارٍ الاتصال… · متبقٍ %1$d:%2$02d</string>
@@ -52,8 +52,8 @@
     <string name="ai_access_all_disconnected">تم قطع اتصال كل تطبيقات الذكاء الاصطناعي.</string>
     <string name="ai_access_offline">تعذّر الوصول إلى خادم الترحيل. تحقّق من اتصالك بالإنترنت وحاول مرة أخرى.</string>
     <string name="ai_session_channel">جلسة الذكاء الاصطناعي</string>
-    <string name="ai_session_channel_description">يظهر طوال سماحك لتطبيقات الذكاء الاصطناعي المتصلة بقراءة بياناتك في PennyWise</string>
-    <string name="ai_session_notification_title">تطبيقات الذكاء الاصطناعي تستطيع قراءة بياناتك في PennyWise</string>
+    <string name="ai_session_channel_description">يظهر طوال سماحك لتطبيقات الذكاء الاصطناعي المتصلة بقراءة بياناتك في Plutus</string>
+    <string name="ai_session_notification_title">تطبيقات الذكاء الاصطناعي تستطيع قراءة بياناتك في Plutus</string>
     <string name="ai_session_notification_connected">متصل · للقراءة فقط</string>
     <string name="ai_session_notification_connected_changes">متصل · التعديل مسموح</string>
     <string name="ai_session_notification_connecting">جارٍ الاتصال…</string>

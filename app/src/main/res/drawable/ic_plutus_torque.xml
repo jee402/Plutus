@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Plutus Torque: original 120-unit SVG paths, with 180-degree rotational symmetry. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+    <group android:pivotX="60" android:pivotY="60" android:scaleX="1" android:scaleY="1">
+        <path android:fillColor="#FFFFFF" android:pathData="M64 20H68C85.6731 20 100 34.3269 100 52V64H74V52C74 46.4772 69.5228 42 64 42V20Z" />
+        <group android:pivotX="60" android:pivotY="60" android:rotation="180">
+            <path android:fillColor="#FFFFFF" android:pathData="M64 20H68C85.6731 20 100 34.3269 100 52V64H74V52C74 46.4772 69.5228 42 64 42V20Z" />
+        </group>
+    </group>
+</vector>
