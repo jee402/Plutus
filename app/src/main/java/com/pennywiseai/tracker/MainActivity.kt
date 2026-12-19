@@ -1,5 +1,6 @@
 package com.pennywiseai.tracker
 
+import android.app.ActivityManager
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
@@ -135,6 +136,11 @@ class MainActivity : FragmentActivity() {
         installSplashScreen().setKeepOnScreenCondition { !com.pennywiseai.tracker.utils.AmountPrivacy.loaded }
 
         super.onCreate(savedInstanceState)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            // MIUI Recents may retain the original app icon; set an explicit fresh raster resource.
+            @Suppress("DEPRECATION")
+            setTaskDescription(ActivityManager.TaskDescription(getString(R.string.app_name), R.mipmap.ic_plutus_recents, 0))
+        }
         enableEdgeToEdge()
 
         // With App Lock on, the Recents card is blank instead of the last screen

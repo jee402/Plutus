@@ -9,7 +9,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -24,7 +24,11 @@ jobs:
       - uses: gradle/actions/setup-gradle@0723195856401067f7a2779048b490ace7a47d7c
       - name: Verify app source
         run: ./init.sh app
-      - name: Build with persistent private signing identity
+      - name: Build optimised personal F-Droid release
+        run: |
+          ./gradlew :app:assembleFdroidRelease --build-cache --no-daemon \
+            -PplutusPersonalVersionCode=113 -PplutusPersonalVersionName=0.1.1
+      - name: Sign with persistent private signing identity and verify update compatibility
         shell: bash
         env:
           PLUTUS_KEYSTORE_B64: ${{ secrets.PLUTUS_KEYSTORE_B64 }}
@@ -33,27 +37,38 @@ jobs:
           set -euo pipefail
           test -n "$PLUTUS_KEYSTORE_B64" && test -n "$PLUTUS_KEYSTORE_PASSWORD"
           umask 077
-          export PLUTUS_KEYSTORE_FILE="$RUNNER_TEMP/plutus.p12"
-          trap 'rm -f "$PLUTUS_KEYSTORE_FILE"' EXIT
-          printf '%s' "$PLUTUS_KEYSTORE_B64" | base64 --decode > "$PLUTUS_KEYSTORE_FILE"
-          keytool -list -storetype PKCS12 -keystore "$PLUTUS_KEYSTORE_FILE" -storepass:env PLUTUS_KEYSTORE_PASSWORD -alias plutus >/dev/null
-          ./gradlew :app:assembleStandardDebug --build-cache --no-daemon
-      - name: Verify and package
-        shell: bash
-        run: |
-          set -euo pipefail
-          mkdir -p dist
-          cp app/build/outputs/apk/standard/debug/app-standard-universal-debug.apk dist/Plutus-v0.1-personal.apk
+          KEYSTORE="$RUNNER_TEMP/plutus.p12"
+          ALIGNED="$RUNNER_TEMP/plutus-aligned.apk"
+          trap 'rm -f "$KEYSTORE" "$ALIGNED"' EXIT
+          printf '%s' "$PLUTUS_KEYSTORE_B64" | base64 --decode > "$KEYSTORE"
+          keytool -list -storetype PKCS12 -keystore "$KEYSTORE" -storepass:env PLUTUS_KEYSTORE_PASSWORD -alias plutus >/dev/null
+
+          mapfile -t APK_FILES < <(find app/build/outputs/apk/fdroid/release -maxdepth 1 -type f -name '*.apk')
+          test "${#APK_FILES[@]}" -eq 1
           AAPT="$(find "$ANDROID_HOME/build-tools" -type f -name aapt | sort -V | tail -1)"
           APKSIGNER="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -1)"
-          "$AAPT" dump badging dist/Plutus-v0.1-personal.apk > dist/apk-info.txt
-          grep -F "package: name='com.plutus.finance.debug'" dist/apk-info.txt
+          ZIPALIGN="$(find "$ANDROID_HOME/build-tools" -type f -name zipalign | sort -V | tail -1)"
+          mkdir -p dist
+          APK=dist/Plutus-v0.1.1-personal.apk
+          "$ZIPALIGN" -f -P 16 4 "${APK_FILES[0]}" "$ALIGNED"
+          "$APKSIGNER" sign --ks "$KEYSTORE" --ks-type PKCS12 --ks-key-alias plutus \
+            --ks-pass env:PLUTUS_KEYSTORE_PASSWORD --key-pass env:PLUTUS_KEYSTORE_PASSWORD --out "$APK" "$ALIGNED"
+
+          "$AAPT" dump badging "$APK" > dist/apk-info.txt
+          grep -F "package: name='com.plutus.finance.debug' versionCode='113' versionName='0.1.1'" dist/apk-info.txt
           grep -F "application-label:'Plutus'" dist/apk-info.txt
-          "$APKSIGNER" verify --verbose --print-certs dist/Plutus-v0.1-personal.apk > dist/signing-certificate.txt
-          (cd dist && sha256sum Plutus-v0.1-personal.apk > SHA256SUMS.txt)
+          if grep -q '^application-debuggable' dist/apk-info.txt; then
+            echo "::error::Personal release is debuggable"; exit 1
+          fi
+          "$APKSIGNER" verify --verbose --print-certs "$APK" > dist/signing-certificate.txt
+          # Public certificate digest of the already-installed v0.1. Never put a private key in source.
+          grep -Fi 'certificate SHA-256 digest: aef87afaeaada85887f9d6b364fd4f71da1b795af9c400686f94ebda2d55e24d' dist/signing-certificate.txt
+          unzip -Z1 "$APK" > "$RUNNER_TEMP/plutus-apk-contents.txt"
+          grep -Fx 'assets/dexopt/baseline.prof' "$RUNNER_TEMP/plutus-apk-contents.txt"
+          (cd dist && sha256sum Plutus-v0.1.1-personal.apk > SHA256SUMS.txt)
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: Plutus-v0.1-personal
+          name: Plutus-v0.1.1-personal
           path: dist/
           if-no-files-found: error
           retention-days: 7

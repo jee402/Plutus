@@ -9,7 +9,7 @@
         <item name="windowSplashScreenBackground">#000000</item>
         
         <!-- Use the app icon as splash icon -->
-        <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher</item>
+        <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_plutus_launcher</item>
         
         <!-- Set splash screen duration (Android 12+) -->
         <item name="windowSplashScreenAnimationDuration">1000</item>

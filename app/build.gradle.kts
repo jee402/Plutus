@@ -224,7 +224,17 @@ val benchmarkBuildTypes = listOf("benchmarkRelease", "nonMinifiedRelease")
 android.sourceSets {
     benchmarkBuildTypes.forEach { maybeCreate(it).kotlin.directories.add("src/benchmarkSeed/java") }
 }
+// Personal releases are an in-place upgrade from the originally installed debug APK.
+// Keep upstream release versioning and other variants untouched.
+val plutusPersonalVersionCode = providers.gradleProperty("plutusPersonalVersionCode")
 androidComponents.onVariants { variant ->
+    if (plutusPersonalVersionCode.isPresent && variant.name == "fdroidRelease") {
+        variant.applicationId.set("com.plutus.finance.debug")
+        variant.outputs.forEach { output ->
+            output.versionCode.set(plutusPersonalVersionCode.map { it.toInt() })
+            output.versionName.set(providers.gradleProperty("plutusPersonalVersionName"))
+        }
+    }
     if (variant.buildType in benchmarkBuildTypes) {
         variant.applicationId.set("com.pennywiseai.tracker.benchmark")
         variant.sources.manifests.addStaticManifestFile("src/benchmarkSeed/AndroidManifest.xml")
