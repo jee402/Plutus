@@ -227,6 +227,17 @@ android.sourceSets {
 // Personal releases are an in-place upgrade from the originally installed debug APK.
 // Keep upstream release versioning and other variants untouched.
 val plutusPersonalVersionCode = providers.gradleProperty("plutusPersonalVersionCode")
+// Google identity is opt-in for personal APKs only; ordinary upstream builds
+// retain their existing dependencies and a no-op cloud settings component.
+android.sourceSets {
+    getByName("standard").kotlin.directories.add("src/noPlutusCloud/java")
+    getByName("fdroid").kotlin.directories.add(
+        if (plutusPersonalVersionCode.isPresent) "src/plutusCloud/java" else "src/noPlutusCloud/java"
+    )
+    if (plutusPersonalVersionCode.isPresent) {
+        getByName("fdroid").assets.srcDir("src/plutusCloud/assets")
+    }
+}
 androidComponents.onVariants { variant ->
     if (plutusPersonalVersionCode.isPresent && variant.name == "fdroidRelease") {
         variant.applicationId.set("com.plutus.finance.debug")
@@ -278,6 +289,14 @@ tasks.named { it.contains("lint") || it.contains("Lint") }.configureEach {
 }
 
 dependencies {
+    if (plutusPersonalVersionCode.isPresent) {
+        "fdroidImplementation"(platform(libs.firebase.bom))
+        "fdroidImplementation"(libs.firebase.auth)
+        "fdroidImplementation"(libs.androidx.credentials)
+        "fdroidImplementation"(libs.androidx.credential.provider)
+        "fdroidImplementation"(libs.google.identity)
+        "fdroidImplementation"(libs.kotlinx.coroutines.play.services)
+    }
     // Local modules
     implementation(project(":parser-core"))
     implementation(project(":shared"))

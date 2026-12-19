@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Plutus Cloud</title>
+  <link rel="icon" href="torque.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header><img src="torque.svg" alt="" width="26" height="26"><span>Plutus</span></header>
+  <main>
+    <section class="panel" aria-labelledby="title">
+      <div class="mark"><img src="torque.svg" width="48" height="48" alt=""></div>
+      <h1 id="title">Welcome to Plutus Cloud</h1>
+      <p id="description">Connect your Google account to verify your personal dashboard.</p>
+      <button id="sign-in" disabled>Sign in with Google</button>
+      <div id="account" hidden>
+        <div class="account-label">Connected account</div>
+        <div id="email"></div>
+        <button id="sign-out">Sign out</button>
+      </div>
+      <p id="status" role="status" aria-live="polite">Preparing sign-in…</p>
+      <div class="note">Account verification only. No financial data is uploaded or shown in this preview.</div>
+    </section>
+  </main>
+</body>
+</html>

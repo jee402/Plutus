@@ -118,3 +118,7 @@ iosApp/fastlane/report.xml
 
 # git worktrees (superpowers SDD)
 .worktrees/
+
+# Personal Firebase client configuration generated in CI (not service-account credentials).
+/app/src/plutusCloud/assets/plutus-firebase.json
+/plutus-cloud-web/public/firebase-config.js

@@ -212,6 +212,8 @@ internal fun DataPage(
         }
     }
 
+    PlutusCloudAccountSection()
+
     SectionHeaderV2(title = stringResource(R.string.settings_group_backup))
     SettingsGroup {
         SettingsNavItem(

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="plutus_cloud_title">Plutus Cloud</string>
+    <string name="plutus_cloud_account">Google account</string>
+    <string name="plutus_cloud_setup_subtitle">Connect your account for future cloud synchronisation</string>
+    <string name="plutus_cloud_auth_only">Account verification only. No financial data is uploaded.</string>
+    <string name="plutus_cloud_sign_in">Sign in with Google</string>
+    <string name="plutus_cloud_sign_out">Sign out</string>
+    <string name="plutus_cloud_close">Close</string>
+    <string name="plutus_cloud_working">Connecting…</string>
+    <string name="plutus_cloud_account_ready">Google account connected</string>
+    <string name="plutus_cloud_account_error">Could not connect to Google. Try again.</string>
+    <string name="plutus_cloud_config_error">Cloud configuration unavailable.</string>
+    <string name="plutus_cloud_signout_error">Signed out. Could not clear the Google account chooser state.</string>
+</resources>

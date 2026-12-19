@@ -48,3 +48,21 @@ Same application ID, signing identity, database, parser, backup format,
 permissions and release optimisations as v0.1.1. Export a full backup and
 install in place. Runtime performance and the MIUI icon must be confirmed on
 the target device.
+
+## v0.4.0-alpha1 — Cloud authentication preview
+
+Personal output version 115, same package and signing key. Google Sign-In is
+opt-in from Data Management > Plutus Cloud. Firebase is initialised only when
+the personal user opens that dialog. Other build variants compile a no-op
+component and do not include the new Google/Firebase SDKs. Existing local
+backups, data and SMS tracking are unchanged.
+
+The personal build needs the public Firebase client configuration in the
+`PLUTUS_FIREBASE_CONFIG_B64` GitHub Actions secret. No cloud admin credentials
+are necessary. The workflow also produces a separate static web hosting
+artifact, which verifies Google Sign-In with transient browser auth state.
+
+This preview intentionally has no Firestore client, sync, upload, restore or
+display of financial data. Keep Firestore rules denying all access. Test the
+same Google account on Android and web, and confirm one user entry in
+Firebase Authentication before implementing encrypted sync.
