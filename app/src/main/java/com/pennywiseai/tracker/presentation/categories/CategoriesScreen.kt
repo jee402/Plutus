@@ -53,6 +53,22 @@ fun CategoriesScreen(
 
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
+    var confirmTemplate by remember { mutableStateOf(false) }
+    if (confirmTemplate) {
+        AlertDialog(
+            onDismissRequest = { confirmTemplate = false },
+            title = { Text(stringResource(R.string.plutus_template_title)) },
+            text = { Text(stringResource(R.string.plutus_template_confirm)) },
+            confirmButton = {
+                TextButton(onClick = { confirmTemplate = false; viewModel.loadPersonalCategories() }) {
+                    Text(stringResource(R.string.plutus_template_title))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { confirmTemplate = false }) { Text(stringResource(R.string.accounts_action_cancel)) }
+            }
+        )
+    }
 
     // Show snackbar messages
     val snackbarText = snackbarMessage?.asString()
@@ -131,6 +147,9 @@ fun CategoriesScreen(
                     Icon(Icons.Default.Label, contentDescription = null)
                     Spacer(Modifier.width(Spacing.sm))
                     Text(stringResource(R.string.plutus_tags_title))
+                }
+                OutlinedButton(onClick = { confirmTemplate = true }, modifier = Modifier.fillMaxWidth()) {
+                    Text(stringResource(R.string.plutus_template_title))
                 }
                 Text(
                     text = stringResource(R.string.plutus_categories_hint),

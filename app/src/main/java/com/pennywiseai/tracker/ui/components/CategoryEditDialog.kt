@@ -64,6 +64,8 @@ fun CategoryEditDialog(
     var nameError by remember { mutableStateOf(false) }
     var shownSaveError by remember(saveError) { mutableStateOf(saveError) }
     var selectedColor by rememberSaveable { mutableStateOf(category?.color ?: "#4CAF50") }
+    var customHex by rememberSaveable { mutableStateOf(selectedColor) }
+    val validHex = customHex == category?.color || customHex.matches(Regex("#[0-9a-fA-F]{6}"))
     // The stored icon: a keyboard emoji (#760), a picked icon (`icon:<key>`), or null for the default.
     var icon by rememberSaveable { mutableStateOf(category?.icon?.takeIf { it.isNotBlank() }) }
     var showIconPicker by rememberSaveable { mutableStateOf(false) }
@@ -80,13 +82,13 @@ fun CategoryEditDialog(
                 confirmText = stringResource(if (category == null) R.string.category_edit_add else R.string.category_edit_save),
                 // Built here, in the sheet's window, so it flushes this sheet's fields.
                 onConfirm = withCommittedText {
-                    if (name.isNotBlank()) {
+                    if (name.isNotBlank() && validHex) {
                         onSave(name.trim(), selectedColor, isIncome, icon, parentId)
                     } else {
                         nameError = true
                     }
                 },
-                confirmEnabled = name.isNotBlank()
+                confirmEnabled = name.isNotBlank() && validHex
             )
             // Discoverable delete for custom categories (the swipe-to-delete
             // gesture stays as a shortcut). System categories never show this.
@@ -256,7 +258,19 @@ fun CategoryEditDialog(
             FormSheetLabel(stringResource(R.string.category_edit_color))
             ColorSwatchRow(
                 selected = selectedColor,
-                onSelect = { selectedColor = it },
+                onSelect = { selectedColor = it; customHex = it },
+                modifier = Modifier.fillMaxWidth(),
+                palette = PLUTUS_CATEGORY_COLORS
+            )
+            OutlinedTextField(
+                value = customHex,
+                onValueChange = { raw ->
+                    customHex = raw.take(7)
+                    if (customHex.matches(Regex("#[0-9a-fA-F]{6}"))) selectedColor = customHex.uppercase()
+                },
+                label = { Text(stringResource(R.string.plutus_custom_hex)) },
+                singleLine = true,
+                isError = !validHex,
                 modifier = Modifier.fillMaxWidth()
             )
         }

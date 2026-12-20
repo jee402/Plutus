@@ -55,25 +55,21 @@ fun TagInputField(
 
     fun commit(raw: String) {
         val name = raw.trim()
-        if (name.isEmpty()) return
+        if (name.isEmpty() || name.length > 64) return
         if (selectedTags.none { it.equals(name, ignoreCase = true) }) {
-            onAddTag(name)
+            onAddTag(allTags.firstOrNull { it.equals(name, ignoreCase = true) } ?: name)
         }
         inputState.clearText()
     }
 
     val trimmed = input.trim()
     val suggestions = remember(input, allTags, selectedTags) {
-        if (trimmed.isEmpty()) {
-            emptyList()
-        } else {
-            allTags.filter { tag ->
-                tag.contains(trimmed, ignoreCase = true) &&
-                    selectedTags.none { it.equals(tag, ignoreCase = true) }
-            }.take(5)
-        }
+        allTags.filter { tag ->
+            tag.contains(trimmed, ignoreCase = true) &&
+                selectedTags.none { it.equals(tag, ignoreCase = true) }
+        }.take(if (trimmed.isEmpty()) 12 else 30)
     }
-    val showCreateOption = trimmed.isNotEmpty() &&
+    val showCreateOption = trimmed.isNotEmpty() && trimmed.length <= 64 &&
         allTags.none { it.equals(trimmed, ignoreCase = true) } &&
         selectedTags.none { it.equals(trimmed, ignoreCase = true) }
 

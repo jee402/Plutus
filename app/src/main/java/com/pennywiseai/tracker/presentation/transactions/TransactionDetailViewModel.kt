@@ -881,6 +881,13 @@ class TransactionDetailViewModel @Inject constructor(
         _editableTransaction.update { it?.copy(reference = reference) }
     }
 
+    suspend fun saveDirectTags(transactionId: Long, original: List<String>, selected: List<String>) {
+        require(_transaction.value?.id == transactionId)
+        val added = selected.filter { tag -> original.none { it.equals(tag, ignoreCase = true) } }
+        val removed = original.filter { tag -> selected.none { it.equals(tag, ignoreCase = true) } }
+        tagRepository.applyTagChanges(transactionId, added, removed)
+    }
+
     fun addTag(name: String) {
         val trimmed = name.trim()
         if (trimmed.isEmpty()) return

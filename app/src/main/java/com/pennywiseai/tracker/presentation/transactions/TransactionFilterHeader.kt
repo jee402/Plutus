@@ -211,7 +211,8 @@ internal fun ActivityQuickFilters(
     onPeriodDismiss: () -> Unit,
     onPeriodSelected: (TimePeriod) -> Unit,
     currencyPicker: (@Composable () -> Unit)?,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onReimbursements: (() -> Unit)? = null
 ) {
     LazyRow(
         modifier = modifier.fillMaxWidth(),
@@ -256,6 +257,11 @@ internal fun ActivityQuickFilters(
                 },
                 onClick = { onTransactionTypeSelected(filter) }
             )
+        }
+        if (onReimbursements != null) {
+            item {
+                QuickChip(selected = false, text = stringResource(R.string.reimburse_screen_title), onClick = onReimbursements)
+            }
         }
         if (transactionTypeFilter !in QUICK_TYPE_FILTERS) {
             item {

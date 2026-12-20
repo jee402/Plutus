@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="plutus_direct_tags">Tags</string>
+    <string name="plutus_template_title">Load my categories</string>
+    <string name="plutus_template_confirm">Add Household, Transportation, Education, Personal and income categories. Matching leaf categories may move under their new parent, which changes category grouping in analytics. Existing transaction names, amounts and budgets are kept. Hidden or conflicting categories are skipped. You can hide other categories yourself.</string>
+    <string name="plutus_template_result">Category template loaded. Conflicts skipped: %1$d.</string>
+    <string name="plutus_template_error">Could not load categories. No template changes were saved.</string>
+    <string name="plutus_custom_hex">Custom colour (#RRGGBB)</string>
+</resources>

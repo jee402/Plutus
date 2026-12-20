@@ -116,7 +116,8 @@ fun TransactionsScreen(
     // the list + FAB reserve matching clearance regardless of the back arrow. (#635)
     reserveBottomBarSpace: Boolean = false,
     onTransactionClick: (Long) -> Unit = {},
-    onAddTransactionClick: () -> Unit = {}
+    onAddTransactionClick: () -> Unit = {},
+    onReimbursements: (() -> Unit)? = null
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val searchQuery by viewModel.searchQuery.collectAsStateWithLifecycle()
@@ -633,6 +634,7 @@ fun TransactionsScreen(
                             }
                             showPeriodMenu = false
                         },
+                        onReimbursements = onReimbursements,
                         currencyPicker = if (availableCurrencies.size > 1 && !isUnifiedMode) {
                             {
                                 CurrencyPickerPill(

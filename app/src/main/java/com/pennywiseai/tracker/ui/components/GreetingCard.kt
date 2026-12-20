@@ -37,9 +37,6 @@ import com.pennywiseai.tracker.R
 import com.pennywiseai.tracker.data.database.entity.ProfileEntity
 import com.pennywiseai.tracker.ui.theme.Dimensions
 import com.pennywiseai.tracker.ui.theme.Spacing
-import com.pennywiseai.tracker.ui.theme.isAppInDarkTheme
-import com.pennywiseai.tracker.ui.theme.yellow_accent_dark
-import com.pennywiseai.tracker.ui.theme.yellow_dark
 import java.time.LocalTime
 
 @Composable
@@ -116,10 +113,10 @@ fun GreetingCard(
             Spacer(modifier = Modifier.width(Spacing.xs))
 
             // The avatar in a cookie shape, edged by a "membership ring" — the only Pro
-            // signal, no pill, no label. Solid gold = Pro member; dashed gold = free user.
+            // signal, no pill, no label. Solid ring = Pro member; dashed ring = free user.
             // Tapping opens Settings for everyone, like the avatar on every other tab;
             // upgrading stays on its own controls.
-            val ringColor = if (isAppInDarkTheme()) yellow_accent_dark else yellow_dark
+            val ringColor = MaterialTheme.colorScheme.outlineVariant
             val cookie = MaterialShapes.Cookie9Sided.toShape()
             ProfileAvatar(
                 name = userName,

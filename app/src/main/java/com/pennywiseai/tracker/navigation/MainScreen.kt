@@ -534,7 +534,8 @@ fun MainScreen(
                     onTransactionClick = { transactionId ->
                         openRoot(TransactionDetail(transactionId))
                     },
-                    onAddTransactionClick = openQuickAdd
+                    onAddTransactionClick = openQuickAdd,
+                    onReimbursements = { openRoot(Reimbursements) }
                 )
             }
         }

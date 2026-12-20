@@ -48,6 +48,19 @@ class CategoriesViewModel @Inject constructor(
     private val _saveError = MutableStateFlow<UiText?>(null)
     val saveError: StateFlow<UiText?> = _saveError.asStateFlow()
 
+    fun loadPersonalCategories() {
+        viewModelScope.launch {
+            try {
+                val skipped = categoryRepository.installPersonalCategoryTemplate()
+                _snackbarMessage.value = UiText.Res(R.string.plutus_template_result, listOf(skipped))
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                _snackbarMessage.value = UiText.Res(R.string.plutus_template_error)
+            }
+        }
+    }
+
     fun showAddDialog() {
         _saveError.value = null
         _editingCategory.value = null

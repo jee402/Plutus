@@ -39,6 +39,15 @@ val PRESET_COLORS = listOf(
     "#6D4C41", "#757575", "#546E7A", "#1565C0"
 )
 
+val PLUTUS_CATEGORY_COLORS = (PRESET_COLORS + listOf(
+    "#7894DD", "#ACC6FF", "#6AADE1", "#78C5E8", "#5393C7", "#8499B9", "#507BAE", "#B4D5EA",
+    "#5BAF86", "#86C6A7", "#B4D49A", "#569E9C", "#79C5B9", "#A7CF86", "#C1DFB5", "#7D9F80",
+    "#C98273", "#F09A9A", "#D98B7A", "#E7AD73", "#E5C07B", "#D5CF85", "#BFA184", "#F2D6A2",
+    "#9D91D7", "#BDB2F1", "#C69BD8", "#E8A2C0", "#CE83AC", "#B283CB", "#D5B9E0", "#E8BED9",
+    "#767D8B", "#A3A8B4", "#BCC1CB", "#D5D7DD", "#928C83", "#B0A597", "#C9C5B9", "#ECE9E3",
+    "#A5D6A7", "#C4B5FD", "#7DD3BF", "#A6D9F7", "#D4A6FF", "#F4ADBA", "#F1C38B", "#8298A8"
+)).distinct()
+
 /** `"#RRGGBB"` → [Color], or [fallback] when the string is malformed. */
 fun String.toColorOr(fallback: Color): Color =
     runCatching { Color(android.graphics.Color.parseColor(this)) }.getOrDefault(fallback)
@@ -53,9 +62,10 @@ fun String.toColorOr(fallback: Color): Color =
 fun ColorSwatchRow(
     selected: String,
     onSelect: (String) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    palette: List<String> = PRESET_COLORS
 ) {
-    val colors = if (selected in PRESET_COLORS || selected.isBlank()) PRESET_COLORS else PRESET_COLORS + selected
+    val colors = if (selected in palette || selected.isBlank()) palette else palette + selected
     BoxWithConstraints(modifier) {
         val cell = Dimensions.Component.minTouchTarget
         val columns = ((maxWidth + Spacing.xs) / (cell + Spacing.xs)).toInt().coerceIn(1, colors.size)

@@ -4,6 +4,8 @@ import android.content.ActivityNotFoundException
 import android.widget.Toast
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material.icons.Icons
@@ -63,6 +65,7 @@ import com.pennywiseai.tracker.ui.components.CategoryIcon
 import com.pennywiseai.tracker.ui.components.SettledCheck
 import com.pennywiseai.tracker.ui.components.SplitBreakdownCard
 import com.pennywiseai.tracker.ui.components.SplitItem
+import com.pennywiseai.tracker.ui.components.TagInputField
 import com.pennywiseai.tracker.ui.components.cards.GroupedColumn
 import com.pennywiseai.tracker.ui.components.cards.GroupedList
 import com.pennywiseai.tracker.ui.components.cards.GroupedRow
@@ -80,7 +83,9 @@ import com.pennywiseai.tracker.ui.theme.*
 import com.pennywiseai.tracker.ui.theme.spending
 import com.pennywiseai.tracker.utils.AppDates
 import com.pennywiseai.tracker.utils.CurrencyFormatter
+import androidx.compose.ui.unit.dp
 import java.math.BigDecimal
+import kotlinx.coroutines.launch
 
 // ==================== Clean detail read-only view ====================
 
@@ -125,6 +130,17 @@ internal fun TransactionReceipt(
     val merchantName = currentAlias ?: merchantDisplay(transaction.merchantName) ?: transaction.merchantName
     val ruleSuggestion by viewModel.ruleSuggestion.collectAsStateWithLifecycle()
     val unsorted = transaction.needsCategory() && !(hasSplits && splits.isNotEmpty())
+    val detailTags by viewModel.transactionTags.collectAsStateWithLifecycle()
+    val availableTags by viewModel.allTagNames.collectAsStateWithLifecycle()
+    var showTagPicker by remember(transaction.id) { mutableStateOf(false) }
+    if (showTagPicker) {
+        DirectTagPicker(
+            initial = detailTags,
+            available = availableTags,
+            onSave = { original, selected -> viewModel.saveDirectTags(transaction.id, original, selected) },
+            onDismiss = { showTagPicker = false }
+        )
+    }
 
     Column(
         modifier = Modifier.fillMaxWidth(),
@@ -148,7 +164,9 @@ internal fun TransactionReceipt(
                 splits = splits,
                 hasSplits = hasSplits,
                 onCategoryClick = onCategoryClick,
-                onEditClick = onEditClick
+                onEditClick = onEditClick,
+                tags = detailTags,
+                onTagsClick = { showTagPicker = true }
             )
         )
 
@@ -187,7 +205,6 @@ internal fun TransactionReceipt(
         }
 
         // ── More details: everything the SMS said, tucked away until asked for ──
-        val detailTags by viewModel.transactionTags.collectAsStateWithLifecycle()
         val appliedRules by viewModel.appliedRules.collectAsStateWithLifecycle()
         val accountCurrency by viewModel.accountCurrency.collectAsStateWithLifecycle()
         val discrepancy by viewModel.balanceDiscrepancy.collectAsStateWithLifecycle()
@@ -236,7 +253,6 @@ internal fun TransactionReceipt(
                 DetailGroup(
                     moreRows(
                         transaction = transaction,
-                        tags = detailTags,
                         rules = appliedRules,
                         accountProfileId = accountProfileId,
                         accountCurrency = accountCurrency,
@@ -508,7 +524,9 @@ private fun primaryRows(
     splits: List<SplitItem>,
     hasSplits: Boolean,
     onCategoryClick: () -> Unit,
-    onEditClick: () -> Unit
+    onEditClick: () -> Unit,
+    tags: List<String>,
+    onTagsClick: () -> Unit
 ): List<DetailRowSlot> {
     val isSplit = hasSplits && splits.isNotEmpty()
     val categoryText = when {
@@ -560,6 +578,21 @@ private fun primaryRows(
                     color = categoryColor,
                     category = transaction.category.takeIf { statusIcon == null },
                     statusIcon = statusIcon
+                )
+            }
+        }
+        add { position ->
+            GroupedRow(position = position, onClick = onTagsClick) {
+                DetailIcon(Icons.Outlined.Sell)
+                Text(stringResource(R.string.plutus_direct_tags), style = MaterialTheme.typography.bodyLarge)
+                Text(
+                    text = if (tags.isEmpty()) stringResource(R.string.txn_detail_note_add) else tags.joinToString(", "),
+                    color = if (tags.isEmpty()) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = MaterialTheme.typography.bodyMedium,
+                    textAlign = TextAlign.End,
+                    maxLines = 3,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f)
                 )
             }
         }
@@ -616,11 +649,63 @@ private fun primaryRows(
     }
 }
 
-/** Tags, recurring, classification, one-sided transfer legs, balance, mismatch, reference. */
+/** Edit tag links only, independently of the amount, merchant and other receipt fields. */
+@Composable
+private fun DirectTagPicker(
+    initial: List<String>,
+    available: List<String>,
+    onSave: suspend (List<String>, List<String>) -> Unit,
+    onDismiss: () -> Unit
+) {
+    val original = remember { initial.toList() }
+    var selected by remember { mutableStateOf(original) }
+    var busy by remember { mutableStateOf(false) }
+    var failed by remember { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
+    AlertDialog(
+        onDismissRequest = { if (!busy) onDismiss() },
+        title = { Text(stringResource(R.string.plutus_direct_tags)) },
+        text = {
+            Column(
+                modifier = Modifier.heightIn(max = 360.dp).verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(Spacing.sm)
+            ) {
+                TagInputField(
+                    selectedTags = selected,
+                    allTags = available,
+                    onAddTag = { tag -> if (!busy && selected.none { it.equals(tag, true) }) selected = selected + tag },
+                    onRemoveTag = { tag -> if (!busy) selected = selected.filterNot { it.equals(tag, true) } }
+                )
+                if (failed) Text(stringResource(R.string.plutus_tags_error), color = MaterialTheme.colorScheme.error)
+            }
+        },
+        confirmButton = {
+            TextButton(enabled = !busy, onClick = {
+                busy = true
+                failed = false
+                scope.launch {
+                    try {
+                        onSave(original, selected)
+                        onDismiss()
+                    } catch (e: kotlinx.coroutines.CancellationException) {
+                        throw e
+                    } catch (_: Exception) {
+                        failed = true
+                        busy = false
+                    }
+                }
+            }) { Text(stringResource(R.string.plutus_tags_save)) }
+        },
+        dismissButton = {
+            TextButton(enabled = !busy, onClick = onDismiss) { Text(stringResource(R.string.accounts_action_cancel)) }
+        }
+    )
+}
+
+/** Recurring, classification, one-sided transfer legs, balance, mismatch, reference. */
 @Composable
 private fun moreRows(
     transaction: TransactionEntity,
-    tags: List<String>,
     rules: List<String>,
     accountProfileId: Long?,
     accountCurrency: String?,
@@ -628,7 +713,6 @@ private fun moreRows(
 ): List<DetailRowSlot> {
     val effectiveProfileId = transaction.profileId ?: accountProfileId
     val isEffectivelyBusiness = effectiveProfileId == ProfileEntity.BUSINESS_ID
-    val tagsLabel = pluralStringResource(R.plurals.txn_detail_label_tags, tags.size)
     val rulesLabel = pluralStringResource(R.plurals.txn_detail_label_rules, rules.size)
     val recurringLabel = stringResource(R.string.txn_detail_label_status)
     val recurringValue = stringResource(R.string.txn_detail_status_recurring)
@@ -652,9 +736,6 @@ private fun moreRows(
     val pairedTransfer = transaction.fromAccount != null && transaction.toAccount != null
 
     return buildList {
-        if (tags.isNotEmpty()) {
-            add { DetailValueRow(it, Icons.Outlined.Sell, tagsLabel, tags.joinToString(", ")) }
-        }
         if (rules.isNotEmpty()) {
             add { DetailValueRow(it, Icons.Outlined.AutoFixHigh, rulesLabel, rules.joinToString(", ")) }
         }

@@ -114,6 +114,56 @@ class CategoryRepository @Inject constructor(
         return false
     }
 
+    /**
+     * Deliberately invoked by the user. Reuse matching categories without changing
+     * their names, icons, budgets, transaction assignments or colours. An existing
+     * top-level leaf may become a child; a conflicting hierarchy is left alone.
+     */
+    suspend fun installPersonalCategoryTemplate(): Int = database.withTransaction {
+        var skipped = 0
+        val rows = categoryDao.getAllCategoriesList().toMutableList()
+        suspend fun ensure(name: String, color: String, icon: String, income: Boolean, parent: Long?): Long? {
+            val old = rows.firstOrNull { it.name.equals(name, ignoreCase = true) }
+            if (old != null) {
+                if (old.isHidden || old.isIncome != income || (old.parentId != parent &&
+                        (parent == null || old.parentId != null || rows.any { it.parentId == old.id }))) {
+                    skipped++
+                    return null
+                }
+                if (old.parentId != parent) {
+                    val moved = old.copy(parentId = parent, updatedAt = LocalDateTime.now())
+                    categoryDao.updateCategory(moved)
+                    rows[rows.indexOf(old)] = moved
+                }
+                return old.id
+            }
+            val row = CategoryEntity(name = name, color = color, icon = "icon:$icon",
+                isIncome = income, parentId = parent)
+            val id = categoryDao.insertCategory(row)
+            check(id > 0)
+            rows.add(row.copy(id = id))
+            return id
+        }
+        suspend fun family(name: String, color: String, icon: String, children: List<Pair<String, String>>) {
+            val id = ensure(name, color, icon, false, null) ?: return
+            for ((child, glyph) in children) ensure(child, color, glyph, false, id)
+        }
+        family("Household", "#A5D6A7", "home", listOf(
+            "Groceries" to "basket", "Household Essentials" to "cleaning", "Food & Dining" to "eating_out"))
+        family("Transportation", "#ACC6FF", "car", listOf(
+            "Metro" to "train", "Bike" to "motorbike", "Cycle Rickshaw" to "bike",
+            "Auto Rickshaw" to "taxi", "Cab" to "car"))
+        family("Education", "#C4B5FD", "education", listOf(
+            "Books & Study Materials" to "books", "Education & Exam Fees" to "receipt"))
+        family("Personal", "#E8A2C0", "people", listOf(
+            "Snacks & Cafés" to "coffee", "Digital Subscriptions" to "subscriptions",
+            "Movies & Entertainment" to "cinema", "Clothing & Fashion" to "clothes",
+            "Fragrances & Grooming" to "beauty", "Miscellaneous" to "other"))
+        for ((name, icon) in listOf("Tuition & Teaching" to "education", "Allowance" to "wallet",
+            "Gifts Received" to "gift", "Other Income" to "cash")) ensure(name, "#7DD3BF", icon, true, null)
+        skipped
+    }
+
     suspend fun categoryExists(categoryName: String): Boolean {
         return categoryDao.categoryExists(categoryName)
     }
