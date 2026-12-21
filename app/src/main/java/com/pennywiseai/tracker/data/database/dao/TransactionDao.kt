@@ -562,6 +562,9 @@ interface TransactionDao {
     @Query("UPDATE transactions SET category = :category, updated_at = :updatedAt WHERE id = :transactionId")
     suspend fun updateCategoryById(transactionId: Long, category: String, updatedAt: LocalDateTime)
 
+    @Query("UPDATE transactions SET category = :category, reimbursement_status = :status, reimbursement_automatic = :automatic, updated_at = :updatedAt WHERE id = :transactionId")
+    suspend fun updateCategoryAndReimbursement(transactionId: Long, category: String, status: String?, automatic: Boolean?, updatedAt: LocalDateTime)
+
     /** Flips only the "don't count" flag; 0 when it already had that value. */
     @Query("UPDATE transactions SET excluded_from_analytics = :excluded, updated_at = :updatedAt WHERE id = :transactionId AND excluded_from_analytics != :excluded")
     suspend fun setExcludedFromAnalytics(transactionId: Long, excluded: Boolean, updatedAt: LocalDateTime): Int
@@ -570,7 +573,7 @@ interface TransactionDao {
      * Sets only the reimbursement state (#1389): [status] is a [ReimbursementStatus] name or
      * null, [reimbursedById] the incoming payment that paid it back.
      */
-    @Query("UPDATE transactions SET reimbursement_status = :status, reimbursed_by_id = :reimbursedById, updated_at = :updatedAt WHERE id = :transactionId")
+    @Query("UPDATE transactions SET reimbursement_status = :status, reimbursed_by_id = :reimbursedById, reimbursement_automatic = 0, updated_at = :updatedAt WHERE id = :transactionId")
     suspend fun setReimbursement(transactionId: Long, status: String?, reimbursedById: Long?, updatedAt: LocalDateTime): Int
 
     /**
@@ -590,8 +593,10 @@ interface TransactionDao {
         """
         UPDATE transactions SET
             reimbursement_status = (SELECT reimbursement_status FROM transactions WHERE id = :fromId),
-            reimbursed_by_id = (SELECT reimbursed_by_id FROM transactions WHERE id = :fromId)
+            reimbursed_by_id = (SELECT reimbursed_by_id FROM transactions WHERE id = :fromId),
+            reimbursement_automatic = (SELECT reimbursement_automatic FROM transactions WHERE id = :fromId)
         WHERE id = :toId AND reimbursement_status IS NULL
+            AND (reimbursement_automatic IS NULL OR reimbursement_automatic = 1)
             AND transaction_type IN ('EXPENSE', 'CREDIT')
             AND (SELECT reimbursement_status FROM transactions WHERE id = :fromId) IS NOT NULL
             AND (SELECT reimbursed_by_id FROM transactions WHERE id = :fromId) IS NOT :toId

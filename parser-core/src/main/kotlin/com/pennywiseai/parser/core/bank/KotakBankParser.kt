@@ -59,6 +59,17 @@ class KotakBankParser : BankParser() {
             if (merchant.isNotEmpty()) return merchant
         }
 
+        // Kotak811 incoming UPI sometimes puts the sender before the account
+        // clause rather than after it. Keep the counterparty, not the account text.
+        val incomingBeforeAccount = Regex(
+            """\b(?:received|credited)\b[^\r\n]*?\bfrom\s+(.+?)\s+in\s+your\s+Kotak(?:\s*811|\s+Bank)?\s+(?:a/c|ac|account)\b""",
+            RegexOption.IGNORE_CASE
+        )
+        incomingBeforeAccount.find(message)?.let { match ->
+            val merchant = cleanMerchantName(match.groupValues[1].trim().substringBefore("@"))
+            if (merchant.isNotBlank()) return merchant
+        }
+
         // IMPS credit from mobile: "linked to mobile xNNNN"
         val mobileLinkedPattern = Regex(
             """linked\s+to\s+mobile\s+([xX*]+\d{2,})""",

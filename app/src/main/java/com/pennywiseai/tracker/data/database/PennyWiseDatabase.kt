@@ -73,7 +73,7 @@ import com.pennywiseai.tracker.data.database.entity.WebhookProfileEntity
  * that needs to record the version it was exported against. Bump this in lock-
  * step with any schema change.
  */
-const val SCHEMA_VERSION = 80
+const val SCHEMA_VERSION = 81
 
 /**
  * The PennyWise Room database.
@@ -157,7 +157,9 @@ const val SCHEMA_VERSION = 80
         // (#1799) — purely additive; no account is of the Investment type before it.
         AutoMigration(from = 78, to = 79),
         // 79→80 adds transactions.loan_credit (#1757), null on every existing row — purely additive.
-        AutoMigration(from = 79, to = 80)
+        AutoMigration(from = 79, to = 80),
+        // Plutus: nullable category default and per-transaction override; no historical rewrite.
+        AutoMigration(from = 80, to = 81)
         // 67→68 adds transactions.transfer_pair_id and links existing pairs: manual.
         // 68→69 adds the card bill columns to account_balances: manual.
         // 69→70 adds the rollover setting to budgets: manual.

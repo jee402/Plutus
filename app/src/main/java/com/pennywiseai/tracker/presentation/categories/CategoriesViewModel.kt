@@ -127,7 +127,8 @@ class CategoriesViewModel @Inject constructor(
         color: String,
         isIncome: Boolean,
         icon: String? = null,
-        parentId: Long? = null
+        parentId: Long? = null,
+        reimbursementDefault: Boolean? = null
     ) {
         viewModelScope.launch {
             _saveError.value = null
@@ -150,7 +151,8 @@ class CategoriesViewModel @Inject constructor(
                             // Pin the built-in's identity before its name changes (#823).
                             systemName = editingCat.builtinKey,
                             icon = icon,
-                            parentId = if (editingCat.isSystem) editingCat.parentId else parentId
+                            parentId = if (editingCat.isSystem) editingCat.parentId else parentId,
+                            reimbursementDefault = reimbursementDefault.takeUnless { isIncome }
                         ),
                         previousName = editingCat.name
                     )
@@ -168,7 +170,8 @@ class CategoriesViewModel @Inject constructor(
                         color = color,
                         isIncome = isIncome,
                         icon = icon,
-                        parentId = parentId
+                        parentId = parentId,
+                        reimbursementDefault = reimbursementDefault
                     )
                     _snackbarMessage.value = UiText.Res(R.string.categories_msg_created)
                 }

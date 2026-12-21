@@ -151,4 +151,11 @@
     <string name="plutus_icon_wb_sunny">Sun</string>
     <string name="plutus_icon_water">Water</string>
     <string name="plutus_icon_recycling">Recycling</string>
+    <string name="plutus_reimbursement_default">Reimbursable by default</string>
+    <string name="plutus_reimbursement_yes">Always</string>
+    <string name="plutus_reimbursement_no">Never</string>
+    <string name="plutus_reimbursement_inherit">Inherit / standard default</string>
+    <string name="plutus_reimbursement_default_hint">Applies to new transactions and category changes. Manual overrides and existing linked payments are kept. Household, Transportation and Education default to reimbursable.</string>
+    <string name="plutus_mark_reimbursable">Mark as reimbursable</string>
+    <string name="plutus_mark_reimbursable_hint">Track this purchase until someone pays you back.</string>
 </resources>

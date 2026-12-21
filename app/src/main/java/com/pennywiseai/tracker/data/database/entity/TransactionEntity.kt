@@ -180,7 +180,11 @@ data class TransactionEntity(
     // A TRANSFER into an Investment account (#1799), a SIP say: totals count it as
     // invested. Kept in step the same way as counts_as_spending.
     @ColumnInfo(name = "counts_as_investment", defaultValue = "0")
-    val countsAsInvestment: Boolean = false
+    val countsAsInvestment: Boolean = false,
+
+    // Null: older/unclassified row; true: category-managed; false: explicit user decision.
+    @ColumnInfo(name = "reimbursement_automatic", defaultValue = "NULL")
+    val reimbursementAutomatic: Boolean? = null
 )
 
 /** Whether [txn] can be marked reimbursable: money out that isn't one already. */

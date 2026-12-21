@@ -86,6 +86,17 @@ class KotakBankParserTest {
                 )
             ),
             ParserTestCase(
+                name = "Kotak811 incoming sender before account",
+                message = "Received Rs.5.00 from Synthetic Sender in your Kotak811 a/c XX1234 on 20-12-26. UPI Ref 123456789012.",
+                sender = "JD-KOTAKB-S",
+                expected = ExpectedTransaction(
+                    amount = BigDecimal("5.00"),
+                    currency = "INR",
+                    type = TransactionType.INCOME,
+                    merchant = "Synthetic Sender"
+                )
+            ),
+            ParserTestCase(
                 name = "Standard debit message",
                 message = "Rs.1000.00 debited from your Kotak Bank AC X4444 on 15-10-25. Avl Bal Rs.10000.00",
                 sender = "JD-KOTAKB-S",

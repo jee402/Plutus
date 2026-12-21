@@ -30,6 +30,52 @@ class FullUpgradeTest {
 
     @After fun cleanUp() { instrumentation.targetContext.deleteDatabase(NAME) }
 
+    @Test fun upgradeFrom80KeepsExistingReimbursementAndCategory() = runBlocking {
+        helper.createDatabase(80).apply {
+            execSQL("""INSERT INTO categories
+                (id, name, color, is_system, is_income, display_order, created_at, updated_at)
+                VALUES (501, 'Synthetic category', '#FFFFFF', 0, 0, 999, '2025-01-01T10:00:00', '2025-01-01T10:00:00')""")
+            execSQL("""INSERT INTO transactions (id, amount, merchant_name, category, transaction_type, date_time,
+                transaction_hash, is_recurring, created_at, updated_at, reimbursement_status) VALUES
+                (501, '450.00', 'Synthetic shop', 'Synthetic category', 'EXPENSE', '2025-01-01T10:00:00',
+                'synthetic-501', 0, '2025-01-01T10:00:00', '2025-01-01T10:00:00', 'PENDING')""")
+            close()
+        }
+        val db = Room.databaseBuilder(instrumentation.targetContext, PennyWiseDatabase::class.java, NAME)
+            .addMigrations(*PennyWiseMigrations.ALL_MIGRATIONS)
+            .setDriver(AndroidSQLiteDriver())
+            .build()
+        try {
+            val category = db.categoryDao().getCategoryById(501)!!
+            val txn = db.transactionDao().getTransactionById(501)!!
+            assertNull(category.reimbursementDefault)
+            assertNull(txn.reimbursementAutomatic)
+            assertEquals("PENDING", txn.reimbursementStatus?.name)
+            assertEquals(0, BigDecimal("450.00").compareTo(txn.amount))
+
+            // Create an automatic claim and two incoming repayments on the migrated database.
+            val txns = db.transactionDao()
+            val links = db.refundLinkDao()
+            txns.updateTransaction(txn.copy(reimbursementAutomatic = true))
+            val refund = txn.copy(
+                id = 502, transactionType = com.pennywiseai.tracker.data.database.entity.TransactionType.INCOME,
+                amount = BigDecimal("200"), transactionHash = "synthetic-502",
+                reimbursementStatus = null, reimbursementAutomatic = null
+            )
+            txns.insertTransaction(refund)
+            txns.insertTransaction(refund.copy(id = 503, amount = BigDecimal("400"), transactionHash = "synthetic-503"))
+            links.link(501, listOf(502L to null))
+            assertEquals("PENDING", txns.getTransactionById(501)!!.reimbursementStatus?.name)
+            links.link(501, listOf(503L to null))
+            assertEquals("REIMBURSED", txns.getTransactionById(501)!!.reimbursementStatus?.name)
+            assertEquals(0, BigDecimal("250").compareTo(txns.getTransactionById(503)!!.refundLinkedTotal!!))
+            links.unlink(501, 503)
+            assertEquals("PENDING", txns.getTransactionById(501)!!.reimbursementStatus?.name)
+            txns.setReimbursement(501, null, null, LocalDateTime.now())
+            assertEquals(false, txns.getTransactionById(501)!!.reimbursementAutomatic)
+        } finally { db.close() }
+    }
+
     @Test fun upgradeFrom47KeepsRows() = runBlocking {
         helper.createDatabase(47).apply {
             execSQL("""INSERT INTO transactions (id, amount, merchant_name, category, transaction_type, date_time,

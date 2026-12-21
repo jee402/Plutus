@@ -64,7 +64,11 @@ data class CategoryEntity(
 
     @ColumnInfo(name = "updated_at")
     @Contextual
-    val updatedAt: LocalDateTime = LocalDateTime.now()
+    val updatedAt: LocalDateTime = LocalDateTime.now(),
+
+    // Null inherits the parent (or the personal template's root default).
+    @ColumnInfo(name = "reimbursement_default", defaultValue = "NULL")
+    val reimbursementDefault: Boolean? = null
 )
 
 /**

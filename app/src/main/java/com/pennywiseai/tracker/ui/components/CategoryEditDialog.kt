@@ -53,12 +53,14 @@ fun CategoryEditDialog(
     // Why the last Save didn't land, shown on the name until it's edited.
     saveError: String? = null,
     onArchive: (() -> Unit)? = null,
-    onMerge: (() -> Unit)? = null
+    onMerge: (() -> Unit)? = null,
+    onSaveWithReimbursement: ((String, String, Boolean, String?, Long?, Boolean?) -> Unit)? = null
 ) {
     // Saveable, so a rotation keeps the draft (the picker over a notification restores the dialog).
     var name by rememberSaveable { mutableStateOf(category?.name ?: initialName) }
     var isIncome by rememberSaveable { mutableStateOf(category?.isIncome ?: defaultIsIncome) }
     var parentId by rememberSaveable { mutableStateOf(category?.parentId) }
+    var reimbursementDefault by rememberSaveable { mutableStateOf(category?.reimbursementDefault) }
     // Only top-level categories of the same type can be parents (one level deep).
     val parentCandidates = parentOptions.filter { it.parentId == null && it.isIncome == isIncome && it.id != category?.id }
     // A category with children can't itself become a child.
@@ -85,7 +87,12 @@ fun CategoryEditDialog(
                 // Built here, in the sheet's window, so it flushes this sheet's fields.
                 onConfirm = withCommittedText {
                     if (name.isNotBlank() && validHex) {
-                        onSave(name.trim(), selectedColor, isIncome, icon, parentId)
+                        if (onSaveWithReimbursement != null) {
+                            onSaveWithReimbursement(name.trim(), selectedColor, isIncome, icon, parentId,
+                                reimbursementDefault.takeUnless { isIncome })
+                        } else {
+                            onSave(name.trim(), selectedColor, isIncome, icon, parentId)
+                        }
                     } else {
                         nameError = true
                     }
@@ -248,6 +255,31 @@ fun CategoryEditDialog(
                         )
                     }
                 }
+            }
+        }
+
+        if (!isIncome && onSaveWithReimbursement != null) {
+            Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                FormSheetLabel(stringResource(R.string.plutus_reimbursement_default))
+                listOf(null, true, false).forEach { choice ->
+                    Row(
+                        modifier = Modifier.fillMaxWidth().clickable { reimbursementDefault = choice },
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        RadioButton(
+                            selected = reimbursementDefault == choice,
+                            onClick = { reimbursementDefault = choice }
+                        )
+                        Text(stringResource(when (choice) {
+                            true -> R.string.plutus_reimbursement_yes
+                            false -> R.string.plutus_reimbursement_no
+                            null -> R.string.plutus_reimbursement_inherit
+                        }))
+                    }
+                }
+                Text(stringResource(R.string.plutus_reimbursement_default_hint),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
 

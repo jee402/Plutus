@@ -271,6 +271,9 @@ fun CategoriesScreen(
             onSave = { name, color, isIncome, icon, parentId ->
                 viewModel.saveCategory(name, color, isIncome, icon, parentId)
             },
+            onSaveWithReimbursement = { name, color, isIncome, icon, parentId, reimbursementDefault ->
+                viewModel.saveCategory(name, color, isIncome, icon, parentId, reimbursementDefault)
+            },
             onArchive = editingCategory?.takeUnless { it.isHidden }?.let { cat ->
                 { viewModel.archiveCategory(cat.id); viewModel.hideDialog() }
             },

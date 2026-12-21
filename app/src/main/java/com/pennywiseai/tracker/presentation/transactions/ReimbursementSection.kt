@@ -119,7 +119,8 @@ fun ReimbursementSection(
             CurrencyFormatter.formatCurrency(transaction.refundedTotal ?: BigDecimal.ZERO, transaction.currency),
             transaction.formatAmount(),
         )
-        !isIncome && status != null -> stringResource(R.string.reimburse_section_title)
+        !isIncome && (status != null || (canLink && transaction.refundedTotal == null)) ->
+            stringResource(R.string.reimburse_section_title)
         else -> return
     }
 
@@ -251,7 +252,21 @@ private fun PurchaseRows(
                     }
                 }
             }
-            null -> Unit
+            null -> if (canLink && transaction.refundedTotal == null) {
+                GroupedRow(position = ListItemPosition.Single, onClick = viewModel::markPending) {
+                    Icon(
+                        Icons.Default.Add,
+                        contentDescription = null,
+                        modifier = Modifier.size(Dimensions.Icon.medium),
+                        tint = MaterialTheme.colorScheme.primary,
+                    )
+                    RowLabels(
+                        title = stringResource(R.string.plutus_mark_reimbursable),
+                        subtitle = stringResource(R.string.plutus_mark_reimbursable_hint),
+                        titleColor = MaterialTheme.colorScheme.primary,
+                    )
+                }
+            } else Unit
         }
     }
 }

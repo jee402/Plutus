@@ -61,7 +61,8 @@ class CategoryRepository @Inject constructor(
         color: String,
         isIncome: Boolean = false,
         icon: String? = null,
-        parentId: Long? = null
+        parentId: Long? = null,
+        reimbursementDefault: Boolean? = null
     ): Long {
         val category = CategoryEntity(
             name = name,
@@ -70,7 +71,8 @@ class CategoryRepository @Inject constructor(
             parentId = parentId,
             isSystem = false,
             isIncome = isIncome,
-            displayOrder = 999
+            displayOrder = 999,
+            reimbursementDefault = reimbursementDefault.takeUnless { isIncome }
         )
         return categoryDao.insertCategory(category)
     }

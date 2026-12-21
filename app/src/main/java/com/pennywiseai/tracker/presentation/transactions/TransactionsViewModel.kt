@@ -385,7 +385,7 @@ class TransactionsViewModel @Inject constructor(
         viewModelScope.launch {
             val previous = _uiState.value.transactions
                 .filter { it.id in ids }
-                .associate { it.id to it.category }
+                .associateBy { it.id }
             previous.keys.forEach { id ->
                 transactionRepository.updateCategory(id, newCategory)
             }
@@ -395,8 +395,8 @@ class TransactionsViewModel @Inject constructor(
                 message = UiText.Plural(R.plurals.txn_list_bulk_category_updated, previous.size, listOf(previous.size, UiText.category(newCategory))),
                 undo = {
                     viewModelScope.launch {
-                        previous.forEach { (id, oldCategory) ->
-                            transactionRepository.updateCategory(id, oldCategory)
+                        previous.values.forEach { old ->
+                            transactionRepository.restoreCategoryAfterBulk(old, newCategory)
                         }
                         refreshWidgets()
                     }

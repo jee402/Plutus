@@ -147,6 +147,12 @@ interface RefundLinkDao {
         val current = getTransaction(transactionId) ?: return
         val refunded = if (current.isDeleted) null else getLiveAmountsAsPurchase(transactionId).sumOrNull()
         if (!sameAmount(refunded, current.refundedTotal)) setRefundedTotal(transactionId, refunded)
+        if (!current.isDeleted && current.reimbursementAutomatic == true &&
+            current.reimbursementStatus != null && current.reimbursedById == null
+        ) {
+            val status = if (refunded != null && refunded >= current.amount) "REIMBURSED" else "PENDING"
+            if (current.reimbursementStatus.name != status) updateAutomaticClaimState(transactionId, status)
+        }
         val linked = if (current.isDeleted) null else getLiveAmountsAsRefund(transactionId).sumOrNull()
         if (!sameAmount(linked, current.refundLinkedTotal)) setRefundLinkedTotal(transactionId, linked)
     }
@@ -223,6 +229,9 @@ interface RefundLinkDao {
     """)
     suspend fun hasLiveLinksAsRefund(transactionId: Long): Boolean
 
+    @Query("UPDATE transactions SET reimbursement_status = :status, updated_at = strftime('%Y-%m-%dT%H:%M:%f', 'now', 'localtime') WHERE id = :purchaseId")
+    suspend fun updateAutomaticClaimState(purchaseId: Long, status: String)
+
     /** Drops the old reimbursement mark: the links say what came back now. */
     @Query("UPDATE transactions SET reimbursement_status = NULL, reimbursed_by_id = NULL, updated_at = strftime('%Y-%m-%dT%H:%M:%f', 'now', 'localtime') WHERE id = :purchaseId AND (reimbursement_status IS NOT NULL OR reimbursed_by_id IS NOT NULL)")
     suspend fun clearReimbursement(purchaseId: Long)
@@ -275,7 +284,9 @@ interface RefundLinkDao {
         if (made.isNotEmpty()) {
             syncRefundTotals(purchaseId)
             val waiting = purchase.reimbursementStatus == com.pennywiseai.tracker.data.database.entity.ReimbursementStatus.PENDING
-            if (!waiting || left.signum() <= 0) clearReimbursement(purchaseId)
+            if (purchase.reimbursementAutomatic != true || purchase.reimbursementStatus == null) {
+                if (!waiting || left.signum() <= 0) clearReimbursement(purchaseId)
+            }
         }
         return made
     }

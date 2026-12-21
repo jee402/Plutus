@@ -131,12 +131,17 @@ open class TransactionRepository @Inject constructor(
      */
     private suspend fun withCurrentCategoryNames(transactions: List<TransactionEntity>): List<TransactionEntity> {
         val categories = categoryDao.getAllCategoriesList()
-        if (categories.none { it.systemName != null && it.systemName != it.name }) return transactions
         return transactions.map { tx ->
-            tx.copy(
-                category = categories.currentNameFor(tx.category),
+            val category = if (tx.smsBody != null) {
+                categories.activeSmsCategory(tx.category, tx.transactionType)
+            } else {
+                categories.currentNameFor(tx.category)
+            }
+            val named = tx.copy(
+                category = category,
                 budgetCategory = tx.budgetCategory?.let { categories.currentNameFor(it) }
             )
+            applyReimbursementDefault(named, categories.reimbursementDefaultFor(category))
         }
     }
 
@@ -214,14 +219,18 @@ open class TransactionRepository @Inject constructor(
         val shares = if (amounts.isEmpty()) null else amounts.fold(java.math.BigDecimal.ZERO, java.math.BigDecimal::add)
         val persisted = transactionDao.getTransactionById(transaction.id)
         val safe = com.pennywiseai.tracker.domain.loan.SplitRules.keepSplitBill(persisted.takeIf { shares != null }, transaction, shares)
-        transactionDao.updateTransaction(
-            keepReimbursement(persisted, safe).copy(
-                lentSharesTotal = shares,
-                refundedTotal = persisted?.refundedTotal,
-                refundLinkedTotal = persisted?.refundLinkedTotal,
-                updatedAt = LocalDateTime.now()
-            )
+        val kept = keepReimbursement(persisted, safe).copy(
+            lentSharesTotal = shares,
+            refundedTotal = persisted?.refundedTotal,
+            refundLinkedTotal = persisted?.refundLinkedTotal,
+            updatedAt = LocalDateTime.now()
         )
+        val recategorised = persisted != null && !persisted.isDeleted &&
+            (persisted.category != kept.category || persisted.transactionType != kept.transactionType)
+        val row = if (recategorised && MoneyBack.canBePurchase(kept)) {
+            withCategoryReimbursement(kept)
+        } else kept
+        transactionDao.updateTransaction(row)
         // Its type or destination may have changed: a transfer into a Loan account is spending (#1830).
         transactionDao.refreshCountsAsSpending(listOf(transaction.id))
         // Links, not totals: the totals skip links to deleted rows, which still count once restored.
@@ -530,8 +539,43 @@ open class TransactionRepository @Inject constructor(
     suspend fun updateCategoryForMerchant(merchantName: String, types: Collection<TransactionType>, excludeId: Long, newCategory: String): Int =
         transactionDao.updateCategoryForMerchant(merchantName, types.map { it.name }, excludeId, newCategory)
 
+    private suspend fun withCategoryReimbursement(row: TransactionEntity): TransactionEntity {
+        if (!MoneyBack.canBePurchase(row) || row.reimbursementAutomatic == false ||
+            row.reimbursementStatus == ReimbursementStatus.REIMBURSED || row.refundedTotal != null
+        ) return row
+        val hasProtectedLinks = transactionSplitDao.hasSplits(row.id) ||
+            refundLinkDao.hasLinks(row.id) || refundLinkDao.isGoalLinked(row.id)
+        return applyReimbursementDefault(
+            row, categoryDao.getAllCategoriesList().reimbursementDefaultFor(row.category), hasProtectedLinks
+        )
+    }
+
     suspend fun updateCategory(transactionId: Long, category: String) {
-        transactionDao.updateCategoryById(transactionId, category, LocalDateTime.now())
+        goalRepository.writeAndCap(transactionId) {
+            val stored = transactionDao.getTransactionById(transactionId) ?: return@writeAndCap
+            if (stored.isDeleted || stored.category == category) return@writeAndCap
+            val row = withCategoryReimbursement(stored.copy(category = category))
+            transactionDao.updateCategoryAndReimbursement(
+                transactionId, category, row.reimbursementStatus?.name, row.reimbursementAutomatic, LocalDateTime.now()
+            )
+        }
+    }
+
+    /** Undo a bulk category edit without undoing a subsequent manual or linked repayment. */
+    suspend fun restoreCategoryAfterBulk(previous: TransactionEntity, assigned: String) {
+        goalRepository.writeAndCap(previous.id) {
+            val current = transactionDao.getTransactionById(previous.id) ?: return@writeAndCap
+            if (current.isDeleted || current.category != assigned || previous.category == assigned) return@writeAndCap
+            val keepCurrent = current.reimbursementAutomatic == false ||
+                current.reimbursementStatus == ReimbursementStatus.REIMBURSED ||
+                refundLinkDao.hasLinks(current.id)
+            transactionDao.updateCategoryAndReimbursement(
+                current.id, previous.category,
+                (if (keepCurrent) current else previous).reimbursementStatus?.name,
+                (if (keepCurrent) current else previous).reimbursementAutomatic,
+                LocalDateTime.now()
+            )
+        }
     }
 
     /**
@@ -754,5 +798,6 @@ internal fun keepReimbursement(persisted: TransactionEntity?, updated: Transacti
     return updated.copy(
         reimbursementStatus = persisted?.reimbursementStatus?.takeIf { moneyOut },
         reimbursedById = persisted?.reimbursedById?.takeIf { moneyOut },
+        reimbursementAutomatic = persisted?.reimbursementAutomatic?.takeIf { moneyOut },
     )
 }
