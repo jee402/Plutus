@@ -164,6 +164,46 @@ class CategoryRepository @Inject constructor(
         skipped
     }
 
+    /**
+     * Retire unused built-ins from active pickers, without erasing their identities,
+     * transaction history, rules or budgets. A parent with a retained child stays.
+     * Re-running is safe; custom categories are never retired here.
+     */
+    suspend fun archiveLegacyCategories(): Int = database.withTransaction {
+        val rows = categoryDao.getAllCategoriesList()
+        val active = rows.filterNot { it.isHidden }
+        require(listOf("Household", "Transportation", "Education", "Personal").all { name ->
+            active.any { it.name.equals(name, ignoreCase = true) && !it.isIncome && it.parentId == null }
+        } && active.any { it.isIncome && !it.isSystem })
+        val ids = legacyCategoryIdsToArchive(rows)
+        ids.forEach { categoryDao.setCategoryHidden(it, true) }
+        ids.size
+    }
+
+    suspend fun archiveCategory(categoryId: Long): Boolean = database.withTransaction {
+        val row = categoryDao.getCategoryById(categoryId) ?: return@withTransaction false
+        categoryDao.setCategoryHidden(row.id, true)
+        categoryDao.setChildrenHidden(row.id, true)
+        true
+    }
+
+    /** Merge a custom leaf only. System identities are needed by the importer.
+     * Historical budget snapshots are deliberately refused until their merge is supported.
+     */
+    suspend fun mergeCustomCategory(sourceId: Long, targetId: Long): Boolean = database.withTransaction {
+        val source = categoryDao.getCategoryById(sourceId) ?: return@withTransaction false
+        val target = categoryDao.getCategoryById(targetId) ?: return@withTransaction false
+        if (source.id == target.id || source.isSystem || target.isHidden || source.isIncome != target.isIncome) {
+            return@withTransaction false
+        }
+        if (categoryDao.getAllCategoriesList().any { it.parentId == source.id }) return@withTransaction false
+        if (categoryDao.hasBudgetSnapshots(source.name, target.name)) return@withTransaction false
+        categoryDao.renameReferences(source.name, target.name)
+        ruleRepository.renameCategory(source.name, target.name)
+        categoryDao.deleteCategory(source.id)
+        true
+    }
+
     suspend fun categoryExists(categoryName: String): Boolean {
         return categoryDao.categoryExists(categoryName)
     }
@@ -251,4 +291,28 @@ internal fun builtinSync(existing: List<CategoryEntity>): BuiltinSync {
         if (wanted == null || wanted == row.displayOrder) null else row.copy(displayOrder = wanted)
     }
     return BuiltinSync(added, reordered)
+}
+
+
+// Built-ins from the personal template are retained by their current names.
+// Any visible child that would survive the cleanup also keeps its parent.
+internal fun legacyCategoryIdsToArchive(categories: List<CategoryEntity>): Set<Long> {
+    val personal = setOf(
+        "household", "groceries", "household essentials", "food & dining",
+        "transportation", "metro", "bike", "cycle rickshaw", "auto rickshaw", "cab",
+        "education", "books & study materials", "education & exam fees",
+        "personal", "snacks & cafés", "digital subscriptions", "movies & entertainment",
+        "clothing & fashion", "fragrances & grooming", "miscellaneous",
+        "tuition & teaching", "allowance", "gifts received", "other income"
+    )
+    val candidates = categories.filter { it.isSystem && it.name.lowercase() !in personal }.mapTo(mutableSetOf()) { it.id }
+    // A retained visible child must not be stranded under a hidden parent.
+    var changed: Boolean
+    do {
+        changed = false
+        categories.filter { !it.isHidden && it.id !in candidates }.forEach { row ->
+            row.parentId?.let { if (candidates.remove(it)) changed = true }
+        }
+    } while (changed)
+    return categories.filter { !it.isHidden && it.id in candidates }.mapTo(mutableSetOf()) { it.id }
 }

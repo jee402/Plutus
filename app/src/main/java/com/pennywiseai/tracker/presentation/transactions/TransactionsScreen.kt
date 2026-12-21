@@ -9,6 +9,8 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyItemScope
@@ -154,6 +156,7 @@ fun TransactionsScreen(
     val bulkSnack by viewModel.bulkSnack.collectAsStateWithLifecycle()
     val selectionMode = selectedIds.isNotEmpty()
     var showBulkCategorySheet by remember { mutableStateOf(false) }
+    var showBulkTags by remember { mutableStateOf(false) }
     var showBulkGroupSheet by remember { mutableStateOf(false) }
     val groups by viewModel.groups.collectAsStateWithLifecycle()
 
@@ -514,6 +517,7 @@ fun TransactionsScreen(
                 visible = selectionMode,
                 canMarkAsTransfer = selectedIds.size == 2,
                 onChangeCategory = { showBulkCategorySheet = true },
+                onChangeTags = { showBulkTags = true },
                 onAddToGroup = { showBulkGroupSheet = true },
                 onDelete = { viewModel.bulkDelete() },
                 onMarkAsTransfer = { viewModel.bulkMarkAsTransfer() }
@@ -878,6 +882,45 @@ fun TransactionsScreen(
             },
             onDismiss = { showBulkCategorySheet = false },
             mostUsed = mostUsedCategories
+        )
+    }
+
+    if (showBulkTags && selectedIds.isNotEmpty()) {
+        var chosen by remember { mutableStateOf(emptyList<String>()) }
+        var remove by remember { mutableStateOf(false) }
+        AlertDialog(
+            onDismissRequest = { showBulkTags = false },
+            title = { Text(stringResource(R.string.plutus_bulk_tags)) },
+            text = {
+                Column(
+                    Modifier.heightIn(max = 360.dp).verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(Spacing.sm)
+                ) {
+                    Text(stringResource(R.string.plutus_bulk_tag_hint, selectedIds.size))
+                    Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                        FilterChip(selected = !remove, onClick = { remove = false; chosen = emptyList() },
+                            label = { Text(stringResource(R.string.plutus_bulk_tag_add)) })
+                        FilterChip(selected = remove, onClick = { remove = true; chosen = emptyList() },
+                            label = { Text(stringResource(R.string.plutus_bulk_tag_remove)) })
+                    }
+                    TagInputField(
+                        selectedTags = chosen,
+                        allTags = availableTags,
+                        onAddTag = { tag -> if (chosen.none { it.equals(tag, true) } &&
+                            (!remove || availableTags.any { it.equals(tag, true) })) chosen = chosen + tag },
+                        onRemoveTag = { tag -> chosen = chosen.filterNot { it.equals(tag, true) } }
+                    )
+                }
+            },
+            confirmButton = {
+                TextButton(enabled = chosen.isNotEmpty(), onClick = {
+                    viewModel.bulkChangeTags(chosen, remove)
+                    showBulkTags = false
+                }) { Text(stringResource(R.string.plutus_bulk_tag_apply)) }
+            },
+            dismissButton = {
+                TextButton(onClick = { showBulkTags = false }) { Text(stringResource(R.string.accounts_action_cancel)) }
+            }
         )
     }
 

@@ -108,9 +108,10 @@ fun QuickCategoryPickerSheet(
     onAddCategory: ((name: String) -> Unit)? = null
 ) {
     var query by rememberSaveable { mutableStateOf("") }
-    val labels = categories.associate { it.id to categoryLabel(it.name) }
-    val shown = categories.matching(query) { labels[it.id] ?: it.name }
-    val top = if (query.isBlank()) categories.mostUsed(mostUsed) else emptyList()
+    val visibleCategories = categories.filterNot { it.isHidden }
+    val labels = visibleCategories.associate { it.id to categoryLabel(it.name) }
+    val shown = visibleCategories.matching(query) { labels[it.id] ?: it.name }
+    val top = if (query.isBlank()) visibleCategories.mostUsed(mostUsed) else emptyList()
     val addCategoryLabel = stringResource(R.string.txn_detail_add_category)
     val notACategoryLabel = stringResource(R.string.category_picker_not_a_category)
     val actions = buildList {

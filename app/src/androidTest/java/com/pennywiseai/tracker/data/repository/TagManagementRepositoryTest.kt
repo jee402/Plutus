@@ -90,4 +90,13 @@ class TagManagementRepositoryTest {
         assertEquals(TagChangeResult.USED_BY_RULE, manager.delete(tagId))
         assertNotNull(db.tagDao().getTagById(tagId))
     }
+    @Test fun bulkTagChangesPreserveOtherTags() = runBlocking {
+        val id = transaction()
+        tags.setTagsForTransaction(id, listOf("Keep", "Remove"))
+        assertEquals(1, tags.bulkChangeTags(setOf(id), listOf("Shared"), remove = false))
+        assertEquals(0, tags.bulkChangeTags(setOf(id), listOf("shared"), remove = false))
+        assertEquals(1, tags.bulkChangeTags(setOf(id), listOf("Remove"), remove = true))
+        assertEquals(listOf("Keep", "Shared"), tags.getTagNamesForTransaction(id))
+        assertNotNull(db.transactionDao().getTransactionById(id))
+    }
 }

@@ -1,6 +1,5 @@
 package com.pennywiseai.tracker.presentation.categories
 
-import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -11,6 +10,7 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -25,6 +25,7 @@ import com.pennywiseai.tracker.R
 import com.pennywiseai.tracker.data.database.entity.CategoryEntity
 import com.pennywiseai.tracker.ui.components.CategoryAvatar
 import com.pennywiseai.tracker.ui.components.CategoryEditDialog
+import com.pennywiseai.tracker.ui.components.QuickCategoryPickerSheet
 import com.pennywiseai.tracker.ui.components.CustomTitleTopAppBar
 import com.pennywiseai.tracker.ui.components.cards.PennyWiseCardV2
 import com.pennywiseai.tracker.ui.components.cards.SectionHeaderV2
@@ -54,6 +55,54 @@ fun CategoriesScreen(
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
     var confirmTemplate by remember { mutableStateOf(false) }
+    var confirmCleanup by remember { mutableStateOf(false) }
+    var showArchived by rememberSaveable { mutableStateOf(false) }
+    var mergeSource by remember { mutableStateOf<CategoryEntity?>(null) }
+    var mergeTarget by remember { mutableStateOf<CategoryEntity?>(null) }
+    if (confirmCleanup) {
+        AlertDialog(
+            onDismissRequest = { confirmCleanup = false },
+            title = { Text(stringResource(R.string.plutus_archive_legacy)) },
+            text = { Text(stringResource(R.string.plutus_archive_legacy_message)) },
+            confirmButton = {
+                TextButton(onClick = { confirmCleanup = false; viewModel.archiveLegacyCategories() }) {
+                    Text(stringResource(R.string.plutus_archive_legacy))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { confirmCleanup = false }) { Text(stringResource(R.string.accounts_action_cancel)) }
+            }
+        )
+    }
+    val source = mergeSource
+    val target = mergeTarget
+    if (source != null && target == null) {
+        QuickCategoryPickerSheet(
+            currentCategory = source.name,
+            categories = categories.filter { !it.isHidden && it.id != source.id && it.isIncome == source.isIncome },
+            onCategorySelected = { name -> mergeTarget = categories.firstOrNull { it.name == name } },
+            onDismiss = { mergeSource = null }
+        )
+    }
+    if (source != null && target != null) {
+        AlertDialog(
+            onDismissRequest = { mergeSource = null; mergeTarget = null },
+            title = { Text(stringResource(R.string.plutus_merge_category)) },
+            text = { Text(stringResource(R.string.plutus_merge_message, source.name, target.name)) },
+            confirmButton = {
+                TextButton(onClick = {
+                    viewModel.mergeCategories(source.id, target.id)
+                    mergeSource = null
+                    mergeTarget = null
+                }) { Text(stringResource(R.string.plutus_merge_category)) }
+            },
+            dismissButton = {
+                TextButton(onClick = { mergeSource = null; mergeTarget = null }) {
+                    Text(stringResource(R.string.accounts_action_cancel))
+                }
+            }
+        )
+    }
     if (confirmTemplate) {
         AlertDialog(
             onDismissRequest = { confirmTemplate = false },
@@ -82,8 +131,9 @@ fun CategoriesScreen(
     }
 
     // Group categories by type
-    val expenseCategories = categories.filter { !it.isIncome }
-    val incomeCategories = categories.filter { it.isIncome }
+    val listedCategories = categories.filter { it.isHidden == showArchived }
+    val expenseCategories = listedCategories.filter { !it.isIncome }
+    val incomeCategories = listedCategories.filter { it.isIncome }
 
     val scrollBehaviorSmall = TopAppBarDefaults.pinnedScrollBehavior()
     val scrollBehaviorLarge = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
@@ -151,6 +201,15 @@ fun CategoriesScreen(
                 OutlinedButton(onClick = { confirmTemplate = true }, modifier = Modifier.fillMaxWidth()) {
                     Text(stringResource(R.string.plutus_template_title))
                 }
+                OutlinedButton(onClick = { confirmCleanup = true }, modifier = Modifier.fillMaxWidth()) {
+                    Text(stringResource(R.string.plutus_archive_legacy))
+                }
+                Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                    FilterChip(selected = !showArchived, onClick = { showArchived = false },
+                        label = { Text(stringResource(R.string.plutus_active_categories)) })
+                    FilterChip(selected = showArchived, onClick = { showArchived = true },
+                        label = { Text(stringResource(R.string.plutus_archived_categories, categories.count { it.isHidden })) })
+                }
                 Text(
                     text = stringResource(R.string.plutus_categories_hint),
                     style = MaterialTheme.typography.bodySmall,
@@ -170,10 +229,9 @@ fun CategoriesScreen(
                 ) { category ->
                     // Sub-categories sit indented under their parent (#374).
                     Box(modifier = Modifier.animateItem().padding(start = if (category.parentId != null) Spacing.lg else Spacing.none)) {
-                        SwipeableCategoryItem(
+                        CategoryItem(
                             category = category,
-                            onEdit = { viewModel.showEditDialog(category) },
-                            onDelete = { viewModel.deleteCategory(category) },
+                            onClick = { viewModel.showEditDialog(category) },
                             onToggleHidden = { viewModel.toggleCategoryHidden(category.id) }
                         )
                     }
@@ -191,10 +249,9 @@ fun CategoriesScreen(
                     key = { it.id }
                 ) { category ->
                     Box(modifier = Modifier.animateItem().padding(start = if (category.parentId != null) Spacing.lg else Spacing.none)) {
-                        SwipeableCategoryItem(
+                        CategoryItem(
                             category = category,
-                            onEdit = { viewModel.showEditDialog(category) },
-                            onDelete = { viewModel.deleteCategory(category) },
+                            onClick = { viewModel.showEditDialog(category) },
                             onToggleHidden = { viewModel.toggleCategoryHidden(category.id) }
                         )
                     }
@@ -214,73 +271,18 @@ fun CategoriesScreen(
             onSave = { name, color, isIncome, icon, parentId ->
                 viewModel.saveCategory(name, color, isIncome, icon, parentId)
             },
-            onDelete = editingCategory?.let { cat ->
-                {
-                    viewModel.deleteCategory(cat)
-                    viewModel.hideDialog()
-                }
+            onArchive = editingCategory?.takeUnless { it.isHidden }?.let { cat ->
+                { viewModel.archiveCategory(cat.id); viewModel.hideDialog() }
+            },
+            onMerge = editingCategory?.takeIf { cat ->
+                !cat.isSystem && categories.none { it.parentId == cat.id } &&
+                    categories.any { it.id != cat.id && !it.isHidden && it.isIncome == cat.isIncome }
+            }?.let { cat ->
+                { viewModel.hideDialog(); mergeSource = cat }
             },
             saveError = saveError?.asString()
         )
     }
-}
-
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-private fun SwipeableCategoryItem(
-    category: CategoryEntity,
-    onEdit: () -> Unit,
-    onDelete: () -> Unit,
-    onToggleHidden: () -> Unit
-) {
-    // Only EndToStart has an anchor, and only for non-system categories, so any dismiss is a delete.
-    // Not rememberSaveable: a restored row (e.g. after Undo) must start at rest, or onDismiss re-fires.
-    val threshold = SwipeToDismissBoxDefaults.positionalThreshold
-    val dismissState = remember { SwipeToDismissBoxState(SwipeToDismissBoxValue.Settled, threshold) }
-    // M3 re-runs onDismiss whenever the lambda changes while dismissed, so keep it stable.
-    val currentOnDelete by rememberUpdatedState(onDelete)
-    val onDismiss = remember { { _: SwipeToDismissBoxValue -> currentOnDelete() } }
-
-    SwipeToDismissBox(
-        state = dismissState,
-        onDismiss = onDismiss,
-        backgroundContent = {
-            if (!category.isSystem) {
-                val color by animateColorAsState(
-                    when (dismissState.targetValue) {
-                        SwipeToDismissBoxValue.EndToStart -> MaterialTheme.colorScheme.error
-                        else -> Color.Transparent
-                    },
-                    animationSpec = MaterialTheme.motionScheme.fastEffectsSpec(),
-                    label = "background color"
-                )
-                Box(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .background(color)
-                        .padding(horizontal = Dimensions.Padding.content),
-                    contentAlignment = Alignment.CenterEnd
-                ) {
-                    if (dismissState.targetValue == SwipeToDismissBoxValue.EndToStart) {
-                        Icon(
-                            imageVector = Icons.Default.Delete,
-                            contentDescription = stringResource(R.string.categories_action_delete),
-                            tint = MaterialTheme.colorScheme.onError
-                        )
-                    }
-                }
-            }
-        },
-        content = {
-            CategoryItem(
-                category = category,
-                onClick = onEdit,
-                onToggleHidden = onToggleHidden
-            )
-        },
-        enableDismissFromStartToEnd = false,
-        enableDismissFromEndToStart = !category.isSystem
-    )
 }
 
 @Composable

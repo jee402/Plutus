@@ -61,6 +61,48 @@ class CategoriesViewModel @Inject constructor(
         }
     }
 
+    fun archiveLegacyCategories() {
+        viewModelScope.launch {
+            try {
+                val count = categoryRepository.archiveLegacyCategories()
+                _snackbarMessage.value = UiText.Res(R.string.plutus_archive_result, listOf(count))
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                _snackbarMessage.value = UiText.Res(R.string.plutus_archive_error)
+            }
+        }
+    }
+
+    fun archiveCategory(categoryId: Long) {
+        viewModelScope.launch {
+            try {
+                if (categoryRepository.archiveCategory(categoryId)) {
+                    _snackbarMessage.value = UiText.Res(R.string.plutus_archived)
+                }
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                _snackbarMessage.value = UiText.Res(R.string.plutus_archive_error)
+            }
+        }
+    }
+
+    fun mergeCategories(sourceId: Long, targetId: Long) {
+        viewModelScope.launch {
+            try {
+                val merged = categoryRepository.mergeCustomCategory(sourceId, targetId)
+                _snackbarMessage.value = UiText.Res(
+                    if (merged) R.string.plutus_merge_done else R.string.plutus_merge_blocked
+                )
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                _snackbarMessage.value = UiText.Res(R.string.plutus_merge_blocked)
+            }
+        }
+    }
+
     fun showAddDialog() {
         _saveError.value = null
         _editingCategory.value = null

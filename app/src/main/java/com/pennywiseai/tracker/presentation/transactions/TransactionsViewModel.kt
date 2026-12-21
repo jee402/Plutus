@@ -357,6 +357,22 @@ class TransactionsViewModel @Inject constructor(
         }
     }
 
+    fun bulkChangeTags(names: List<String>, remove: Boolean) {
+        val ids = _selectedIds.value
+        if (ids.isEmpty() || names.isEmpty()) return
+        viewModelScope.launch {
+            try {
+                val changed = tagRepository.bulkChangeTags(ids, names, remove)
+                clearSelection()
+                _bulkSnack.value = BulkSnack(UiText.Res(R.string.plutus_bulk_tag_result, listOf(changed)))
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                _bulkSnack.value = BulkSnack(UiText.Res(R.string.plutus_bulk_tag_error))
+            }
+        }
+    }
+
     /**
      * Apply [newCategory] to every currently-selected transaction. Captures the
      * (id → previous-category) pairs first so the snackbar's Undo can restore

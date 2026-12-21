@@ -132,6 +132,9 @@ interface CategoryDao {
     @Query("UPDATE subscriptions SET category = :newName WHERE category = :oldName")
     suspend fun renameInSubscriptions(oldName: String, newName: String)
 
+    @Query("SELECT EXISTS(SELECT 1 FROM budget_category_month_snapshots WHERE match_type IS NULL AND category_name IN (:oldName, :newName))")
+    suspend fun hasBudgetSnapshots(oldName: String, newName: String): Boolean
+
     /** Points every stored reference to [oldName] at [newName]. Call inside a transaction. */
     suspend fun renameReferences(oldName: String, newName: String) {
         renameInTransactions(oldName, newName)

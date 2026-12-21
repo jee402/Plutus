@@ -118,6 +118,30 @@ class TagRepository @Inject constructor(
             changed
         }
 
+    /** Add/remove the chosen tags on all selected rows atomically. Never replace existing tags. */
+    suspend fun bulkChangeTags(transactionIds: Set<Long>, names: List<String>, remove: Boolean): Int =
+        database.withTransaction {
+            val normalized = names.map { it.trim() }.filter { it.isNotEmpty() && it.length <= 64 }
+                .distinctBy { it.lowercase() }
+            val ids = normalized.mapNotNull { name ->
+                if (remove) tagDao.getTagByName(name)?.id else getOrCreateTag(name).takeIf { it > 0 }
+            }
+            var changed = 0
+            for (transactionId in transactionIds) {
+                var rowChanged = false
+                for (tagId in ids) {
+                    val didChange = if (remove) {
+                        tagDao.deleteCrossRef(transactionId, tagId) > 0
+                    } else {
+                        tagDao.insertCrossRef(TransactionTagCrossRef(transactionId, tagId)) != -1L
+                    }
+                    rowChanged = rowChanged || didChange
+                }
+                if (rowChanged) changed++
+            }
+            changed
+        }
+
     /**
      * Replaces the full set of tags on a transaction with [tagNames]
      * (deduplicated, case-insensitively). Missing tags are created, and unused

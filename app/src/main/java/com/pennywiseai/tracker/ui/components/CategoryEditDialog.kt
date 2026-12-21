@@ -51,7 +51,9 @@ fun CategoryEditDialog(
     onSave: (name: String, color: String, isIncome: Boolean, icon: String?, parentId: Long?) -> Unit,
     onDelete: (() -> Unit)? = null,
     // Why the last Save didn't land, shown on the name until it's edited.
-    saveError: String? = null
+    saveError: String? = null,
+    onArchive: (() -> Unit)? = null,
+    onMerge: (() -> Unit)? = null
 ) {
     // Saveable, so a rotation keeps the draft (the picker over a notification restores the dialog).
     var name by rememberSaveable { mutableStateOf(category?.name ?: initialName) }
@@ -90,9 +92,14 @@ fun CategoryEditDialog(
                 },
                 confirmEnabled = name.isNotBlank() && validHex
             )
+            if (onMerge != null) {
+                TextButton(onClick = onMerge, modifier = Modifier.fillMaxWidth()) {
+                    Text(stringResource(R.string.plutus_merge_category))
+                }
+            }
             // Discoverable delete for custom categories (the swipe-to-delete
             // gesture stays as a shortcut). System categories never show this.
-            if (category != null && !category.isSystem && onDelete != null) {
+            if (category != null && (onArchive != null || (!category.isSystem && onDelete != null))) {
                 TextButton(
                     onClick = { showDeleteConfirm = true },
                     modifier = Modifier.fillMaxWidth(),
@@ -107,7 +114,7 @@ fun CategoryEditDialog(
                         modifier = Modifier.size(Dimensions.Icon.small)
                     )
                     Spacer(Modifier.width(Spacing.xs))
-                    Text(stringResource(R.string.category_edit_delete))
+                    Text(stringResource(if (onArchive != null) R.string.plutus_archive_category else R.string.category_edit_delete))
                 }
             }
         }
@@ -290,21 +297,21 @@ fun CategoryEditDialog(
     if (showDeleteConfirm && category != null) {
         AlertDialog(
             onDismissRequest = { showDeleteConfirm = false },
-            title = { Text(stringResource(R.string.category_edit_delete_title)) },
+            title = { Text(stringResource(if (onArchive != null) R.string.plutus_archive_category else R.string.category_edit_delete_title)) },
             text = {
-                Text(stringResource(R.string.category_edit_delete_message, categoryLabel(category.name)))
+                Text(stringResource(if (onArchive != null) R.string.plutus_archive_category_message else R.string.category_edit_delete_message, categoryLabel(category.name)))
             },
             confirmButton = {
                 TextButton(
                     onClick = {
                         showDeleteConfirm = false
-                        onDelete?.invoke()
+                        (onArchive ?: onDelete)?.invoke()
                     },
                     colors = ButtonDefaults.textButtonColors(
                         contentColor = MaterialTheme.colorScheme.error
                     ),
                     shapes = ButtonDefaults.shapes()
-                ) { Text(stringResource(R.string.categories_action_delete)) }
+                ) { Text(stringResource(if (onArchive != null) R.string.plutus_archive_category else R.string.categories_action_delete)) }
             },
             dismissButton = {
                 TextButton(onClick = { showDeleteConfirm = false }, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.categories_action_cancel)) }

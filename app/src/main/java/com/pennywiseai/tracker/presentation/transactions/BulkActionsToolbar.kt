@@ -14,6 +14,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.PlaylistAdd
 import androidx.compose.material.icons.filled.Category
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Sell
 import androidx.compose.material.icons.filled.SwapHoriz
 import androidx.compose.material3.FloatingToolbarDefaults
 import androidx.compose.material3.HorizontalFloatingToolbar
@@ -42,6 +43,7 @@ fun BulkActionsToolbar(
     onDelete: () -> Unit,
     onMarkAsTransfer: () -> Unit,
     modifier: Modifier = Modifier,
+    onChangeTags: (() -> Unit)? = null,
 ) {
     val motion = MaterialTheme.motionScheme
     AnimatedVisibility(
@@ -71,6 +73,11 @@ fun BulkActionsToolbar(
             ) {
                 IconButton(onClick = onChangeCategory, shapes = IconButtonDefaults.shapes()) {
                     Icon(Icons.Default.Category, contentDescription = stringResource(R.string.txn_list_change_category))
+                }
+                if (onChangeTags != null) {
+                    IconButton(onClick = onChangeTags, shapes = IconButtonDefaults.shapes()) {
+                        Icon(Icons.Default.Sell, contentDescription = stringResource(R.string.plutus_bulk_tags))
+                    }
                 }
                 IconButton(onClick = onAddToGroup, shapes = IconButtonDefaults.shapes()) {
                     Icon(
