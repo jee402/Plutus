@@ -52,7 +52,8 @@ class PersonalTransactionPolicyTest {
             row().copy(isDeleted = true),
             row().copy(transactionHash = "manual_balance_adjustment_1")
         )) assertEquals(txn, applyReimbursementDefault(txn, true))
-        assertEquals(row(), applyReimbursementDefault(row(), true, hasProtectedLinks = true))
+        val protectedRow = row()
+        assertEquals(protectedRow, applyReimbursementDefault(protectedRow, true, hasProtectedLinks = true))
     }
 
     @Test fun archivedSmsClassificationIsConservative() {
