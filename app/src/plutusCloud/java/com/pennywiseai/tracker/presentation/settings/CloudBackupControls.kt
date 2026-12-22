@@ -21,7 +21,7 @@ import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import com.pennywiseai.tracker.R
 import com.pennywiseai.tracker.data.cloud.CloudAutoBackupState
-import com.pennywiseai.tracker.data.cloud.CloudAutomaticBackup
+import com.pennywiseai.tracker.worker.CloudAutomaticBackup
 import com.pennywiseai.tracker.data.cloud.CloudBackupEntryPoint
 import com.pennywiseai.tracker.data.cloud.CloudBackupInfo
 import com.pennywiseai.tracker.data.cloud.CloudBackupRepository

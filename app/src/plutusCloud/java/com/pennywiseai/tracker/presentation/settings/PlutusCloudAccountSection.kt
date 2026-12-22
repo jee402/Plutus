@@ -32,7 +32,7 @@ import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.GoogleAuthProvider
 import com.pennywiseai.tracker.R
 import com.pennywiseai.tracker.data.cloud.CloudSession
-import com.pennywiseai.tracker.data.cloud.CloudAutomaticBackup
+import com.pennywiseai.tracker.worker.CloudAutomaticBackup
 import com.pennywiseai.tracker.ui.components.cards.ListItemPosition
 import com.pennywiseai.tracker.ui.components.cards.SectionHeaderV2
 import com.pennywiseai.tracker.ui.theme.Spacing

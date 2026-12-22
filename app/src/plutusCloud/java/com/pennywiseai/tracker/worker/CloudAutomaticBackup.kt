@@ -1,4 +1,4 @@
-package com.pennywiseai.tracker.data.cloud
+package com.pennywiseai.tracker.worker
 
 import android.content.Context
 import androidx.annotation.Keep
@@ -11,6 +11,8 @@ import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import com.google.firebase.firestore.FirebaseFirestoreException
+import com.pennywiseai.tracker.data.cloud.CloudAutoBackupState
+import com.pennywiseai.tracker.data.cloud.CloudSession
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.withTimeout
