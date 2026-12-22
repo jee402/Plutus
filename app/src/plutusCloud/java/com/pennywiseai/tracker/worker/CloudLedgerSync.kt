@@ -1,4 +1,4 @@
-package com.pennywiseai.tracker.data.cloud
+package com.pennywiseai.tracker.worker
 
 import android.content.Context
 import android.content.SharedPreferences
@@ -12,7 +12,7 @@ import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import com.pennywiseai.tracker.data.database.dao.TagDao
 import com.pennywiseai.tracker.data.database.dao.TransactionDao
-import com.pennywiseai.tracker.worker.CloudLedgerWorker
+import com.pennywiseai.tracker.data.cloud.CloudLedgerState
 import dagger.hilt.EntryPoint
 import dagger.hilt.InstallIn
 import dagger.hilt.android.EntryPointAccessors
@@ -30,7 +30,6 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
-import java.util.UUID
 import java.util.concurrent.TimeUnit
 
 @EntryPoint
@@ -38,47 +37,6 @@ import java.util.concurrent.TimeUnit
 interface CloudLedgerEntryPoint {
     fun transactionDao(): TransactionDao
     fun tagDao(): TagDao
-}
-
-internal data class LedgerConsent(val uid: String?, val publisher: String?, val generation: String?) {
-    val enabled get() = uid != null && publisher != null && generation != null
-}
-
-/** Separate device-local consent; no credentials or financial records in preferences. */
-internal class CloudLedgerState(context: Context) {
-    private val prefs = context.applicationContext.getSharedPreferences("plutus_live_ledger_v1", Context.MODE_PRIVATE)
-
-    fun consent() = synchronized(lock) {
-        LedgerConsent(prefs.getString("uid", null), prefs.getString("publisher", null), prefs.getString("generation", null))
-    }
-
-    fun enable(uid: String) = synchronized(lock) {
-        check(prefs.edit().putString("uid", uid)
-            .putString("publisher", consent().publisher ?: UUID.randomUUID().toString())
-            .putString("generation", UUID.randomUUID().toString()).putString("status", "waiting").remove("saved").commit())
-    }
-
-    fun pause() = synchronized(lock) {
-        check(prefs.edit().remove("generation").putString("status", "off").commit())
-    }
-
-    fun isCurrent(lease: LedgerConsent) = lease.enabled && consent() == lease
-    fun status() = prefs.getString("status", "off") ?: "off"
-    fun savedAt() = prefs.getLong("saved", 0L)
-
-    fun update(lease: LedgerConsent, status: String, savedAt: Long? = null, pause: Boolean = false) = synchronized(lock) {
-        if (isCurrent(lease)) {
-            val edit = prefs.edit().putString("status", status)
-            if (savedAt != null) edit.putLong("saved", savedAt)
-            if (pause) edit.remove("generation")
-            check(edit.commit())
-        }
-    }
-
-    fun register(listener: SharedPreferences.OnSharedPreferenceChangeListener) = prefs.registerOnSharedPreferenceChangeListener(listener)
-    fun unregister(listener: SharedPreferences.OnSharedPreferenceChangeListener) = prefs.unregisterOnSharedPreferenceChangeListener(listener)
-
-    companion object { private val lock = Any() }
 }
 
 internal object CloudLedgerSync {

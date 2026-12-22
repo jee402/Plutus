@@ -121,7 +121,7 @@ private fun CloudAccountDialog(onClose: () -> Unit) {
                             try {
                                 val manager = CredentialManager.create(context)
                                 if (connected) {
-                                    com.pennywiseai.tracker.data.cloud.CloudLedgerSync.pause(context)
+                                    com.pennywiseai.tracker.worker.CloudLedgerSync.pause(context)
                                     CloudAutomaticBackup.pause(context, clearCheckpoint = true)
                                     session.auth.signOut()
                                     try {

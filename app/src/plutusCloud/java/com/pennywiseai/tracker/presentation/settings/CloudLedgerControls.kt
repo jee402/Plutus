@@ -15,7 +15,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.pennywiseai.tracker.R
 import com.pennywiseai.tracker.data.cloud.CloudLedgerState
-import com.pennywiseai.tracker.data.cloud.CloudLedgerSync
+import com.pennywiseai.tracker.worker.CloudLedgerSync
 import java.text.DateFormat
 import java.util.Date
 

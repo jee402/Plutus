@@ -8,7 +8,6 @@ import com.google.firebase.firestore.FieldValue
 import com.google.firebase.firestore.FirebaseFirestoreException
 import com.pennywiseai.tracker.data.cloud.CloudLedgerProjection
 import com.pennywiseai.tracker.data.cloud.CloudLedgerState
-import com.pennywiseai.tracker.data.cloud.CloudLedgerSync
 import com.pennywiseai.tracker.data.cloud.CloudSession
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.TimeoutCancellationException
