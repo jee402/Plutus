@@ -293,6 +293,8 @@ dependencies {
         "fdroidImplementation"(platform(libs.firebase.bom))
         "fdroidImplementation"(libs.firebase.auth)
         "fdroidImplementation"(libs.firebase.firestore)
+        // Firestore brings the empty ListenableFuture artifact; expose Guava to Kotlin compilation.
+        "fdroidImplementation"("com.google.guava:guava:33.5.0-android")
         "fdroidImplementation"(libs.androidx.credentials)
         "fdroidImplementation"(libs.androidx.credential.provider)
         "fdroidImplementation"(libs.google.identity)
