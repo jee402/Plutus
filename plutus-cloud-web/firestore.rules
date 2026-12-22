@@ -28,6 +28,23 @@ service cloud.firestore {
       allow create, update: if approvedOwner(uid)
         && validBackup();
     }
+    function validLedger() {
+      let d = request.resource.data;
+      return d.keys().hasAll(['format', 'publisher', 'savedAt', 'rows'])
+        && d.keys().hasOnly(['format', 'publisher', 'savedAt', 'rows'])
+        && d.format == 1
+        && d.publisher is string && d.publisher.size() == 36
+        && d.savedAt == request.time
+        && d.rows is map && d.rows.size() <= 4000;
+    }
+    match /plutusCloud/{uid}/live/ledger {
+      allow get: if approvedOwner(uid);
+      allow create: if approvedOwner(uid) && validLedger();
+      allow update: if approvedOwner(uid) && validLedger()
+        && request.resource.data.publisher == resource.data.publisher;
+      // The project owner can remove this projection in the console.
+      allow delete: if false;
+    }
     match /{document=**} {
       allow read, write: if false;
     }

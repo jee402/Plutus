@@ -1,0 +1,3 @@
+• Optional live web ledger using your Google account.
+• Changes to transactions, categories, tags and reimbursement status can appear on the web without waiting for a daily backup.
+• Daily cloud recovery backups remain independent.

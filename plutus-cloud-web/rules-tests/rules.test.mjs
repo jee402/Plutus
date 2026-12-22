@@ -4,7 +4,7 @@ import { rejects } from 'node:assert/strict';
 import { gzipSync, gunzipSync } from 'node:zlib';
 import { readFileSync } from 'node:fs';
 import { initializeTestEnvironment, assertSucceeds, assertFails } from '@firebase/rules-unit-testing';
-import { Bytes, collection, deleteDoc, doc, getDoc, getDocs, serverTimestamp, setDoc, runTransaction } from 'firebase/firestore';
+import { Bytes, collection, deleteDoc, doc, getDoc, getDocs, serverTimestamp, setDoc, updateDoc, deleteField, runTransaction } from 'firebase/firestore';
 
 const projectId = 'demo-plutus-alpha4';
 let env;
@@ -86,6 +86,24 @@ test('checksummed snapshot is recoverable and stale writers cannot replace it', 
   const downloaded = Buffer.from(recovered.payload.toUint8Array());
   if (createHash('sha256').update(downloaded).digest('hex') !== recovered.sha256) throw Error('Checksum mismatch');
   if (!gunzipSync(downloaded).equals(raw)) throw Error('Recovered content differs');
+});
+
+test('live ledger is isolated, only the approved owner may read or publish, publisher cannot change', async () => {
+  const owner = google('owner');
+  const live = db => doc(db, 'plutusCloud', 'owner', 'live', 'ledger');
+  const data = {format: 1, publisher: randomUUID(), savedAt: serverTimestamp(), rows: {r1: 'synthetic', r2: 'synthetic'}};
+  await assertSucceeds(setDoc(live(owner), data));
+  await assertSucceeds(updateDoc(live(owner), {'rows.r1': 'updated', 'rows.r2': deleteField(), savedAt: serverTimestamp()}));
+  const projected = (await getDoc(live(owner))).data().rows;
+  if (projected.r1 !== 'updated' || 'r2' in projected) throw Error('Delta was not applied');
+  await assertFails(updateDoc(live(owner), {publisher: randomUUID(), savedAt: serverTimestamp()}));
+  await assertFails(updateDoc(live(owner), {rogue: true, savedAt: serverTimestamp()}));
+  await assertFails(deleteDoc(live(owner)));
+  await assertFails(getDocs(collection(owner, 'plutusCloud', 'owner', 'live')));
+  for (const client of [env.unauthenticatedContext().firestore(), google('other'), google('second')]) {
+    await assertFails(getDoc(live(client)));
+    await assertFails(setDoc(live(client), data));
+  }
 });
 
 test('revocation removes access immediately', async () => {

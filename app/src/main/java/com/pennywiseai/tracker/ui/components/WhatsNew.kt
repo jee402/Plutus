@@ -40,7 +40,8 @@ object WhatsNewContent {
 
     fun parseFromAssets(context: Context): WhatsNewVersion? {
         return try {
-            val content = context.assets.open("whats_new.txt")
+            val asset = if (BuildConfig.VERSION_NAME == "0.4.0-alpha4.3") "plutus_whats_new.txt" else "whats_new.txt"
+            val content = context.assets.open(asset)
                 .bufferedReader()
                 .use { it.readText() }
 

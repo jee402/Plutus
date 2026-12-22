@@ -98,6 +98,7 @@ private fun CloudAccountDialog(onClose: () -> Unit) {
                                     Text(stringResource(R.string.plutus_cloud_config_error))
                                 } else {
                                     CloudBackupControls(owner, session.auth, store, busy, onBusy = { busy = it })
+                                    CloudLedgerControls(owner, busy)
                                 }
                             }
                         }
@@ -120,6 +121,7 @@ private fun CloudAccountDialog(onClose: () -> Unit) {
                             try {
                                 val manager = CredentialManager.create(context)
                                 if (connected) {
+                                    com.pennywiseai.tracker.data.cloud.CloudLedgerSync.pause(context)
                                     CloudAutomaticBackup.pause(context, clearCheckpoint = true)
                                     session.auth.signOut()
                                     try {

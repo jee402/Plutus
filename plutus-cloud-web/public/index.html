@@ -4,27 +4,41 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <title>Plutus Cloud</title>
+  <meta name="theme-color" content="#101114">
+  <title>Plutus — Personal finance</title>
   <link rel="icon" href="torque.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <script type="module" src="app.js"></script>
 </head>
 <body>
-  <header><img src="torque.svg" alt="" width="26" height="26"><span>Plutus</span></header>
-  <main>
-    <section class="panel" aria-labelledby="title">
-      <div class="mark"><img src="torque.svg" width="48" height="48" alt=""></div>
-      <h1 id="title">Welcome to Plutus Cloud</h1>
-      <p id="description">Connect your Google account to verify your personal dashboard.</p>
-      <button id="sign-in" disabled>Sign in with Google</button>
-      <div id="account" hidden>
-        <div class="account-label">Connected account</div>
-        <div id="email"></div>
-        <button id="sign-out">Sign out</button>
+  <header id="topbar" class="topbar">
+    <a class="brand" href="#overview"><img src="torque.svg" width="30" height="30" alt=""><strong>Plutus</strong></a>
+    <nav id="navigation" aria-label="Main navigation" hidden></nav>
+    <div id="header-actions" class="header-actions" hidden>
+      <span class="demo-status"><i></i> Demo data</span>
+      <button id="privacy" class="control" type="button" aria-pressed="false"></button>
+      <button id="menu" class="control menu-toggle" aria-label="Toggle navigation" aria-expanded="false">Menu</button>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section id="welcome" class="auth-layout">
+      <div class="auth-intro">
+        <img src="torque.svg" width="66" height="66" alt="">
+        <h1>Know where<br>your money goes.</h1>
+        <p>Your personal financial workspace.<br>Designed for Plutus Android.</p>
       </div>
-      <p id="status" role="status" aria-live="polite">Preparing sign-in…</p>
-      <div class="note">Account verification only. No financial data is uploaded or shown in this preview.</div>
+      <div class="panel auth-panel">
+        <h2>Welcome to Plutus</h2>
+        <p class="muted">Sign in with the same Google account as your Android app.</p>
+        <button id="sign-in" class="primary" disabled type="button">Sign in with Google</button>
+        <button id="demo" class="control" type="button">Explore demo</button>
+        <p id="auth-status" role="status" class="muted">Preparing sign-in…</p>
+        <div class="auth-note">Alpha 4.3 · Sign in to view your authorised live ledger, or explore synthetic demo data.</div>
+      </div>
     </section>
+    <div id="workspace" hidden></div>
   </main>
+  <footer id="footer" hidden><span>Plutus · v0.4.0-alpha4.3</span><span>Local-first · Demo financial data · Read-only</span></footer>
+  <noscript>Enable JavaScript to use the Plutus preview.</noscript>
 </body>
 </html>

@@ -1,0 +1,29 @@
+name: Plutus Web preview
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Validate web source
+        working-directory: plutus-cloud-web
+        run: npm run check
+      - name: Prepare existing Firebase client configuration
+        env:
+          PLUTUS_FIREBASE_CONFIG_B64: ${{ secrets.PLUTUS_FIREBASE_CONFIG_B64 }}
+        run: python3 scripts/plutus-cloud-config.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: Plutus-Cloud-Web-alpha4.3
+          path: plutus-cloud-web/
+          if-no-files-found: error
+          retention-days: 7

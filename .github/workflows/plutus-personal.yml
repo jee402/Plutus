@@ -22,6 +22,9 @@ jobs:
         with:
           packages: platform-tools
       - uses: gradle/actions/setup-gradle@0723195856401067f7a2779048b490ace7a47d7c
+      - name: Verify web ledger and demo
+        working-directory: plutus-cloud-web
+        run: npm run check
       - name: Verify cloud account isolation with synthetic fixtures
         working-directory: plutus-cloud-web
         run: |
@@ -72,7 +75,7 @@ jobs:
       - name: Build optimised personal F-Droid release
         run: |
           ./gradlew :app:assembleFdroidRelease --build-cache --no-daemon \
-            -PplutusPersonalVersionCode=121 -PplutusPersonalVersionName=0.4.0-alpha4.2
+            -PplutusPersonalVersionCode=122 -PplutusPersonalVersionName=0.4.0-alpha4.3
       - name: Sign with persistent private signing identity and verify update compatibility
         shell: bash
         env:
@@ -94,13 +97,13 @@ jobs:
           APKSIGNER="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -1)"
           ZIPALIGN="$(find "$ANDROID_HOME/build-tools" -type f -name zipalign | sort -V | tail -1)"
           mkdir -p dist
-          APK=dist/Plutus-v0.4.0-alpha4.2-personal.apk
+          APK=dist/Plutus-v0.4.0-alpha4.3-personal.apk
           "$ZIPALIGN" -f -P 16 4 "${APK_FILES[0]}" "$ALIGNED"
           "$APKSIGNER" sign --ks "$KEYSTORE" --ks-type PKCS12 --ks-key-alias plutus \
             --ks-pass env:PLUTUS_KEYSTORE_PASSWORD --key-pass env:PLUTUS_KEYSTORE_PASSWORD --out "$APK" "$ALIGNED"
 
           "$AAPT" dump badging "$APK" > dist/apk-info.txt
-          grep -F "package: name='com.plutus.finance.debug' versionCode='121' versionName='0.4.0-alpha4.2'" dist/apk-info.txt
+          grep -F "package: name='com.plutus.finance.debug' versionCode='122' versionName='0.4.0-alpha4.3'" dist/apk-info.txt
           grep -F "application-label:'Plutus'" dist/apk-info.txt
           if grep -q '^application-debuggable' dist/apk-info.txt; then
             echo "::error::Personal release is debuggable"; exit 1
@@ -110,10 +113,10 @@ jobs:
           grep -Fi 'certificate SHA-256 digest: aef87afaeaada85887f9d6b364fd4f71da1b795af9c400686f94ebda2d55e24d' dist/signing-certificate.txt
           unzip -Z1 "$APK" > "$RUNNER_TEMP/plutus-apk-contents.txt"
           grep -Fx 'assets/dexopt/baseline.prof' "$RUNNER_TEMP/plutus-apk-contents.txt"
-          (cd dist && sha256sum Plutus-v0.4.0-alpha4.2-personal.apk > SHA256SUMS.txt)
+          (cd dist && sha256sum Plutus-v0.4.0-alpha4.3-personal.apk > SHA256SUMS.txt)
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: Plutus-v0.4.0-alpha4.2-personal
+          name: Plutus-v0.4.0-alpha4.3-personal
           path: dist/
           if-no-files-found: error
           retention-days: 7

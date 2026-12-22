@@ -3,7 +3,7 @@
     <string name="plutus_cloud_title">Plutus Cloud</string>
     <string name="plutus_cloud_account">Google account</string>
     <string name="plutus_cloud_setup_subtitle">Connect your account and manage cloud backups</string>
-    <string name="plutus_cloud_auth_only">Sign in and test access. Financial data is uploaded only after manual confirmation or if you enable daily cloud backups.</string>
+    <string name="plutus_cloud_auth_only">Sign in and test access. Financial data is uploaded only after manual confirmation or if you enable automatic cloud backups or live web sync.</string>
     <string name="plutus_cloud_sign_in">Sign in with Google</string>
     <string name="plutus_cloud_sign_out">Sign out</string>
     <string name="plutus_cloud_close">Close</string>
@@ -39,4 +39,16 @@
     <string name="plutus_cloud_auto_retry">Last automatic attempt failed; waiting to retry.</string>
     <string name="plutus_cloud_auto_error">Last automatic attempt failed. Check internet, cloud access and backup size. Your local backup is separate.</string>
     <string name="plutus_cloud_auto_restore">Daily backups paused after a restore. Review your records before enabling again.</string>
+    <string name="plutus_live_enabled">Live web sync: on</string>
+    <string name="plutus_live_disabled">Live web sync: off</string>
+    <string name="plutus_live_notice">Separate read-only web ledger. Changes normally appear when online; Android may delay background work. Daily recovery backups are unaffected.</string>
+    <string name="plutus_live_enable">Enable live web sync</string>
+    <string name="plutus_live_pause">Pause live web sync</string>
+    <string name="plutus_live_consent">Upload transaction dates, merchant names, amounts, currency, categories, reimbursement status and tags to your approved Firebase account. No raw SMS, account numbers, reference numbers, receipts or notes are included. These records are not end-to-end encrypted. Pausing stops future updates; previously uploaded records remain until deleted from Firebase. An already-started upload may finish.</string>
+    <string name="plutus_live_waiting">Waiting for cloud connection or retry.</string>
+    <string name="plutus_live_ready">Web ledger is up to date at the last check.</string>
+    <string name="plutus_live_error">Web sync failed. Check the deployed rules, connection or ledger size.</string>
+    <string name="plutus_live_conflict">Web sync paused: another installation owns the web ledger.</string>
+    <string name="plutus_live_account">Web sync paused: reconnect your approved account.</string>
+    <string name="plutus_live_last_check">Last successful web check: %1$s</string>
 </resources>

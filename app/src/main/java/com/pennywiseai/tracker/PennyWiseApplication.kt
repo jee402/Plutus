@@ -146,6 +146,7 @@ class PennyWiseApplication : Application(), Configuration.Provider {
             )
         }
         applicationScope.launch { webhookSyncScheduler.observeSchedule() }
+        com.pennywiseai.tracker.data.cloud.CloudLedgerSync.start(this, applicationScope)
 
         // Goal widgets (#914): one hook for every goal write (screens, Add to goal,
         // restore, a linked transaction edited or deleted) instead of one per call site.
