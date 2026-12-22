@@ -292,6 +292,7 @@ dependencies {
     if (plutusPersonalVersionCode.isPresent) {
         "fdroidImplementation"(platform(libs.firebase.bom))
         "fdroidImplementation"(libs.firebase.auth)
+        "fdroidImplementation"(libs.firebase.firestore)
         "fdroidImplementation"(libs.androidx.credentials)
         "fdroidImplementation"(libs.androidx.credential.provider)
         "fdroidImplementation"(libs.google.identity)

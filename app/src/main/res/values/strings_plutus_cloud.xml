@@ -2,14 +2,29 @@
 <resources>
     <string name="plutus_cloud_title">Plutus Cloud</string>
     <string name="plutus_cloud_account">Google account</string>
-    <string name="plutus_cloud_setup_subtitle">Connect your account for future cloud synchronisation</string>
-    <string name="plutus_cloud_auth_only">Account verification only. No financial data is uploaded.</string>
+    <string name="plutus_cloud_setup_subtitle">Connect your account and manage cloud backups</string>
+    <string name="plutus_cloud_auth_only">Sign in and test access. Financial data is sent only when you explicitly confirm a backup.</string>
     <string name="plutus_cloud_sign_in">Sign in with Google</string>
     <string name="plutus_cloud_sign_out">Sign out</string>
     <string name="plutus_cloud_close">Close</string>
-    <string name="plutus_cloud_working">Connecting…</string>
+    <string name="plutus_cloud_working">Working…</string>
     <string name="plutus_cloud_account_ready">Google account connected</string>
     <string name="plutus_cloud_account_error">Could not connect to Google. Try again.</string>
     <string name="plutus_cloud_config_error">Cloud configuration unavailable.</string>
     <string name="plutus_cloud_signout_error">Signed out. Could not clear the Google account chooser state.</string>
+    <string name="plutus_cloud_owner_id">Account ID for cloud setup</string>
+    <string name="plutus_cloud_manual_notice">Manual backup preview. Check access first; no financial data is sent by the check.</string>
+    <string name="plutus_cloud_probe">Check cloud access</string>
+    <string name="plutus_cloud_probe_done">Synthetic connection check passed.</string>
+    <string name="plutus_cloud_probe_error">Could not verify access. Check internet, Firestore rules and the approved account.</string>
+    <string name="plutus_cloud_no_backup">No cloud backup found.</string>
+    <string name="plutus_cloud_last_backup">Last cloud backup: %1$s</string>
+    <string name="plutus_cloud_upload">Back up now</string>
+    <string name="plutus_cloud_replace">Replace cloud backup</string>
+    <string name="plutus_cloud_download">Download backup for restore</string>
+    <string name="plutus_cloud_confirm_title">Upload financial backup?</string>
+    <string name="plutus_cloud_confirm_body">This uploads a full financial backup, including stored SMS, notifications and preferences, to your approved Google account in Firebase. Receipt files and licence credentials are excluded. The backup is not end-to-end encrypted. It replaces the previous cloud backup if one exists. Keep a separate local backup.</string>
+    <string name="plutus_cloud_upload_done">Cloud backup saved and confirmed by the server.</string>
+    <string name="plutus_cloud_download_done">Backup saved. To restore it, choose Import Data in Data Management.</string>
+    <string name="plutus_cloud_operation_error">Cloud operation failed. Check access again. A large backup may exceed the current size limit; keep using local backup in that case.</string>
 </resources>

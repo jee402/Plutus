@@ -74,9 +74,20 @@ class BackupExporter @Inject constructor(
         privacy: ExportPrivacy = ExportPrivacy.FULL,
         includeReceipts: Boolean = false,
         passphrase: CharArray? = null
+    ): ExportResult = exportBackupFile(privacy, includeReceipts, passphrase, includeLicense = true)
+
+    /** Recovery snapshot for an explicitly approved cloud account, without bearer credentials or receipts. */
+    suspend fun exportCloudBackup(): ExportResult =
+        exportBackupFile(ExportPrivacy.FULL, includeReceipts = false, passphrase = null, includeLicense = false)
+
+    private suspend fun exportBackupFile(
+        privacy: ExportPrivacy,
+        includeReceipts: Boolean,
+        passphrase: CharArray?,
+        includeLicense: Boolean
     ): ExportResult {
         return try {
-            val (backup, skippedReceipts) = createBackup(privacy, includeReceipts)
+            val (backup, skippedReceipts) = createBackup(privacy, includeReceipts, includeLicense)
             val file = createBackupFile()
             try {
                 withContext(Dispatchers.IO) {
@@ -105,7 +116,11 @@ class BackupExporter @Inject constructor(
     }
 
     /** Creates the backup, and counts the PDF receipts too large to go in it. */
-    private suspend fun createBackup(privacy: ExportPrivacy, includeReceipts: Boolean): Pair<PennyWiseBackup, Int> {
+    private suspend fun createBackup(
+        privacy: ExportPrivacy,
+        includeReceipts: Boolean,
+        includeLicense: Boolean
+    ): Pair<PennyWiseBackup, Int> {
         // Get all database data
         val transactions = database.transactionDao().getAllTransactions().first()
         // FULL only: the other modes redact sms_body, the one thing the rescan matches on.
@@ -157,8 +172,8 @@ class BackupExporter @Inject constructor(
         val lastReviewPromptTime = userPreferencesRepository.getLastReviewPromptTime().first()
         // The license is a bearer credential: it only rides along in FULL
         // exports (the user's own restore file), never in masked/anonymous
-        // ones meant for sharing.
-        val storedLicense = if (privacy == ExportPrivacy.FULL) {
+        // ones meant for sharing, or cloud exports.
+        val storedLicense = if (privacy == ExportPrivacy.FULL && includeLicense) {
             userPreferencesRepository.storedLicense.first()
         } else {
             null

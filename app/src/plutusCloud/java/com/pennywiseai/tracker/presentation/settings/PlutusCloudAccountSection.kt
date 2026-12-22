@@ -3,6 +3,8 @@ package com.pennywiseai.tracker.presentation.settings
 import android.content.Context
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccountCircle
 import androidx.compose.material3.AlertDialog
@@ -12,10 +14,12 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.credentials.ClearCredentialStateRequest
@@ -29,6 +33,9 @@ import com.google.firebase.FirebaseApp
 import com.google.firebase.FirebaseOptions
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.GoogleAuthProvider
+import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.firestore.FirebaseFirestoreSettings
+import com.google.firebase.firestore.MemoryCacheSettings
 import com.pennywiseai.tracker.R
 import com.pennywiseai.tracker.ui.components.cards.ListItemPosition
 import com.pennywiseai.tracker.ui.components.cards.SectionHeaderV2
@@ -39,6 +46,7 @@ import kotlinx.coroutines.tasks.await
 import org.json.JSONObject
 
 private const val CLOUD_APP_NAME = "plutus-personal-cloud"
+private var cloudFirestore: FirebaseFirestore? = null
 
 private class CloudSession(context: Context) {
     private val config = context.assets.open("plutus-firebase.json").bufferedReader().use {
@@ -59,6 +67,15 @@ private class CloudSession(context: Context) {
 
     init {
         app.setDataCollectionDefaultEnabled(false)
+    }
+
+    val firestore: FirebaseFirestore by lazy {
+        cloudFirestore ?: FirebaseFirestore.getInstance(app).apply {
+            firestoreSettings = FirebaseFirestoreSettings.Builder()
+                .setLocalCacheSettings(MemoryCacheSettings.newBuilder().build())
+                .build()
+            cloudFirestore = this
+        }
     }
 }
 
@@ -87,14 +104,15 @@ private fun CloudAccountDialog(onClose: () -> Unit) {
     // Only initialise Firebase when the user opens the account dialog.
     val session = remember(context) { runCatching { CloudSession(context) }.getOrNull() }
     var email by remember { mutableStateOf(session?.auth?.currentUser?.email) }
-    var connected by remember { mutableStateOf(session?.auth?.currentUser != null) }
+    var uid by remember { mutableStateOf(session?.auth?.currentUser?.uid) }
+    val connected = uid != null
     var busy by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<Int?>(null) }
 
     DisposableEffect(session) {
         val auth = session?.auth
         val listener = FirebaseAuth.AuthStateListener {
-            connected = it.currentUser != null
+            uid = it.currentUser?.uid
             email = it.currentUser?.email
         }
         auth?.addAuthStateListener(listener)
@@ -105,15 +123,25 @@ private fun CloudAccountDialog(onClose: () -> Unit) {
         onDismissRequest = { if (!busy) onClose() },
         title = { Text(stringResource(R.string.plutus_cloud_title)) },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
                 Text(stringResource(R.string.plutus_cloud_auth_only))
                 when {
                     session == null -> Text(stringResource(R.string.plutus_cloud_config_error))
-                    busy -> Text(stringResource(R.string.plutus_cloud_working))
                     connected -> {
                         Text(stringResource(R.string.plutus_cloud_account_ready))
                         email?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
+                        uid?.let { owner ->
+                            key(owner) {
+                                val store = remember(session) { runCatching { session.firestore }.getOrNull() }
+                                if (store == null) {
+                                    Text(stringResource(R.string.plutus_cloud_config_error))
+                                } else {
+                                    CloudBackupControls(owner, session.auth, store, busy, onBusy = { busy = it })
+                                }
+                            }
+                        }
                     }
+                    busy -> Text(stringResource(R.string.plutus_cloud_working))
                 }
                 error?.let {
                     Text(stringResource(it), color = MaterialTheme.colorScheme.error)

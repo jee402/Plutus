@@ -1,0 +1,68 @@
+import { after, before, test } from 'node:test';
+import { readFileSync } from 'node:fs';
+import { initializeTestEnvironment, assertSucceeds, assertFails } from '@firebase/rules-unit-testing';
+import { Bytes, collection, deleteDoc, doc, getDoc, getDocs, serverTimestamp, setDoc } from 'firebase/firestore';
+
+const projectId = 'demo-plutus-alpha4';
+let env;
+const google = uid => env.authenticatedContext(uid, {firebase: {sign_in_provider: 'google.com'}}).firestore();
+const backup = db => doc(db, 'plutusCloud', 'owner', 'snapshots', 'latest');
+const probe = db => doc(db, 'plutusCloud', 'owner', 'snapshots', 'probe');
+const synthetic = () => ({
+  format: 1, revision: '00000000-0000-4000-8000-000000000000',
+  payload: Bytes.fromUint8Array(new Uint8Array([1, 2, 3])),
+  sha256: '0'.repeat(64), savedAt: serverTimestamp()
+});
+before(async () => {
+  env = await initializeTestEnvironment({
+    projectId,
+    firestore: {rules: readFileSync(new URL('../firestore.rules', import.meta.url), 'utf8')}
+  });
+  await env.withSecurityRulesDisabled(async ctx => {
+    await setDoc(doc(ctx.firestore(), 'plutusCloudOwners', 'owner'), {enabled: true});
+    await setDoc(doc(ctx.firestore(), 'plutusCloudOwners', 'second'), {enabled: true});
+  });
+});
+after(async () => { if (env) await env.cleanup(); });
+
+test('only approved Google identity can write and retrieve its synthetic backup', async () => {
+  const owner = google('owner');
+  await assertSucceeds(setDoc(backup(owner), synthetic()));
+  await assertSucceeds(getDoc(backup(owner)));
+  await assertSucceeds(setDoc(probe(owner), synthetic()));
+  await assertSucceeds(getDoc(probe(owner)));
+  await assertSucceeds(deleteDoc(probe(owner)));
+});
+test('anonymous, another account, non-Google and unapproved users cannot read or write', async () => {
+  const unauthenticated = env.unauthenticatedContext().firestore();
+  for (const client of [unauthenticated, google('other'), google('second'), env.authenticatedContext('owner', {firebase:{sign_in_provider:'password'}}).firestore()]) {
+    await assertFails(getDoc(backup(client)));
+    await assertFails(setDoc(backup(client), synthetic()));
+    await assertFails(deleteDoc(backup(client)));
+    await assertFails(setDoc(probe(client), synthetic()));
+    await assertFails(getDoc(probe(client)));
+  }
+  const other = google('other');
+  await assertFails(setDoc(doc(other, 'plutusCloud', 'other', 'snapshots', 'latest'), synthetic()));
+  await assertFails(setDoc(doc(other, 'plutusCloudOwners', 'other'), {enabled: true}));
+});
+test('client cannot grant itself access, list snapshots, or store arbitrary payloads', async () => {
+  const owner = google('owner');
+  await assertFails(setDoc(doc(owner, 'plutusCloudOwners', 'owner'), {enabled: false}));
+  await assertFails(getDocs(collection(owner, 'plutusCloud', 'owner', 'snapshots')));
+  await assertFails(setDoc(backup(owner), {...synthetic(), rogue: true}));
+  await assertFails(setDoc(backup(owner), {...synthetic(), sha256: 'bad'}));
+  await assertFails(setDoc(backup(owner), {...synthetic(), savedAt: new Date(0)}));
+  await assertFails(setDoc(backup(owner), {...synthetic(), payload: 'not bytes'}));
+  await assertFails(setDoc(backup(owner), {...synthetic(), payload: Bytes.fromUint8Array(new Uint8Array(750001))}));
+  await assertFails(setDoc(doc(owner, 'plutusCloud', 'owner', 'snapshots', 'other'), synthetic()));
+  await assertFails(setDoc(probe(owner), {nonce: 'bad'}));
+});
+
+test('revocation removes access immediately', async () => {
+  await env.withSecurityRulesDisabled(async ctx => {
+    await setDoc(doc(ctx.firestore(), 'plutusCloudOwners', 'owner'), {enabled: false});
+  });
+  await assertFails(getDoc(backup(google('owner'))));
+  await assertFails(setDoc(backup(google('owner')), synthetic()));
+});
