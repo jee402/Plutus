@@ -1,6 +1,5 @@
 package com.pennywiseai.tracker.presentation.settings
 
-import android.content.Context
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.rememberScrollState
@@ -29,55 +28,17 @@ import androidx.credentials.GetCredentialRequest
 import androidx.credentials.exceptions.GetCredentialCancellationException
 import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
-import com.google.firebase.FirebaseApp
-import com.google.firebase.FirebaseOptions
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.GoogleAuthProvider
-import com.google.firebase.firestore.FirebaseFirestore
-import com.google.firebase.firestore.FirebaseFirestoreSettings
-import com.google.firebase.firestore.MemoryCacheSettings
 import com.pennywiseai.tracker.R
+import com.pennywiseai.tracker.data.cloud.CloudSession
+import com.pennywiseai.tracker.data.cloud.CloudAutomaticBackup
 import com.pennywiseai.tracker.ui.components.cards.ListItemPosition
 import com.pennywiseai.tracker.ui.components.cards.SectionHeaderV2
 import com.pennywiseai.tracker.ui.theme.Spacing
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.tasks.await
-import org.json.JSONObject
-
-private const val CLOUD_APP_NAME = "plutus-personal-cloud"
-private var cloudFirestore: FirebaseFirestore? = null
-
-private class CloudSession(context: Context) {
-    private val config = context.assets.open("plutus-firebase.json").bufferedReader().use {
-        JSONObject(it.readText())
-    }
-    val serverClientId: String = config.getString("serverClientId")
-    private val app = FirebaseApp.getApps(context).firstOrNull { it.name == CLOUD_APP_NAME }
-        ?: FirebaseApp.initializeApp(
-            context.applicationContext,
-            FirebaseOptions.Builder()
-                .setApiKey(config.getString("apiKey"))
-                .setApplicationId(config.getString("appId"))
-                .setProjectId(config.getString("projectId"))
-                .build(),
-            CLOUD_APP_NAME
-        )
-    val auth: FirebaseAuth = FirebaseAuth.getInstance(app)
-
-    init {
-        app.setDataCollectionDefaultEnabled(false)
-    }
-
-    val firestore: FirebaseFirestore by lazy {
-        cloudFirestore ?: FirebaseFirestore.getInstance(app).apply {
-            firestoreSettings = FirebaseFirestoreSettings.Builder()
-                .setLocalCacheSettings(MemoryCacheSettings.newBuilder().build())
-                .build()
-            cloudFirestore = this
-        }
-    }
-}
 
 @Composable
 internal fun PlutusCloudAccountSection() {
@@ -101,8 +62,8 @@ internal fun PlutusCloudAccountSection() {
 private fun CloudAccountDialog(onClose: () -> Unit) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    // Only initialise Firebase when the user opens the account dialog.
-    val session = remember(context) { runCatching { CloudSession(context) }.getOrNull() }
+    // Opening the account dialog or a previously enabled worker can initialise Firebase.
+    val session = remember(context) { runCatching { CloudSession.get(context) }.getOrNull() }
     var email by remember { mutableStateOf(session?.auth?.currentUser?.email) }
     var uid by remember { mutableStateOf(session?.auth?.currentUser?.uid) }
     val connected = uid != null
@@ -159,6 +120,7 @@ private fun CloudAccountDialog(onClose: () -> Unit) {
                             try {
                                 val manager = CredentialManager.create(context)
                                 if (connected) {
+                                    CloudAutomaticBackup.pause(context, clearCheckpoint = true)
                                     session.auth.signOut()
                                     try {
                                         manager.clearCredentialState(ClearCredentialStateRequest())

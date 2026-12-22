@@ -27,7 +27,7 @@ interface CloudBackupEntryPoint {
 
 internal data class CloudBackupInfo(val revision: String, val savedAt: Date)
 
-/** User-initiated, server-confirmed snapshots. Never queues an offline overwrite. */
+/** Server-confirmed snapshots. Never queues an offline overwrite. */
 internal class CloudBackupRepository(
     private val auth: FirebaseAuth,
     private val firestore: FirebaseFirestore,
@@ -76,7 +76,8 @@ internal class CloudBackupRepository(
         )
     }
 
-    suspend fun upload(uid: String, expected: CloudBackupInfo?): CloudBackupInfo {
+    suspend fun upload(uid: String, expected: CloudBackupInfo?, canWrite: () -> Boolean = { true }): CloudBackupInfo {
+        check(canWrite())
         val ref = document(uid, "latest")
         val result = exporter.exportCloudBackup()
         check(result is ExportResult.Success) { "Local backup failed" }
@@ -86,17 +87,24 @@ internal class CloudBackupRepository(
             withContext(NonCancellable + Dispatchers.IO) { result.file.delete() }
         }
         ensureAccount(uid)
+        check(canWrite())
         val revision = UUID.randomUUID().toString()
         firestore.runTransaction { transaction ->
             ensureAccount(uid)
+            check(canWrite())
             val current = info(transaction.get(ref))
             // Another phone, or another dialog, may have saved a newer backup.
             check(current?.revision == expected?.revision) { "Cloud backup changed" }
+            check(canWrite())
             transaction.set(ref, fields(revision, encoded))
             Unit
         }.await()
-        val confirmed = requireNotNull(latest(uid))
+        val snapshot = ref.get(Source.SERVER).await()
+        ensureAccount(uid)
+        val confirmed = requireNotNull(info(snapshot))
         check(confirmed.revision == revision)
+        check(snapshot.getString("sha256") == encoded.sha256)
+        check(snapshot.getBlob("payload")?.toBytes()?.contentEquals(encoded.bytes) == true)
         return confirmed
     }
 

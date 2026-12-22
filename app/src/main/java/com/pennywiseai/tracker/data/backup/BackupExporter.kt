@@ -5,6 +5,7 @@ import android.os.Build
 import com.pennywiseai.tracker.BuildConfig
 import com.pennywiseai.tracker.data.database.PennyWiseDatabase
 import com.pennywiseai.tracker.data.database.SCHEMA_VERSION
+import com.pennywiseai.tracker.data.database.withTransaction
 import com.pennywiseai.tracker.data.database.entity.*
 import com.pennywiseai.tracker.data.preferences.AccountOrderStore
 import com.pennywiseai.tracker.data.preferences.BankAccountMergeStore
@@ -16,6 +17,7 @@ import com.pennywiseai.tracker.data.preferences.UserPreferencesRepository
 import com.pennywiseai.tracker.data.webhook.WebhookPreferences
 import com.pennywiseai.tracker.utils.appLanguageTags
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
@@ -87,7 +89,12 @@ class BackupExporter @Inject constructor(
         includeLicense: Boolean
     ): ExportResult {
         return try {
-            val (backup, skippedReceipts) = createBackup(privacy, includeReceipts, includeLicense)
+            val (backup, skippedReceipts) = if (!includeLicense) {
+                // Background snapshots must not observe half a transaction/reimbursement edit.
+                database.withTransaction { createBackup(privacy, includeReceipts, includeLicense) }
+            } else {
+                createBackup(privacy, includeReceipts, includeLicense)
+            }
             val file = createBackupFile()
             try {
                 withContext(Dispatchers.IO) {
@@ -108,6 +115,8 @@ class BackupExporter @Inject constructor(
                 throw e
             }
             ExportResult.Success(file, skippedReceipts)
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             ExportResult.Error("Export failed: ${e.message}")
         } catch (e: OutOfMemoryError) {

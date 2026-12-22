@@ -1,8 +1,8 @@
-# Plutus Alpha 4.1 — staged cloud backup
+# Plutus Alpha 4.2 — scheduled cloud backup
 
-This build adds manual, Google-authenticated backup and download. It does not
-enable automatic uploads, silent replacement, multi-device merges or live web
-financial data. Existing local backup/import works as before; Room stays at 81.
+Manual Google-authenticated backup/download and optional daily background snapshots.
+No automatic uploads on upgrade or sign-in. No multi-device merges or live web
+financial data. Local folder backups remain independent; Room stays at 81.
 
 ## Before enabling live data
 
@@ -24,10 +24,21 @@ financial data. Existing local backup/import works as before; Room stays at 81.
    The check writes, reads, checksums and deletes synthetic bytes only. It
    also checks for an existing backup. Do not tap Back up now until this
    and the CI rules tests pass and the production rules are reviewed.
-6. Test recovery with synthetic data in a disposable installation, not by
-   clearing the main phone. Confirm the downloaded file can be imported
-   through Data Management > Import Data. Test repeated imports before
-   relying on cloud recovery for phone replacement.
+6. The personal APK workflow now gates release on real export, cloud codec,
+   restore into disposable Room databases and repeated merge tests on an
+   Android emulator. Firestore emulator rules tests separately verify access.
+   No production data or Google credentials are used by these tests.
+7. Keep an encrypted local backup off-device. After the workflow passes and
+   the phone connection check passes, explicitly confirm the first manual
+   upload. Download the backup file and keep it safe; do not clear the phone.
+   If desired, enable daily backups with separate consent. They use Android
+   scheduling, so the exact time is not guaranteed. Network failures retry
+   with backoff; an unknown or changed cloud revision pauses the schedule.
+   Manual upload, download, sign-out or restore pause automation; a restore
+   requires a new confirmed manual checkpoint before automation can resume.
+   A fresh device must never overwrite an existing remote backup automatically.
+   An already-started upload may finish after pause. CI is not a replacement
+   for eventual end-to-end recovery testing against the live service.
 
 ## Data handling
 
@@ -42,7 +53,7 @@ end-to-end encrypted. Firebase project administrators can access it. No
 plaintext financial data is persisted by the Firestore client cache; on
 download the user explicitly selects a local file destination.
 
-The web preview still shows synthetic data. Automatic sync, historical
+The web preview still shows synthetic data. Two-way sync, historical
 snapshots, safe first-launch recovery, larger/receipt backups and web
 financial read-only access are follow-up work. Until those are tested, local
 backup remains the primary recovery mechanism. To revoke account access,

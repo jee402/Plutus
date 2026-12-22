@@ -1,5 +1,6 @@
 package com.pennywiseai.tracker.presentation.settings
 
+import android.content.SharedPreferences
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.text.selection.SelectionContainer
@@ -8,6 +9,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -18,6 +20,8 @@ import androidx.compose.ui.res.stringResource
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import com.pennywiseai.tracker.R
+import com.pennywiseai.tracker.data.cloud.CloudAutoBackupState
+import com.pennywiseai.tracker.data.cloud.CloudAutomaticBackup
 import com.pennywiseai.tracker.data.cloud.CloudBackupEntryPoint
 import com.pennywiseai.tracker.data.cloud.CloudBackupInfo
 import com.pennywiseai.tracker.data.cloud.CloudBackupRepository
@@ -27,8 +31,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.text.DateFormat
+import java.util.Date
 
-/** Explicit cloud actions only. Restoring still uses the existing Import Data flow. */
+/** Explicit manual upload and opt-in daily backups. Restoration is always manual. */
 @Composable
 internal fun CloudBackupControls(
     uid: String,
@@ -43,6 +48,15 @@ internal fun CloudBackupControls(
         val entry = EntryPointAccessors.fromApplication(context.applicationContext, CloudBackupEntryPoint::class.java)
         CloudBackupRepository(auth, firestore, entry.backupExporter())
     }
+    val autoState = remember(context) { CloudAutoBackupState(context) }
+    var checkpoint by remember(uid) { mutableStateOf(autoState.read()) }
+    DisposableEffect(autoState, uid) {
+        val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, _ -> checkpoint = autoState.read() }
+        autoState.register(listener)
+        checkpoint = autoState.read()
+        onDispose { autoState.unregister(listener) }
+    }
+    var confirmAuto by remember { mutableStateOf(false) }
     var verified by remember { mutableStateOf(false) }
     var latest by remember { mutableStateOf<CloudBackupInfo?>(null) }
     var message by remember { mutableStateOf<Int?>(null) }
@@ -97,6 +111,7 @@ internal fun CloudBackupControls(
                     message = null
                     scope.launch {
                         try {
+                            CloudAutomaticBackup.pause(context, clearCheckpoint = true)
                             pendingDownload = repository.download(uid, backup)
                             save.launch("Plutus-cloud-backup.pennywisebackup")
                         } catch (e: CancellationException) {
@@ -138,8 +153,65 @@ internal fun CloudBackupControls(
             }
         }
     ) { Text(stringResource(R.string.plutus_cloud_probe)) }
+    if (checkpoint.uid == uid && checkpoint.savedAtMillis > 0 && !verified) {
+        Text(
+            stringResource(R.string.plutus_cloud_local_checkpoint, DateFormat.getDateTimeInstance().format(Date(checkpoint.savedAtMillis))),
+            style = MaterialTheme.typography.bodySmall
+        )
+    }
+    if (checkpoint.uid == uid && checkpoint.enabled) {
+        Text(stringResource(R.string.plutus_cloud_auto_enabled), style = MaterialTheme.typography.bodyMedium)
+        TextButton(enabled = !busy, onClick = {
+            try {
+                CloudAutomaticBackup.pause(context)
+            } catch (_: Exception) {
+                message = R.string.plutus_cloud_operation_error
+            }
+        }) { Text(stringResource(R.string.plutus_cloud_auto_pause)) }
+    } else {
+        Text(stringResource(R.string.plutus_cloud_auto_disabled), style = MaterialTheme.typography.bodyMedium)
+        if (verified && checkpoint.canEnable(uid, latest?.revision)) {
+            TextButton(enabled = !busy, onClick = { confirmAuto = true }) {
+                Text(stringResource(R.string.plutus_cloud_auto_enable))
+            }
+        } else {
+            Text(stringResource(R.string.plutus_cloud_auto_requires_manual), style = MaterialTheme.typography.bodySmall)
+        }
+    }
+    val autoStatus = when (checkpoint.status) {
+        "conflict" -> R.string.plutus_cloud_auto_conflict
+        "account" -> R.string.plutus_cloud_auto_account
+        "retry" -> R.string.plutus_cloud_auto_retry
+        "error" -> R.string.plutus_cloud_auto_error
+        "restore" -> R.string.plutus_cloud_auto_restore
+        else -> null
+    }
+    autoStatus?.let { Text(stringResource(it), style = MaterialTheme.typography.bodySmall) }
     if (busy) Text(stringResource(R.string.plutus_cloud_working))
     message?.let { Text(stringResource(it), style = MaterialTheme.typography.bodySmall) }
+
+    if (confirmAuto) {
+        AlertDialog(
+            onDismissRequest = { confirmAuto = false },
+            title = { Text(stringResource(R.string.plutus_cloud_auto_enable)) },
+            text = { Text(stringResource(R.string.plutus_cloud_auto_consent)) },
+            confirmButton = {
+                TextButton(onClick = {
+                    confirmAuto = false
+                    try {
+                        check(auth.currentUser?.uid == uid)
+                        CloudAutomaticBackup.enable(context, uid, requireNotNull(latest).revision)
+                        message = null
+                    } catch (_: Exception) {
+                        message = R.string.plutus_cloud_operation_error
+                    }
+                }) { Text(stringResource(R.string.plutus_cloud_auto_enable)) }
+            },
+            dismissButton = {
+                TextButton(onClick = { confirmAuto = false }) { Text(stringResource(R.string.plutus_cloud_close)) }
+            }
+        )
+    }
 
     if (confirmUpload) {
         AlertDialog(
@@ -154,7 +226,11 @@ internal fun CloudBackupControls(
                     val expected = latest
                     scope.launch {
                         try {
-                            latest = repository.upload(uid, expected)
+                            // A manual replacement is a new checkpoint. Disable an old schedule first.
+                            CloudAutomaticBackup.pause(context, clearCheckpoint = true)
+                            val confirmed = repository.upload(uid, expected)
+                            autoState.rememberManual(uid, confirmed.revision, confirmed.savedAt.time)
+                            latest = confirmed
                             message = R.string.plutus_cloud_upload_done
                         } catch (e: CancellationException) {
                             throw e

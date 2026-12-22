@@ -1,7 +1,10 @@
 import { after, before, test } from 'node:test';
+import { createHash, randomUUID } from 'node:crypto';
+import { rejects } from 'node:assert/strict';
+import { gzipSync, gunzipSync } from 'node:zlib';
 import { readFileSync } from 'node:fs';
 import { initializeTestEnvironment, assertSucceeds, assertFails } from '@firebase/rules-unit-testing';
-import { Bytes, collection, deleteDoc, doc, getDoc, getDocs, serverTimestamp, setDoc } from 'firebase/firestore';
+import { Bytes, collection, deleteDoc, doc, getDoc, getDocs, serverTimestamp, setDoc, runTransaction } from 'firebase/firestore';
 
 const projectId = 'demo-plutus-alpha4';
 let env;
@@ -57,6 +60,32 @@ test('client cannot grant itself access, list snapshots, or store arbitrary payl
   await assertFails(setDoc(backup(owner), {...synthetic(), payload: Bytes.fromUint8Array(new Uint8Array(750001))}));
   await assertFails(setDoc(doc(owner, 'plutusCloud', 'owner', 'snapshots', 'other'), synthetic()));
   await assertFails(setDoc(probe(owner), {nonce: 'bad'}));
+});
+
+test('checksummed snapshot is recoverable and stale writers cannot replace it', async () => {
+  const owner = google('owner');
+  const ref = backup(owner);
+  const raw = Buffer.from(JSON.stringify({database: {transactions: [{amount: "40", merchantName: "Synthetic"}]}}));
+  const payload = gzipSync(raw);
+  const sha256 = createHash('sha256').update(payload).digest('hex');
+  const initial = await getDoc(ref);
+  const expected = initial.data()?.revision ?? null;
+  const revision = randomUUID();
+  const replacement = {format: 1, revision, payload: Bytes.fromUint8Array(payload), sha256, savedAt: serverTimestamp()};
+  async function replace(checkpoint, value) {
+    return runTransaction(owner, async transaction => {
+      const current = await transaction.get(ref);
+      if ((current.data()?.revision ?? null) !== checkpoint) throw Error('Cloud backup changed');
+      transaction.set(ref, value);
+    });
+  }
+  await assertSucceeds(replace(expected, replacement));
+  await rejects(replace(expected, {...replacement, revision: randomUUID()}), /Cloud backup changed/);
+  const recovered = (await getDoc(ref)).data();
+  if (recovered.revision !== revision) throw Error('Revision changed');
+  const downloaded = Buffer.from(recovered.payload.toUint8Array());
+  if (createHash('sha256').update(downloaded).digest('hex') !== recovered.sha256) throw Error('Checksum mismatch');
+  if (!gunzipSync(downloaded).equals(raw)) throw Error('Recovered content differs');
 });
 
 test('revocation removes access immediately', async () => {

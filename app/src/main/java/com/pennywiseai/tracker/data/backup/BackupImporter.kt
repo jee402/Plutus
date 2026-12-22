@@ -6,6 +6,7 @@ import android.util.Log
 import androidx.annotation.StringRes
 import com.pennywiseai.tracker.R
 import com.pennywiseai.tracker.core.entitlement.LicenseRestorer
+import com.pennywiseai.tracker.data.cloud.CloudRestoreGuard
 import com.pennywiseai.tracker.data.database.PennyWiseDatabase
 import com.pennywiseai.tracker.data.database.entity.*
 import com.pennywiseai.tracker.data.database.entity.builtinKey
@@ -69,6 +70,9 @@ class BackupImporter @Inject constructor(
             if (!isCompatibleVersion(backup)) {
                 return@withContext ImportResult.Error("Incompatible backup version")
             }
+
+            // A restore must not automatically replace the cloud snapshot with changed local data.
+            CloudRestoreGuard.beforeRestore(context)
 
             // Import based on strategy
             var result = try {

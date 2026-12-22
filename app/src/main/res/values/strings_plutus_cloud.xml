@@ -3,7 +3,7 @@
     <string name="plutus_cloud_title">Plutus Cloud</string>
     <string name="plutus_cloud_account">Google account</string>
     <string name="plutus_cloud_setup_subtitle">Connect your account and manage cloud backups</string>
-    <string name="plutus_cloud_auth_only">Sign in and test access. Financial data is sent only when you explicitly confirm a backup.</string>
+    <string name="plutus_cloud_auth_only">Sign in and test access. Financial data is uploaded only after manual confirmation or if you enable daily cloud backups.</string>
     <string name="plutus_cloud_sign_in">Sign in with Google</string>
     <string name="plutus_cloud_sign_out">Sign out</string>
     <string name="plutus_cloud_close">Close</string>
@@ -13,7 +13,7 @@
     <string name="plutus_cloud_config_error">Cloud configuration unavailable.</string>
     <string name="plutus_cloud_signout_error">Signed out. Could not clear the Google account chooser state.</string>
     <string name="plutus_cloud_owner_id">Account ID for cloud setup</string>
-    <string name="plutus_cloud_manual_notice">Manual backup preview. Check access first; no financial data is sent by the check.</string>
+    <string name="plutus_cloud_manual_notice">Check access first; no financial data is sent by the check. Cloud backups exclude receipt files and are not end-to-end encrypted.</string>
     <string name="plutus_cloud_probe">Check cloud access</string>
     <string name="plutus_cloud_probe_done">Synthetic connection check passed.</string>
     <string name="plutus_cloud_probe_error">Could not verify access. Check internet, Firestore rules and the approved account.</string>
@@ -23,8 +23,20 @@
     <string name="plutus_cloud_replace">Replace cloud backup</string>
     <string name="plutus_cloud_download">Download backup for restore</string>
     <string name="plutus_cloud_confirm_title">Upload financial backup?</string>
-    <string name="plutus_cloud_confirm_body">This uploads a full financial backup, including stored SMS, notifications and preferences, to your approved Google account in Firebase. Receipt files and licence credentials are excluded. The backup is not end-to-end encrypted. It replaces the previous cloud backup if one exists. Keep a separate local backup.</string>
+    <string name="plutus_cloud_confirm_body">This uploads a full financial backup, including stored SMS, notifications and preferences, to your approved Google account in Firebase. Receipt files and licence credentials are excluded. The backup is not end-to-end encrypted. It replaces the previous cloud backup if one exists, and pauses any daily cloud backup schedule. Keep a separate local backup.</string>
     <string name="plutus_cloud_upload_done">Cloud backup saved and confirmed by the server.</string>
     <string name="plutus_cloud_download_done">Backup saved. To restore it, choose Import Data in Data Management.</string>
     <string name="plutus_cloud_operation_error">Cloud operation failed. Check access again. A large backup may exceed the current size limit; keep using local backup in that case.</string>
+    <string name="plutus_cloud_local_checkpoint">Last confirmed upload from this phone: %1$s</string>
+    <string name="plutus_cloud_auto_enabled">Daily cloud backup: on</string>
+    <string name="plutus_cloud_auto_disabled">Daily cloud backup: off</string>
+    <string name="plutus_cloud_auto_enable">Enable daily cloud backups</string>
+    <string name="plutus_cloud_auto_pause">Pause daily cloud backups</string>
+    <string name="plutus_cloud_auto_requires_manual">Check access and save one manual cloud backup from this phone before enabling daily backups.</string>
+    <string name="plutus_cloud_auto_consent">Allow Plutus to upload a fresh financial snapshot about once a day when online, replacing the previous snapshot. Stored SMS, notifications and preferences are included; receipts and licence credentials are excluded. It is not end-to-end encrypted. You can pause at any time. An already-started upload may finish. Keep your encrypted local backups.</string>
+    <string name="plutus_cloud_auto_conflict">Daily backups paused: the server backup changed. Review the cloud backup before manually replacing it.</string>
+    <string name="plutus_cloud_auto_account">Daily backups paused: reconnect your approved Google account.</string>
+    <string name="plutus_cloud_auto_retry">Last automatic attempt failed; waiting to retry.</string>
+    <string name="plutus_cloud_auto_error">Last automatic attempt failed. Check internet, cloud access and backup size. Your local backup is separate.</string>
+    <string name="plutus_cloud_auto_restore">Daily backups paused after a restore. Review your records before enabling again.</string>
 </resources>
