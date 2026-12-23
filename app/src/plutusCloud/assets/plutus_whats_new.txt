@@ -1,4 +1,3 @@
-• Restore the latest cloud backup directly into Plutus, without a separate file import.
-• Keep one previous cloud recovery snapshot and block unsafe replacements.
-• Explicitly reconnect web sync from a recovered device.
-• Plutus Web remembers your Google account and locks with a six-digit browser PIN.
+• Transaction details now distinguish the inferred alert source, sender and extracted reference.
+• Added the foundation for matching alerts across SMS, app notifications and email without assuming that identical payments are duplicates.
+• Existing SMS detection, cloud recovery and web synchronisation remain unchanged. New detection channels are not enabled yet.

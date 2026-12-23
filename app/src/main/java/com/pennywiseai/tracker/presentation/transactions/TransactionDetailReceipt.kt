@@ -53,8 +53,11 @@ import com.pennywiseai.tracker.data.database.entity.ProfileEntity
 import com.pennywiseai.tracker.data.database.entity.TransactionEntity
 import com.pennywiseai.tracker.data.database.entity.TransactionType
 import com.pennywiseai.tracker.data.database.entity.formatAmount
+import com.pennywiseai.tracker.data.intelligence.StoredAlertSource
+import com.pennywiseai.tracker.data.intelligence.inferStoredAlertSource
 import com.pennywiseai.tracker.data.ledger.TransferRows
 import com.pennywiseai.tracker.data.ledger.totalsType
+import com.pennywiseai.tracker.data.notification.BankNotificationConfig
 import com.pennywiseai.tracker.domain.loan.LoanMath
 import com.pennywiseai.tracker.presentation.common.ReceiptPreview
 import com.pennywiseai.tracker.ui.LocalNavAnimatedVisibilityScope
@@ -335,7 +338,7 @@ internal fun TransactionReceipt(
 
                 // ── SMS Section ──
                 if (!transaction.smsBody.isNullOrBlank()) {
-                    OriginalSmsSection(smsBody = transaction.smsBody)
+                    OriginalSmsSection(smsBody = transaction.smsBody, source = storedAlertSource(transaction))
                 }
             }
         }
@@ -723,6 +726,17 @@ private fun moreRows(
     val balanceLabel = stringResource(R.string.txn_detail_label_balance)
     val mismatchLabel = stringResource(R.string.txn_detail_label_balance_mismatch)
     val referenceLabel = stringResource(R.string.txn_detail_label_reference)
+    val sourceLabel = stringResource(R.string.plutus_txn_source)
+    val senderLabel = stringResource(R.string.plutus_txn_sender)
+    val sourceValue = stringResource(
+        when (storedAlertSource(transaction)) {
+            StoredAlertSource.SMS_INFERRED -> R.string.plutus_source_sms
+            StoredAlertSource.APP_INFERRED -> R.string.plutus_source_app
+            StoredAlertSource.BANK_ALIAS -> R.string.plutus_source_bank_alias
+            StoredAlertSource.UNKNOWN -> R.string.plutus_source_unknown
+            StoredAlertSource.NO_ALERT -> R.string.plutus_source_no_alert
+        }
+    )
     val mismatchValue = discrepancy?.let { d ->
         stringResource(
             R.string.txn_detail_balance_mismatch_since,
@@ -771,8 +785,11 @@ private fun moreRows(
         if (mismatchValue != null) {
             add { DetailValueRow(it, Icons.Outlined.Warning, mismatchLabel, mismatchValue) }
         }
-        // Reference number (prefer extracted reference, fallback to SMS sender)
-        (transaction.reference ?: transaction.smsSender)?.let { reference ->
+        add { DetailValueRow(it, Icons.AutoMirrored.Outlined.Chat, sourceLabel, sourceValue) }
+        transaction.smsSender?.takeIf { it.isNotBlank() }?.let { sender ->
+            add { DetailValueRow(it, Icons.Default.Tag, senderLabel, sender) }
+        }
+        transaction.reference?.takeIf { it.isNotBlank() }?.let { reference ->
             add { DetailValueRow(it, Icons.Default.Tag, referenceLabel, reference) }
         }
     }
@@ -991,9 +1008,17 @@ private fun RowScope.TransferFlowRow(
     )
 }
 
-/** "Original SMS" as a row that opens onto the message in a mono, inset block. */
+private fun storedAlertSource(transaction: TransactionEntity): StoredAlertSource =
+    inferStoredAlertSource(transaction.smsSender, transaction.smsBody, BankNotificationConfig.notificationAliases)
+
+/** The original stored alert, with a source-aware label. */
 @Composable
-private fun OriginalSmsSection(smsBody: String) {
+private fun OriginalSmsSection(smsBody: String, source: StoredAlertSource) {
+    val title = when (source) {
+        StoredAlertSource.SMS_INFERRED -> R.string.txn_detail_original_sms
+        StoredAlertSource.APP_INFERRED -> R.string.plutus_original_notification
+        else -> R.string.plutus_original_alert
+    }
     var expanded by rememberSaveable { mutableStateOf(false) }
     GroupedList {
         GroupedRow(
@@ -1002,13 +1027,13 @@ private fun OriginalSmsSection(smsBody: String) {
         ) {
             DetailIcon(Icons.AutoMirrored.Outlined.Chat)
             Text(
-                stringResource(R.string.txn_detail_original_sms),
+                stringResource(title),
                 style = MaterialTheme.typography.bodyLarge,
                 modifier = Modifier.weight(1f)
             )
             Icon(
                 if (expanded) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
-                contentDescription = stringResource(if (expanded) R.string.txn_detail_sms_hide else R.string.txn_detail_sms_show),
+                contentDescription = stringResource(if (expanded) R.string.plutus_hide_alert else R.string.plutus_show_alert),
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.size(Dimensions.Icon.medium)
             )

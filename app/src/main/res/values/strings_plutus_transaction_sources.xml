@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="plutus_txn_source">Source</string>
+    <string name="plutus_txn_sender">Sender</string>
+    <string name="plutus_source_sms">SMS (inferred)</string>
+    <string name="plutus_source_app">App notification (inferred)</string>
+    <string name="plutus_source_bank_alias">Bank message (SMS or notification)</string>
+    <string name="plutus_source_unknown">Unknown alert source</string>
+    <string name="plutus_source_no_alert">No recorded alert</string>
+    <string name="plutus_original_notification">Original app notification</string>
+    <string name="plutus_original_alert">Original message</string>
+    <string name="plutus_hide_alert">Hide original message</string>
+    <string name="plutus_show_alert">Show original message</string>
+</resources>
