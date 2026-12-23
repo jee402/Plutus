@@ -33,12 +33,28 @@
         <button id="sign-in" class="primary" disabled type="button">Sign in with Google</button>
         <button id="demo" class="control" type="button">Explore demo</button>
         <p id="auth-status" role="status" class="muted">Preparing sign-in…</p>
-        <div class="auth-note">Alpha 4.3 · Sign in to view your authorised live ledger, or explore synthetic demo data.</div>
+        <div class="auth-note">Alpha 4.4 · Sign in to view your authorised live ledger, or explore synthetic demo data.</div>
+      </div>
+    </section>
+    <section id="lock-screen" class="lock-layout" hidden>
+      <div class="panel auth-panel">
+        <img src="torque.svg" width="48" height="48" alt="">
+        <h2 id="lock-title">Unlock Plutus</h2>
+        <p id="lock-account" class="muted"></p>
+        <form id="lock-form" class="stack">
+          <label>PIN<input id="lock-pin" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="off" required></label>
+          <label id="lock-confirm-label" hidden>Confirm PIN<input id="lock-confirm" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="off"></label>
+          <button id="lock-submit" class="primary" type="submit">Unlock</button>
+        </form>
+        <p id="lock-status" class="muted" role="status"></p>
+        <button id="lock-reset" class="control" type="button">Set or reset PIN with Google</button>
+        <button id="lock-signout" class="control" type="button">Sign out</button>
+        <p class="auth-note">Local privacy lock on this browser. Google authentication protects cloud access; the PIN does not encrypt financial data.</p>
       </div>
     </section>
     <div id="workspace" hidden></div>
   </main>
-  <footer id="footer" hidden><span>Plutus · v0.4.0-alpha4.3</span><span>Local-first · Demo financial data · Read-only</span></footer>
+  <footer id="footer" hidden><span>Plutus · v0.4.0-alpha4.4</span><span>Local-first · Demo financial data · Read-only</span></footer>
   <noscript>Enable JavaScript to use the Plutus preview.</noscript>
 </body>
 </html>

@@ -1,10 +1,10 @@
 {
   "name": "plutus-cloud-web",
-  "version": "0.4.0-alpha4.3",
+  "version": "0.4.0-alpha4.4",
   "private": true,
   "type": "module",
   "scripts": {
     "test": "node --test tests/*.test.js",
-    "check": "node --check public/app.js && node --check public/data.js && node --check public/live-ledger.js && npm test"
+    "check": "node --check public/app.js && node --check public/data.js && node --check public/live-ledger.js && node --check public/web-lock.js && npm test"
   }
 }

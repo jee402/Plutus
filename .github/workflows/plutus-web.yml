@@ -23,7 +23,7 @@ jobs:
         run: python3 scripts/plutus-cloud-config.py
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: Plutus-Cloud-Web-alpha4.3
+          name: Plutus-Cloud-Web-alpha4.4
           path: plutus-cloud-web/
           if-no-files-found: error
           retention-days: 7

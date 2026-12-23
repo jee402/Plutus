@@ -98,7 +98,7 @@ private fun CloudAccountDialog(onClose: () -> Unit) {
                                     Text(stringResource(R.string.plutus_cloud_config_error))
                                 } else {
                                     CloudBackupControls(owner, session.auth, store, busy, onBusy = { busy = it })
-                                    CloudLedgerControls(owner, busy)
+                                    CloudLedgerControls(owner, busy, onBusy = { busy = it })
                                 }
                             }
                         }

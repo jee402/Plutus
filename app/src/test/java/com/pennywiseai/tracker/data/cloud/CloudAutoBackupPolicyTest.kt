@@ -14,6 +14,17 @@ class CloudAutoBackupPolicyTest {
     }
 
     @Test
+    fun manualReplacementRequiresRecoveredOrConfirmedCheckpoint() {
+        val fresh = CloudBackupCheckpoint()
+        val current = CloudBackupCheckpoint(uid = "owner", revision = "saved")
+        assertTrue(fresh.canReplace("owner", null))
+        assertFalse(fresh.canReplace("owner", "saved"))
+        assertTrue(current.canReplace("owner", "saved"))
+        assertFalse(current.canReplace("owner", "newer"))
+        assertFalse(current.canReplace("other", "saved"))
+    }
+
+    @Test
     fun explicitConsentAndMatchingCheckpointAreBothRequired() {
         val manual = CloudBackupCheckpoint(uid = "owner", revision = "confirmed")
         assertTrue(manual.canEnable("owner", "confirmed"))

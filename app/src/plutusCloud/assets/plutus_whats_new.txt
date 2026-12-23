@@ -1,3 +1,4 @@
-• Optional live web ledger using your Google account.
-• Changes to transactions, categories, tags and reimbursement status can appear on the web without waiting for a daily backup.
-• Daily cloud recovery backups remain independent.
+• Restore the latest cloud backup directly into Plutus, without a separate file import.
+• Keep one previous cloud recovery snapshot and block unsafe replacements.
+• Explicitly reconnect web sync from a recovered device.
+• Plutus Web remembers your Google account and locks with a six-digit browser PIN.

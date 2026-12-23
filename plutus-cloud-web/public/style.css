@@ -8,3 +8,5 @@ main{max-width:1400px;margin:auto;padding:26px clamp(16px,3vw,40px) 32px;min-hei
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 
 .live-table{overflow-x:auto}.live-table table{width:100%;white-space:nowrap}.live-table th,.live-table td{padding:12px;text-align:left;border-bottom:1px solid var(--line,#34363e)}#live-search,#live-month{color:inherit;background:#20232b;border:1px solid #424550;padding:9px;border-radius:8px;margin-left:8px}
+
+.lock-layout{min-height:70vh;display:grid;place-items:center;padding:24px}.lock-layout[hidden],#lock-confirm-label[hidden],#lock-form[hidden]{display:none!important}.lock-layout .auth-panel{width:min(100%,420px)}.lock-layout input{width:100%;box-sizing:border-box}

@@ -20,8 +20,19 @@ service cloud.firestore {
     }
     match /plutusCloud/{uid}/snapshots/latest {
       allow get: if approvedOwner(uid);
-      allow create, update: if approvedOwner(uid) && validBackup();
-      allow delete: if approvedOwner(uid);
+      allow create: if approvedOwner(uid) && validBackup();
+      allow update: if approvedOwner(uid) && validBackup()
+        && request.resource.data.revision != resource.data.revision
+        && getAfter(/databases/$(database)/documents/plutusCloud/$(uid)/snapshots/previous).data == resource.data;
+      allow delete: if false;
+    }
+    match /plutusCloud/{uid}/snapshots/previous {
+      allow get: if approvedOwner(uid);
+      // A previous snapshot is an exact copy of latest, not an arbitrary upload.
+      allow create, update: if approvedOwner(uid)
+        && request.resource.data == get(/databases/$(database)/documents/plutusCloud/$(uid)/snapshots/latest).data
+        && getAfter(/databases/$(database)/documents/plutusCloud/$(uid)/snapshots/latest).data.revision != request.resource.data.revision;
+      allow delete: if false;
     }
     match /plutusCloud/{uid}/snapshots/probe {
       allow get, delete: if approvedOwner(uid);
@@ -41,7 +52,8 @@ service cloud.firestore {
       allow get: if approvedOwner(uid);
       allow create: if approvedOwner(uid) && validLedger();
       allow update: if approvedOwner(uid) && validLedger()
-        && request.resource.data.publisher == resource.data.publisher;
+        && (request.resource.data.publisher == resource.data.publisher
+          || request.resource.data.rows == resource.data.rows);
       // The project owner can remove this projection in the console.
       allow delete: if false;
     }

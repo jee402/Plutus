@@ -8,7 +8,10 @@ import com.google.firebase.firestore.FieldValue
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.Source
 import com.pennywiseai.tracker.data.backup.BackupExporter
+import com.pennywiseai.tracker.data.backup.BackupImporter
 import com.pennywiseai.tracker.data.backup.ExportResult
+import com.pennywiseai.tracker.data.backup.PennyWiseBackup
+import com.pennywiseai.tracker.data.backup.backupJson
 import dagger.hilt.EntryPoint
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
@@ -16,6 +19,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withContext
+import kotlinx.serialization.json.decodeFromStream
 import java.util.Date
 import java.util.UUID
 
@@ -23,6 +27,7 @@ import java.util.UUID
 @InstallIn(SingletonComponent::class)
 interface CloudBackupEntryPoint {
     fun backupExporter(): BackupExporter
+    fun backupImporter(): BackupImporter
 }
 
 internal data class CloudBackupInfo(val revision: String, val savedAt: Date)
@@ -68,6 +73,9 @@ internal class CloudBackupRepository(
     suspend fun latest(uid: String): CloudBackupInfo? =
         info(document(uid, "latest").get(Source.SERVER).await()).also { ensureAccount(uid) }
 
+    suspend fun previous(uid: String): CloudBackupInfo? =
+        info(document(uid, "previous").get(Source.SERVER).await()).also { ensureAccount(uid) }
+
     private fun info(snapshot: DocumentSnapshot): CloudBackupInfo? {
         if (!snapshot.exists()) return null
         return CloudBackupInfo(
@@ -82,7 +90,14 @@ internal class CloudBackupRepository(
         val result = exporter.exportCloudBackup()
         check(result is ExportResult.Success) { "Local backup failed" }
         val encoded = try {
-            withContext(Dispatchers.IO) { result.file.inputStream().use(CloudBackupCodec::encode) }
+            withContext(Dispatchers.IO) {
+                if (expected != null) {
+                    // A blank ledger must never replace an existing recovery snapshot.
+                    val local = result.file.inputStream().use { backupJson.decodeFromStream<PennyWiseBackup>(it) }
+                    check(local.database.transactions.any { !it.isDeleted }) { "Empty recovery replacement blocked" }
+                }
+                result.file.inputStream().use(CloudBackupCodec::encode)
+            }
         } finally {
             withContext(NonCancellable + Dispatchers.IO) { result.file.delete() }
         }
@@ -92,10 +107,15 @@ internal class CloudBackupRepository(
         firestore.runTransaction { transaction ->
             ensureAccount(uid)
             check(canWrite())
-            val current = info(transaction.get(ref))
+            val currentSnapshot = transaction.get(ref)
+            val current = info(currentSnapshot)
             // Another phone, or another dialog, may have saved a newer backup.
             check(current?.revision == expected?.revision) { "Cloud backup changed" }
             check(canWrite())
+            if (current != null) {
+                // Copy the exact server snapshot in the same transaction as its replacement.
+                transaction.set(document(uid, "previous"), requireNotNull(currentSnapshot.data))
+            }
             transaction.set(ref, fields(revision, encoded))
             Unit
         }.await()
@@ -108,10 +128,28 @@ internal class CloudBackupRepository(
         return confirmed
     }
 
-    suspend fun download(uid: String, expected: CloudBackupInfo): ByteArray {
-        val snapshot = document(uid, "latest").get(Source.SERVER).await()
+    suspend fun download(uid: String, expected: CloudBackupInfo, previous: Boolean = false): ByteArray {
+        val snapshot = document(uid, if (previous) "previous" else "latest").get(Source.SERVER).await()
         check(info(snapshot)?.revision == expected.revision)
         return decode(snapshot).also { ensureAccount(uid) }
+    }
+
+    /** Explicit takeover after recovery. Change only the publisher, leaving the old rows intact. */
+    suspend fun transferLedger(uid: String, recoveredRevision: String, newPublisher: String) {
+        ensureAccount(uid)
+        val latestRef = document(uid, "latest")
+        val ledger = firestore.collection("plutusCloud").document(uid).collection("live").document("ledger")
+        firestore.runTransaction { transaction ->
+            ensureAccount(uid)
+            check(info(transaction.get(latestRef))?.revision == recoveredRevision)
+            val existing = transaction.get(ledger)
+            if (existing.exists()) {
+                check(existing.getLong("format") == 1L)
+                transaction.update(ledger, mapOf("publisher" to newPublisher, "savedAt" to FieldValue.serverTimestamp()))
+            }
+            Unit
+        }.await()
+        ensureAccount(uid)
     }
 
     private fun fields(revision: String, encoded: CloudBackupCodec.Snapshot): Map<String, Any> = mapOf(

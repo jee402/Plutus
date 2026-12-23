@@ -16,6 +16,10 @@ internal data class CloudBackupCheckpoint(
     fun canEnable(owner: String, remoteRevision: String?): Boolean =
         uid == owner && revision != null && revision == remoteRevision
 
+    // An unknown installation must recover the existing snapshot before replacing it.
+    fun canReplace(owner: String, remoteRevision: String?): Boolean =
+        remoteRevision == null || canEnable(owner, remoteRevision)
+
     fun canUpload(owner: String, remoteRevision: String?): Boolean =
         enabled && canEnable(owner, remoteRevision)
 }

@@ -10,6 +10,7 @@ const projectId = 'demo-plutus-alpha4';
 let env;
 const google = uid => env.authenticatedContext(uid, {firebase: {sign_in_provider: 'google.com'}}).firestore();
 const backup = db => doc(db, 'plutusCloud', 'owner', 'snapshots', 'latest');
+const previous = db => doc(db, 'plutusCloud', 'owner', 'snapshots', 'previous');
 const probe = db => doc(db, 'plutusCloud', 'owner', 'snapshots', 'probe');
 const synthetic = () => ({
   format: 1, revision: '00000000-0000-4000-8000-000000000000',
@@ -76,10 +77,17 @@ test('checksummed snapshot is recoverable and stale writers cannot replace it', 
     return runTransaction(owner, async transaction => {
       const current = await transaction.get(ref);
       if ((current.data()?.revision ?? null) !== checkpoint) throw Error('Cloud backup changed');
+      if (current.exists()) transaction.set(previous(owner), current.data());
       transaction.set(ref, value);
     });
   }
+  await assertFails(setDoc(ref, replacement));
+  await assertFails(setDoc(previous(owner), replacement));
   await assertSucceeds(replace(expected, replacement));
+  const archived = (await getDoc(previous(owner))).data();
+  if (archived.revision !== expected) throw Error('Previous revision not preserved');
+  await assertFails(deleteDoc(previous(owner)));
+  await assertFails(getDoc(previous(google('second'))));
   await rejects(replace(expected, {...replacement, revision: randomUUID()}), /Cloud backup changed/);
   const recovered = (await getDoc(ref)).data();
   if (recovered.revision !== revision) throw Error('Revision changed');
@@ -88,7 +96,7 @@ test('checksummed snapshot is recoverable and stale writers cannot replace it', 
   if (!gunzipSync(downloaded).equals(raw)) throw Error('Recovered content differs');
 });
 
-test('live ledger is isolated, only the approved owner may read or publish, publisher cannot change', async () => {
+test('live ledger is isolated, only the approved owner may read or publish, publisher takeover cannot modify rows', async () => {
   const owner = google('owner');
   const live = db => doc(db, 'plutusCloud', 'owner', 'live', 'ledger');
   const data = {format: 1, publisher: randomUUID(), savedAt: serverTimestamp(), rows: {r1: 'synthetic', r2: 'synthetic'}};
@@ -96,7 +104,10 @@ test('live ledger is isolated, only the approved owner may read or publish, publ
   await assertSucceeds(updateDoc(live(owner), {'rows.r1': 'updated', 'rows.r2': deleteField(), savedAt: serverTimestamp()}));
   const projected = (await getDoc(live(owner))).data().rows;
   if (projected.r1 !== 'updated' || 'r2' in projected) throw Error('Delta was not applied');
-  await assertFails(updateDoc(live(owner), {publisher: randomUUID(), savedAt: serverTimestamp()}));
+  await assertFails(updateDoc(live(owner), {publisher: randomUUID(), 'rows.r1': 'changed at takeover', savedAt: serverTimestamp()}));
+  const nextPublisher = randomUUID();
+  await assertSucceeds(updateDoc(live(owner), {publisher: nextPublisher, savedAt: serverTimestamp()}));
+  if ((await getDoc(live(owner))).data().rows.r1 !== 'updated') throw Error('Takeover changed rows');
   await assertFails(updateDoc(live(owner), {rogue: true, savedAt: serverTimestamp()}));
   await assertFails(deleteDoc(live(owner)));
   await assertFails(getDocs(collection(owner, 'plutusCloud', 'owner', 'live')));

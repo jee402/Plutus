@@ -128,7 +128,15 @@ class CloudBackupRecoveryTest {
             val importer = BackupImporter(
                 context, target, targetPrefs, mockk(relaxed = true), ignored, notifications, learned, webhook
             )
-            val first = importer.importBackup(Uri.fromFile(recovered), ImportStrategy.MERGE)
+            val directBytes = recovered.readBytes()
+            val rejected = importer.importCloudBackup(directBytes) { false }
+            assertTrue(rejected is ImportResult.Error)
+            assertTrue(target.transactionDao().getAllTransactions().first().isEmpty())
+            val first = try {
+                importer.importCloudBackup(directBytes) { true }
+            } finally {
+                directBytes.fill(0)
+            }
             assertTrue("Import result: $first", first is ImportResult.Success)
             val second = importer.importBackup(Uri.fromFile(recovered), ImportStrategy.MERGE)
             assertTrue("Repeated import: $second", second is ImportResult.Success)

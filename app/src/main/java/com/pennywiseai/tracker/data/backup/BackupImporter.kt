@@ -24,6 +24,7 @@ import com.pennywiseai.tracker.data.trip.demoteIfOverlapping
 import com.pennywiseai.tracker.data.webhook.WebhookPreferences
 import com.pennywiseai.tracker.utils.setAppLanguageTags
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
@@ -59,12 +60,30 @@ class BackupImporter @Inject constructor(
         uri: Uri,
         strategy: ImportStrategy = ImportStrategy.MERGE,
         passphrase: CharArray? = null
+    ): ImportResult = importFrom(strategy, { readBackupFile(uri, passphrase) })
+
+    /** Cloud bytes have already passed the transport checksum. Merge only, never wipe local data. */
+    internal suspend fun importCloudBackup(bytes: ByteArray, authorized: () -> Boolean): ImportResult =
+        importFrom(ImportStrategy.MERGE, {
+            try {
+                decodeBackup(bytes.inputStream(), null, context.cacheDir)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                throw BackupReadException(R.string.settings_backup_restore_unreadable, "Cloud backup could not be parsed")
+            }
+        }, authorized)
+
+    private suspend fun importFrom(
+        strategy: ImportStrategy,
+        read: suspend () -> PennyWiseBackup,
+        authorized: () -> Boolean = { true }
     ): ImportResult = withContext(Dispatchers.IO) {
         try {
             // Plaintext an earlier restore left behind when the app died mid-restore.
             DecryptedBackupFiles.sweep(context.cacheDir)
             // Read and parse the backup file
-            val backup = readBackupFile(uri, passphrase).withCurrencyRebasedOpenings()
+            val backup = read().withCurrencyRebasedOpenings()
 
             // Validate backup version
             if (!isCompatibleVersion(backup)) {
@@ -72,6 +91,7 @@ class BackupImporter @Inject constructor(
             }
 
             // A restore must not automatically replace the cloud snapshot with changed local data.
+            check(authorized())
             CloudRestoreGuard.beforeRestore(context)
 
             // Import based on strategy
@@ -109,6 +129,8 @@ class BackupImporter @Inject constructor(
                 if (restored.skipped > 0) result = result.copy(skippedReceipts = restored.skipped)
             }
             result
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: BackupCrypto.PassphraseRequiredException) {
             ImportResult.PassphraseRequired
         } catch (e: BackupCrypto.WrongPassphraseException) {

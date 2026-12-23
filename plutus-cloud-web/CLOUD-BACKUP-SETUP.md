@@ -11,7 +11,7 @@ financial data. Local folder backups remain independent; Room stays at 81.
 2. In the existing Firebase project, create a Cloud Firestore database in
    production (locked) mode if it does not yet exist. Do not use test mode.
 3. Review and publish this folder's `firestore.rules` in the Firestore Rules tab.
-   Only the exact latest/probe documents are readable/writable and only by
+   Only the exact latest/previous/probe documents and live ledger are accessible, only by
    an explicitly approved Google UID. All other client access is denied.
    No production deployment occurs in CI. If there are unrelated deployed
    rules, stop and inspect rather than overwriting them.
@@ -34,16 +34,18 @@ financial data. Local folder backups remain independent; Room stays at 81.
    If desired, enable daily backups with separate consent. They use Android
    scheduling, so the exact time is not guaranteed. Network failures retry
    with backoff; an unknown or changed cloud revision pauses the schedule.
-   Manual upload, download, sign-out or restore pause automation; a restore
-   requires a new confirmed manual checkpoint before automation can resume.
+   Manual upload, latest download, sign-out or restore pause automation. A
+   successful direct merge of the latest backup can establish a recovery checkpoint.
    A fresh device must never overwrite an existing remote backup automatically.
    An already-started upload may finish after pause. CI is not a replacement
    for eventual end-to-end recovery testing against the live service.
 
 ## Data handling
 
-There is one explicitly replaced snapshot per approved account. Upload uses
-a transaction comparing the previous revision, server timestamp and checksum.
+There are up to two recovery snapshots per approved account: latest and its previous revision. Upload uses
+a transaction comparing the previous revision, server timestamp and checksum. The old latest
+is copied exactly into previous in the same commit. Existing backups cannot be replaced
+by a blank ledger or an unrecognized installation (recover the latest snapshot first).
 The payload is gzip-compressed and limited to 750,000 bytes (raw limit 24 MiB)
 to fit Firestore's document limit; larger backups fail without replacing the
 existing remote snapshot. Receipt files and licence credentials are excluded.
@@ -53,9 +55,13 @@ end-to-end encrypted. Firebase project administrators can access it. No
 plaintext financial data is persisted by the Firestore client cache; on
 download the user explicitly selects a local file destination.
 
-The web preview still shows synthetic data. Two-way sync, historical
-snapshots, safe first-launch recovery, larger/receipt backups and web
-financial read-only access are follow-up work. Until those are tested, local
-backup remains the primary recovery mechanism. To revoke account access,
+On opening the cloud account panel, the app detects the latest snapshot and
+offers a confirmed merge restore directly into Android. This does not delete
+existing transactions; preferences may be updated. A partial recovery never
+establishes a new upload checkpoint. Previous snapshots can be downloaded via
+the existing file export flow. Only one previous snapshot is retained, not
+unlimited history. A local encrypted backup remains the primary recovery
+fallback until live recovery is verified. Two-way sync and receipt cloud
+storage remain follow-up work. To revoke account access,
 set the approval doc's enabled field to false. To remove stored cloud data,
-delete the latest and probe docs from the console.
+delete the latest, previous, probe and live ledger docs from the console.

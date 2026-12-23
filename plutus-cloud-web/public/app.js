@@ -1,3 +1,4 @@
+import {readLock, createLock, verifyLock} from './web-lock.js';
 import {parseLedger, renderLiveLedger} from './live-ledger.js';
 import {accounts,categories,transactions,budgets,goals,recurring,monthlyLimit,asOf,current,previous,allTags,daysRemaining,safeSpend,formatMoney,totals,balance,monthRows,spendByCategory,filterTransactions} from './data.js';
 
@@ -25,6 +26,7 @@ const icons={
 };
 const icon=name=>'<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(icons[name]||icons.default)+'</svg>';
 const categoryIcon=c=>({'Food & drinks':'food',Transport:'car',Shopping:'bag',Housing:'home',Income:'bank',Transfer:'transfer',Entertainment:'play',Health:'shield'}[c]||'default');
+let lockEpoch=0, lockBusy=false, lockSetup=false, idleTimer=null;
 let active=false, user=null, demoMode=false, authApi=null, route='overview', selected=transactions[0].id, accountId='kotak', analyticsPeriod='2026-12', menuOpen=false;
 let privacy=false;try{privacy=localStorage.getItem('plutus-hide')==='true'}catch{}
 const filters={query:'',type:'',account:'',category:'',subcategory:'',tags:[],from:'2026-12-01',to:asOf,sort:'newest'};
@@ -99,9 +101,9 @@ function settings(){return head('Settings & privacy','Account, display and synch
 const pages={overview,transactions:ledger,accounts:accountsPage,budgets:budgetsPage,analytics,goals:goalsPage,recurring:recurringPage,portfolio,settings};
 function render(){if(!active)return;route=Object.hasOwn(routes,location.hash.slice(1))?location.hash.slice(1):'overview';$('navigation').innerHTML=Object.entries(routes).map(([id,name])=>'<a href="#'+id+'" '+(route===id?'aria-current="page"':'')+'>'+name+'</a>').join('');$('privacy').innerHTML=icon(privacy?'hidden':'eye')+(privacy?'Show amounts':'Hide amounts');$('privacy').setAttribute('aria-pressed',String(privacy));if(demoMode){$('workspace').innerHTML=pages[route]();if(route==='transactions')renderLedger()}else{$('workspace').innerHTML=renderLiveLedger({rows:liveRows,status:liveStatus,savedAt:liveSaved,privacy,route,query:liveQuery,month:liveMonth})};document.title='Plutus · '+routes[route]}
 function setPrivacy(){privacy=!privacy;try{localStorage.setItem('plutus-hide',String(privacy))}catch{}render()}
-function enter(isDemo){active=true;demoMode=isDemo;routes=isDemo?demoRoutes:liveRoutes;updateConnection();$('welcome').hidden=true;$('workspace').hidden=false;$('navigation').hidden=false;$('header-actions').hidden=false;$('footer').hidden=false;if(!Object.hasOwn(routes,location.hash.slice(1)))history.replaceState(null,'','#overview');render()}
-function leave(){stopLive();active=false;demoMode=false;$('welcome').hidden=false;$('workspace').hidden=true;$('workspace').replaceChildren();$('navigation').hidden=true;$('header-actions').hidden=true;$('footer').hidden=true;history.replaceState(null,'',location.pathname+location.search);document.title='Plutus — Personal finance'}
-function updateConnection(){const badge=document.querySelector?.('.demo-status');if(badge)badge.textContent=demoMode?'Demo data':(typeof navigator!=='undefined'&&navigator.onLine===false?'Offline · Last received':liveStatus);const footer=$('footer');if(footer)footer.textContent=demoMode?'Plutus · Demo · Read-only':'Plutus · Alpha 4.3 · Read-only live ledger'}
+function enter(isDemo){$('lock-screen').hidden=true;active=true;demoMode=isDemo;routes=isDemo?demoRoutes:liveRoutes;updateConnection();$('welcome').hidden=true;$('workspace').hidden=false;$('navigation').hidden=false;$('header-actions').hidden=false;$('footer').hidden=false;if(!Object.hasOwn(routes,location.hash.slice(1)))history.replaceState(null,'','#overview');render()}
+function leave(){lockEpoch++;clearTimeout(idleTimer);$('lock-screen').hidden=true;stopLive();active=false;demoMode=false;$('welcome').hidden=false;$('workspace').hidden=true;$('workspace').replaceChildren();$('navigation').hidden=true;$('header-actions').hidden=true;$('footer').hidden=true;history.replaceState(null,'',location.pathname+location.search);document.title='Plutus — Personal finance'}
+function updateConnection(){const badge=document.querySelector?.('.demo-status');if(badge)badge.textContent=demoMode?'Demo data':(typeof navigator!=='undefined'&&navigator.onLine===false?'Offline · Last received':liveStatus);const footer=$('footer');if(footer)footer.textContent=demoMode?'Plutus · Demo · Read-only':'Plutus · Alpha 4.4 · Read-only live ledger'}
 function stopLive(){liveEpoch++;if(liveStop)liveStop();liveStop=null;liveRows=null;liveSaved=null;liveStatus='Connecting…';liveQuery=''}
 
 function closeMenu(){menuOpen=false;$('navigation').classList.remove('open');$('menu').setAttribute('aria-expanded','false')}
@@ -112,7 +114,7 @@ window.addEventListener('online',updateConnection);window.addEventListener('offl
 window.addEventListener('hashchange',()=>{if(active){closeMenu();render();window.scrollTo(0,0)}});
 document.addEventListener('click',async e=>{
   const b=e.target.closest('button,a,tr[data-id]');if(!b||!active)return;
-  if(!demoMode){if(b.id==='exit-session'){try{await authApi?.signOut();user=null;leave()}catch{b.textContent='Retry sign out'}}return;}
+  if(!demoMode){if(b.id==='lock-now'){showLock(user);return}if(b.id==='exit-session'){try{await authApi?.signOut();user=null;leave()}catch{b.textContent='Retry sign out'}}return;}
   if(b.dataset.jump){selected=b.dataset.jump;Object.assign(filters,{query:'',category:'',subcategory:'',type:'',account:'',tags:[],from:'2026-12-01',to:asOf});if(route==='transactions')render()}
   if(b.hasAttribute('data-uncategorised')){filters.category='Uncategorised';filters.subcategory='';filters.tags=[]}
   if(b.dataset.id){selected=b.dataset.id;if(route==='accounts'){location.hash='transactions';Object.assign(filters,{account:accountId,from:'2026-06-01',to:asOf,query:'',type:'',category:'',subcategory:'',tags:[]})}else{renderLedger();if(innerWidth<1020)$('transaction-detail').scrollIntoView({block:'nearest'})}}
@@ -126,37 +128,126 @@ document.addEventListener('click',async e=>{
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('tr[data-id]')){e.preventDefault();e.target.click()}});
 document.addEventListener('input',e=>{if(e.target.id==='live-search'){const pos=e.target.selectionStart;liveQuery=e.target.value;render();$('live-search')?.focus();$('live-search')?.setSelectionRange(pos,pos);return}if(e.target.id==='tx-query'){filters.query=e.target.value;renderLedger()}});
 document.addEventListener('change',e=>{const id=e.target.id;if(id==='live-month'){liveMonth=e.target.value;render();return}if(id==='period'){analyticsPeriod=e.target.value;render();return}if(!id.startsWith('tx-'))return;const key=id.slice(3);if(!Object.hasOwn(filters,key))return;filters[key]=e.target.value;if(key==='category'){filters.subcategory='';$('tx-subcategory').innerHTML=options(filters.category?(categories.find(c=>c.name===filters.category)?.sub||[]):categories.flatMap(c=>c.sub),'','All subcategories')}renderLedger()});
+// Locking invalidates every in-flight ledger callback and removes the financial DOM.
+function showLock(u, allowSetup=false) {
+  if (!u || user?.uid !== u.uid) return;
+  lockEpoch++; clearTimeout(idleTimer); stopLive();
+  lockBusy=false; active=false; demoMode=false; lockSetup=false;
+  $('workspace').replaceChildren(); $('workspace').hidden=true;
+  $('navigation').hidden=true; $('header-actions').hidden=true; $('footer').hidden=true;
+  $('welcome').hidden=true; $('lock-screen').hidden=false;
+  $('lock-account').textContent=u.email||'Google account';
+  $('lock-pin').value=''; $('lock-confirm').value='';
+  let record=null, valid=true;
+  try {record=readLock(localStorage,u.uid)} catch {valid=false}
+  lockSetup=allowSetup&&(!record||!valid);
+  $('lock-title').textContent=lockSetup?'Set your Plutus PIN':'Unlock Plutus';
+  $('lock-confirm-label').hidden=!lockSetup;
+  $('lock-submit').textContent=lockSetup?'Set PIN and unlock':'Unlock';
+  $('lock-form').hidden=(!record||!valid)&&!lockSetup;
+  $('lock-status').textContent=(!record||!valid)&&!lockSetup
+    ?'Confirm your Google account to set up your PIN.'
+    :lockSetup?'Choose a six-digit PIN for this browser.':'Enter your six-digit PIN.';
+  $('lock-submit').disabled=false;
+  document.title='Plutus · Locked';
+}
+function resetIdle(){
+  clearTimeout(idleTimer);
+  if(active&&!demoMode&&user) idleTimer=setTimeout(()=>showLock(user),5*60*1000);
+}
+for(const event of ['pointerdown','keydown']) window.addEventListener(event,resetIdle);
+document.addEventListener('visibilitychange',()=>{
+  if(document.visibilityState==='hidden'&&user&&(active&&!demoMode||lockBusy))showLock(user);
+});
+window.addEventListener('pagehide',()=>{if(user&&(active&&!demoMode||lockBusy))showLock(user)});
+window.addEventListener('pageshow',event=>{if(event.persisted&&user&&!demoMode)showLock(user)});
+window.addEventListener('storage',event=>{
+  if(user&&(event.key===null||event.key==='plutus-web-lock-v1:'+user.uid)&&active&&!demoMode)showLock(user);
+});
+$('lock-form').addEventListener('submit',async event=>{
+  event.preventDefault();
+  if(lockBusy||!user)return;
+  const u=user, epoch=lockEpoch, pin=$('lock-pin').value;
+  if(!/^\d{6}$/.test(pin)){ $('lock-status').textContent='Enter exactly six digits.';return; }
+  if(lockSetup&&pin!==$('lock-confirm').value){$('lock-status').textContent='PINs do not match.';return}
+  lockBusy=true;$('lock-submit').disabled=true;
+  try{
+    if(lockSetup){
+      await createLock(localStorage,u.uid,pin);
+    }else{
+      const result=await verifyLock(localStorage,u.uid,pin);
+      if(epoch!==lockEpoch)return;
+      if(!result.ok){
+        $('lock-status').textContent=result.retryAt>Date.now()
+          ?'Too many attempts. Try again in '+Math.ceil((result.retryAt-Date.now())/1000)+' seconds.'
+          :'Incorrect PIN.';
+        $('lock-pin').value='';return;
+      }
+    }
+    if(epoch!==lockEpoch||user?.uid!==u.uid||document.visibilityState==='hidden')return;
+    $('lock-pin').value='';$('lock-confirm').value='';
+    await authApi.openLedger(u);
+  }catch{if(epoch===lockEpoch)$('lock-status').textContent='Could not unlock. Confirm your Google account or try again.'}
+  finally{if(epoch===lockEpoch){lockBusy=false;$('lock-submit').disabled=false}}
+});
+$('lock-reset').addEventListener('click',async()=>{
+  if(lockBusy||!user)return;
+  const u=user;
+  lockBusy=true;
+  try{
+    // Reauthenticate the SAME account before permitting replacement of a local PIN.
+    await authApi.reauthenticate(u);
+    if(user?.uid!==u.uid)return;
+    showLock(u,true);
+    lockSetup=true;$('lock-title').textContent='Set your Plutus PIN';
+    $('lock-form').hidden=false;$('lock-confirm-label').hidden=false;
+    $('lock-submit').textContent='Set PIN and unlock';
+    $('lock-status').textContent='Choose and confirm your new six-digit PIN.';
+  }catch{$('lock-status').textContent='Google verification did not complete.'}
+  finally{lockBusy=false}
+});
+$('lock-signout').addEventListener('click',async()=>{
+  try{await authApi?.signOut();user=null;leave()}catch{$('lock-status').textContent='Sign-out failed. Try again.'}
+});
 async function prepareAuth(){
-  // Config is generated by the existing personal GitHub workflow. Demo works with
-  // no configuration/network. Keep Alpha 1's in-memory auth and no Firestore imports.
   try{
     const {firebaseConfig}=await import('./firebase-config.js');
     const [{initializeApp},f]=await Promise.all([import('https://www.gstatic.com/firebasejs/12.16.0/firebase-app.js'),import('https://www.gstatic.com/firebasejs/12.16.0/firebase-auth.js')]);
-    const firebaseApp=initializeApp(firebaseConfig);const auth=f.getAuth(firebaseApp);await f.setPersistence(auth,f.inMemoryPersistence);
+    const firebaseApp=initializeApp(firebaseConfig);const auth=f.getAuth(firebaseApp);
+    await f.setPersistence(auth,f.browserLocalPersistence);
     const provider=new f.GoogleAuthProvider();provider.setCustomParameters({prompt:'select_account'});
-    authApi={signOut:()=>f.signOut(auth)};
-    f.onAuthStateChanged(auth,async u=>{
-      stopLive();user=u;
-      if(u){
-        enter(false);const epoch=liveEpoch;
-        try{
-          const fs=await import('https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js');
-          if(epoch!==liveEpoch||user?.uid!==u.uid)return;
-          const db=fs.getFirestore(firebaseApp);
-          liveStop=fs.onSnapshot(fs.doc(db,'plutusCloud',u.uid,'live','ledger'),{includeMetadataChanges:true},snap=>{
-            if(epoch!==liveEpoch)return;
-            try{
-              if(snap.metadata.fromCache){liveRows=null;liveSaved=null;liveStatus='Waiting for server'}
-              else if(!snap.exists()){liveRows=null;liveSaved=null;liveStatus='No live ledger yet'}
-              else{const data=snap.data();liveRows=parseLedger(data);liveSaved=data.savedAt?.toMillis();liveStatus='Connected'}
-            }catch{liveRows=null;liveSaved=null;liveStatus='Ledger format not supported'}
-            updateConnection();render()
-          },()=>{if(epoch===liveEpoch){liveRows=null;liveSaved=null;liveStatus='Access unavailable';updateConnection();render()}});
-        }catch{if(epoch===liveEpoch){liveStatus='Connection failed';updateConnection();render()}}
-      }else if(active&&!demoMode)leave();
+    async function openLedger(u){
+      if(user?.uid!==u.uid)return;
+      stopLive();enter(false);resetIdle();const epoch=liveEpoch;
+      try{
+        const fs=await import('https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js');
+        if(epoch!==liveEpoch||user?.uid!==u.uid)return;
+        // Default memory-only Firestore cache; no financial disk persistence.
+        const db=fs.getFirestore(firebaseApp);
+        liveStop=fs.onSnapshot(fs.doc(db,'plutusCloud',u.uid,'live','ledger'),{includeMetadataChanges:true},snap=>{
+          if(epoch!==liveEpoch)return;
+          try{
+            if(snap.metadata.fromCache){liveRows=null;liveSaved=null;liveStatus='Waiting for server'}
+            else if(!snap.exists()){liveRows=null;liveSaved=null;liveStatus='No live ledger yet'}
+            else{const data=snap.data();liveRows=parseLedger(data);liveSaved=data.savedAt?.toMillis();liveStatus='Connected'}
+          }catch{liveRows=null;liveSaved=null;liveStatus='Ledger format not supported'}
+          updateConnection();render()
+        },()=>{if(epoch===liveEpoch){liveRows=null;liveSaved=null;liveStatus='Access unavailable';updateConnection();render()}});
+      }catch{if(epoch===liveEpoch){liveStatus='Connection failed';updateConnection();render()}}
+    }
+    authApi={signOut:()=>f.signOut(auth),openLedger,reauthenticate:u=>f.reauthenticateWithPopup(u,provider)};
+    f.onAuthStateChanged(auth,u=>{
+      user=u;
+      if(u)showLock(u);
+      else if(!demoMode&&(active||!$('lock-screen').hidden))leave();
       $('sign-in').disabled=false;$('auth-status').textContent='Use your Plutus Android Google account.'
     },()=>{$('auth-status').textContent='Unable to verify account. Try reloading.'});
-    $('sign-in').addEventListener('click',async()=>{$('sign-in').disabled=true;$('auth-status').textContent='Connecting to Google…';try{await f.signInWithPopup(auth,provider)}catch{$('auth-status').textContent='Sign-in did not complete. Check the popup or try again.'}finally{$('sign-in').disabled=false}});
+    $('sign-in').addEventListener('click',async()=>{
+      $('sign-in').disabled=true;$('auth-status').textContent='Connecting to Google…';
+      try{const result=await f.signInWithPopup(auth,provider);user=result.user;showLock(user,true)}
+      catch{$('auth-status').textContent='Sign-in did not complete. Check the popup or try again.'}
+      finally{$('sign-in').disabled=false}
+    });
   }catch{$('auth-status').textContent='Google Sign-In is unavailable in this preview. You can explore the demo offline.'}
 }
 prepareAuth();
