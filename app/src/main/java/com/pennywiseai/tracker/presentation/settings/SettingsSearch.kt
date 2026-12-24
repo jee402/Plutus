@@ -142,6 +142,12 @@ internal fun settingsSearchIndex(sdkInt: Int = Build.VERSION.SDK_INT): List<Sett
         Row(R.string.settings_notification_access_title),
         Row(R.string.settings_hide_sms_alerts_title, R.string.settings_hide_sms_alerts_subtitle),
         Row(R.string.settings_tracked_apps_title),
+        Row(R.string.plutus_kotak_detection, R.string.plutus_payment_detection_review_only),
+        Row(R.string.plutus_gpay_detection, R.string.plutus_payment_detection_review_only),
+        Row(
+            R.string.plutus_payment_review_title, R.string.plutus_payment_review_hint,
+            keywords = listOf(R.string.plutus_payment_detection),
+        ),
         Row(R.string.background_access_title, R.string.background_access_settings_subtitle, BackgroundAccess),
     )
     section(
