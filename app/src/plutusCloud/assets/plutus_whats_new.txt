@@ -1,3 +1,3 @@
-• Transaction details now distinguish the inferred alert source, sender and extracted reference.
-• Added the foundation for matching alerts across SMS, app notifications and email without assuming that identical payments are duplicates.
-• Existing SMS detection, cloud recovery and web synchronisation remain unchanged. New detection channels are not enabled yet.
+• Opt in to Kotak 811 and Google Pay notification detection in Automatic tracking.
+• Review supported payment alerts without automatically changing your financial records.
+• SMS tracking remains unchanged; cross-source reconciliation and Gmail integration are coming in later alphas.

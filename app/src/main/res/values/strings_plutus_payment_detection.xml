@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="plutus_payment_detection">Payment notification detection</string>
+    <string name="plutus_kotak_detection">Kotak 811</string>
+    <string name="plutus_gpay_detection">Google Pay</string>
+    <string name="plutus_payment_detection_review_only">Detect completed payment alerts for review. Requires notification access.</string>
+    <string name="plutus_payment_review_title">Detected payment alerts</string>
+    <string name="plutus_payment_review_hint">Review notifications without changing your balance</string>
+    <string name="plutus_payment_review_warning">SMS tracking stays on. Check your ledger first: only add a missing payment. Dismiss alerts that are already recorded. Adding opens a manual draft; dismiss the alert after saving.</string>
+    <string name="plutus_payment_review_empty">No detected payment alerts yet. New supported notifications appear here when tracking and notification access are enabled.</string>
+    <string name="plutus_payment_received">Received %1$s</string>
+    <string name="plutus_payment_sent">Sent %1$s</string>
+    <string name="plutus_payment_dismiss">Dismiss</string>
+    <string name="plutus_payment_add_missing">Add if missing</string>
+</resources>

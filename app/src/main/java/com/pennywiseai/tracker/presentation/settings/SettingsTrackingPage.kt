@@ -14,6 +14,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation3.runtime.NavKey
 import com.pennywiseai.tracker.R
+import com.pennywiseai.tracker.data.intelligence.PaymentNotificationReader
 import com.pennywiseai.tracker.navigation.BackgroundAccess
 import com.pennywiseai.tracker.navigation.SmsCheckup
 import com.pennywiseai.tracker.navigation.UnrecognizedSms
@@ -36,6 +37,7 @@ internal fun TrackingPage(
     permissionViewModel: PermissionViewModel = hiltViewModel(),
     trackedAppsViewModel: TrackedAppsViewModel = hiltViewModel(),
     backgroundAccessViewModel: BackgroundAccessViewModel = hiltViewModel(),
+    paymentReviewViewModel: PaymentReviewViewModel = hiltViewModel(),
 ) {
     val smsScanMonths by settingsViewModel.smsScanMonths.collectAsStateWithLifecycle(initialValue = 3)
     val smsScanAllTime by settingsViewModel.smsScanAllTime.collectAsStateWithLifecycle(initialValue = false)
@@ -43,12 +45,14 @@ internal fun TrackingPage(
     val smsScanCustomDate by settingsViewModel.smsScanCustomDate.collectAsStateWithLifecycle(initialValue = null)
     val hideBankSmsAlerts by settingsViewModel.hideBankSmsAlerts.collectAsStateWithLifecycle(initialValue = false)
     val trackedApps by trackedAppsViewModel.tracked.collectAsStateWithLifecycle()
+    val otherTrackedApps = trackedApps.filterNot(PaymentNotificationReader::supports)
     val permissionUiState by permissionViewModel.uiState.collectAsStateWithLifecycle()
     val hasNotificationAccess = permissionUiState.hasNotificationAccess
     var showSmsScanSheet by remember { mutableStateOf(false) }
     var showSmsScanDatePicker by remember { mutableStateOf(false) }
     var customDatePicked by remember { mutableStateOf(false) }
     var showTrackedAppsDialog by remember { mutableStateOf(false) }
+    var showPaymentReview by remember { mutableStateOf(false) }
     val notificationAccessLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.StartActivityForResult()
     ) {
@@ -134,10 +138,48 @@ internal fun TrackingPage(
         SettingsNavItem(
             icon = Icons.Default.Apps,
             title = stringResource(R.string.settings_tracked_apps_title),
-            subtitle = if (trackedApps.isEmpty()) stringResource(R.string.settings_tracked_apps_subtitle_none)
-            else pluralStringResource(R.plurals.settings_tracked_apps_subtitle_count, trackedApps.size, trackedApps.size),
+            subtitle = if (otherTrackedApps.isEmpty()) stringResource(R.string.settings_tracked_apps_subtitle_none)
+            else pluralStringResource(R.plurals.settings_tracked_apps_subtitle_count, otherTrackedApps.size, otherTrackedApps.size),
             onClick = { showTrackedAppsDialog = true },
             position = ListItemPosition.Bottom
+        )
+    }
+
+    SectionHeaderV2(title = stringResource(R.string.plutus_payment_detection))
+    SettingsGroup {
+        SettingsSwitchRow(
+            icon = Icons.Default.AccountBalance,
+            title = stringResource(R.string.plutus_kotak_detection),
+            subtitle = stringResource(R.string.plutus_payment_detection_review_only),
+            checked = PaymentNotificationReader.KOTAK in trackedApps,
+            onCheckedChange = { trackedAppsViewModel.setTracked(PaymentNotificationReader.KOTAK, it) },
+            position = ListItemPosition.Top
+        )
+        SettingsSwitchRow(
+            icon = Icons.Default.Payments,
+            title = stringResource(R.string.plutus_gpay_detection),
+            subtitle = stringResource(R.string.plutus_payment_detection_review_only),
+            checked = PaymentNotificationReader.GPAY in trackedApps,
+            onCheckedChange = { trackedAppsViewModel.setTracked(PaymentNotificationReader.GPAY, it) },
+            position = ListItemPosition.Middle
+        )
+        SettingsNavItem(
+            icon = Icons.Default.Notifications,
+            title = stringResource(R.string.plutus_payment_review_title),
+            subtitle = stringResource(R.string.plutus_payment_review_hint),
+            onClick = { showPaymentReview = true },
+            position = ListItemPosition.Bottom
+        )
+    }
+
+    if (showPaymentReview) {
+        PaymentReviewDialog(
+            viewModel = paymentReviewViewModel,
+            onDismiss = { showPaymentReview = false },
+            onAdd = {
+                showPaymentReview = false
+                onNavigate(it)
+            }
         )
     }
 

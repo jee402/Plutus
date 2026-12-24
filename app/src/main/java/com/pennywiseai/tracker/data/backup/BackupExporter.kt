@@ -7,6 +7,7 @@ import com.pennywiseai.tracker.data.database.PennyWiseDatabase
 import com.pennywiseai.tracker.data.database.SCHEMA_VERSION
 import com.pennywiseai.tracker.data.database.withTransaction
 import com.pennywiseai.tracker.data.database.entity.*
+import com.pennywiseai.tracker.data.intelligence.PaymentNotificationReader
 import com.pennywiseai.tracker.data.preferences.AccountOrderStore
 import com.pennywiseai.tracker.data.preferences.BankAccountMergeStore
 import com.pennywiseai.tracker.data.preferences.IgnoredAccountsStore
@@ -226,7 +227,10 @@ class BackupExporter @Inject constructor(
         val exportedTransactionSplits = if (privacy == ExportPrivacy.FULL) {
             transactionSplits.forTransactions(exportedTransactionIds) { it.transactionId }
         } else emptyList()
-        val exportedBankNotifications = if (privacy == ExportPrivacy.FULL) bankNotifications else emptyList()
+        // Unconfirmed device-local payment alerts are not financial records or backup data.
+        val exportedBankNotifications = if (privacy == ExportPrivacy.FULL) {
+            bankNotifications.filterNot { PaymentNotificationReader.isReviewAlias(it.senderAlias) }
+        } else emptyList()
         val exportedRuleApplications = if (privacy == ExportPrivacy.FULL) {
             ruleApplications.forTransactions(exportedTransactionIds) { it.transactionId.toLongOrNull() }
         } else emptyList()

@@ -44,6 +44,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import com.pennywiseai.tracker.R
+import com.pennywiseai.tracker.data.intelligence.PaymentNotificationReader
 import com.pennywiseai.tracker.data.notification.BankNotificationConfig
 import com.pennywiseai.tracker.data.preferences.TrackedNotificationAppsStore
 import com.pennywiseai.tracker.ui.components.PennyWiseFormSheet
@@ -89,7 +90,7 @@ class TrackedAppsViewModel @Inject constructor(
                     .map { it.activityInfo.packageName }
                     .distinct()
                     // Our own alerts would loop back in; parser-backed apps are read already.
-                    .filter { it != context.packageName && !BankNotificationConfig.isAllowed(it) }
+                    .filter { it != context.packageName && !BankNotificationConfig.isAllowed(it) && !PaymentNotificationReader.supports(it) }
                     // An app uninstalled since the query is skipped, not a crash.
                     .mapNotNull { pkg ->
                         runCatching {

@@ -8,6 +8,7 @@ import android.service.notification.StatusBarNotification
 import android.util.Log
 import androidx.core.app.NotificationCompat
 import com.pennywiseai.parser.core.bank.BankParserFactory
+import com.pennywiseai.tracker.data.intelligence.PaymentNotificationReader
 import com.pennywiseai.tracker.data.manager.ConscienceManager
 import com.pennywiseai.tracker.data.manager.SmsTransactionProcessor
 import com.pennywiseai.tracker.data.manager.TransactionDeduplication
@@ -145,6 +146,28 @@ class BankNotificationListenerService : NotificationListenerService() {
         }
 
         serviceScope.launch { tryHideIfAlerted(sbn) }
+
+        // Explicitly selected payment apps use a separate review lane. Never invoke
+        // the generic taught-sender auto-add or the existing bank booking pipeline.
+        if (PaymentNotificationReader.supports(packageName)) {
+            if (!entryPoint.trackedNotificationAppsStore().isTracked(packageName)) return
+            if (BankNotificationConfig.skipsPost(sbn.notification.flags, trackedApp = true)) return
+            val extras = sbn.notification.extras ?: return
+            val title = extras.getCharSequence(Notification.EXTRA_TITLE)?.toString()?.trim().orEmpty()
+            val detail = (extras.getCharSequence(Notification.EXTRA_BIG_TEXT)
+                ?: extras.getCharSequence(Notification.EXTRA_TEXT))?.toString()?.trim().orEmpty()
+            val message = listOf(title, detail).filter { it.isNotBlank() }.distinct().joinToString("\n")
+            serviceScope.launch {
+                try {
+                    if (!entryPoint.trackedNotificationAppsStore().isTracked(packageName)) return@launch
+                    entryPoint.bankNotificationRepository().capturePaymentReview(packageName, sbn.key, message, sbn.postTime)
+                } catch (e: Exception) {
+                    if (e is CancellationException) throw e
+                    Log.w(TAG, "Payment notification review capture failed")
+                }
+            }
+            return
+        }
 
         val allowed = BankNotificationConfig.isAllowed(packageName)
         if (!allowed && !entryPoint.trackedNotificationAppsStore().isTracked(packageName)) {

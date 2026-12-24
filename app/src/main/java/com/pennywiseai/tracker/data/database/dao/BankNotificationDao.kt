@@ -21,6 +21,12 @@ interface BankNotificationDao {
     )
     suspend fun updateStatus(id: Long, processed: Boolean, transactionId: Long?)
 
+    @Query("SELECT * FROM bank_notifications WHERE sender_alias = :alias AND processed = 1 ORDER BY posted_at DESC LIMIT 100")
+    fun observeReview(alias: String): Flow<List<BankNotificationEntity>>
+
+    @Query("UPDATE bank_notifications SET sender_alias = :dismissed, message_body = '' WHERE id = :id AND sender_alias = :pending AND processed = 1")
+    suspend fun dismissReview(id: Long, pending: String, dismissed: String)
+
     @Query("SELECT * FROM bank_notifications WHERE processed = 0 ORDER BY posted_at ASC")
     suspend fun getUnprocessed(): List<BankNotificationEntity>
 
